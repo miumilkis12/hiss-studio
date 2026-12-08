@@ -37,7 +37,7 @@ html,body{background:#050506;color:#eef0f2;font-family:"IBM Plex Mono",ui-monosp
 .bot{position:fixed;left:44px;right:44px;bottom:30px;display:flex;justify-content:space-between;z-index:3;font-size:11px;letter-spacing:.3em;color:#8d9298;text-transform:uppercase}
 .bot .gem{display:inline-block;width:20px;height:20px;vertical-align:-5px;background:url(gem.png) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(94,11,31,.8));margin-right:10px}
 .fx{opacity:0;transition:opacity 1.2s ease}.on .fx{opacity:1}
-.ld{position:fixed;inset:0;z-index:10;background:#050506;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .9s ease}
+.ld{position:fixed;inset:0;z-index:80;background:#050506;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .9s ease}
 .ld.out{opacity:0;pointer-events:none}
 .ld .n{font-size:clamp(40px,6vw,90px);font-weight:500;letter-spacing:.08em;background:linear-gradient(180deg,#fff,#9da1a7 55%,#eef0f2);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ld .c{font-size:11px;letter-spacing:.34em;color:#8d9298;text-transform:uppercase}
@@ -137,7 +137,7 @@ html.lock{overflow:hidden}
 .niz .final{min-height:100vh!important;gap:0!important}
 .niz .final .bg{filter:brightness(.28)!important}
 .niz .final .lbl{color:#9a9ea4;margin-bottom:4vh}
-.niz .final .fq{font-size:clamp(30px,3.6vw,60px);font-weight:600;letter-spacing:-.03em;text-transform:uppercase;color:#fff}
+.niz .final .fq{font-size:clamp(52px,8.4vw,150px);font-weight:600;letter-spacing:-.03em;text-transform:uppercase;color:#fff}
 .niz .final p{margin-top:2.6vh;font-size:15px!important;color:#cfd1d4!important}
 .niz .tlink{margin-top:5vh;display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#c0c4c8;text-decoration:none;border-bottom:1px solid rgba(192,196,200,.5);padding-bottom:6px;transition:color .3s,border-color .3s}
 .niz .tlink:hover{color:#fff;border-color:#fff}
@@ -168,6 +168,13 @@ html.lock{overflow:hidden}
 .niz .br{display:inline-flex;gap:.6em}
 @media(max-width:760px){.niz .works .lbl,.niz .wmeta{left:20px}.niz .wtitle{font-size:8vw}.niz .whint{display:none}.niz .works .prog{left:20px;right:20px}.niz .foot .row{padding:22px 20px}.niz .case .cin{padding:20px 20px 60px}.niz .crow,.niz .cgrid{grid-template-columns:1fr}}
 
+
+/* загрузка (lil 08.12): змейки из хромовых квадратов */
+#ldc{position:absolute;inset:0;width:100%;height:100%}
+.ld .n,.ld .c,.ld .bar{position:relative;z-index:1}
+.ld .n{font-size:13px!important;letter-spacing:.42em!important;padding:6px 4px 6px 10px;background:#050506!important;color:#e6e9ec!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
+.ld .bar{display:none}
+.ld .c{background:#050506;padding:4px 8px}
 </style></head><body>
 <video id="gvid" muted playsinline preload="none"><source src="povorot.mp4" type="video/mp4"></video>
 <img id="gimg" src="p.jpg" style="display:none">
@@ -191,7 +198,7 @@ html.lock{overflow:hidden}
  <div class="pp" id="pp"><canvas id="pgcv" data-src="pmix" data-fit="cover"></canvas>
   <div id="phero" role="button" tabindex="0" aria-label="открыть работу"><img id="pheroImg" alt=""><span class="go">открыть →</span></div>
   <div class="pp-lbl" id="plbl"><b>[ работы ]</b><span>листай</span></div><div class="pp-cnt" id="pcnt">01 / 05</div>
-  <canvas id="pmix" width="1280" height="720"></canvas><video id="pvL" muted playsinline preload="auto" src="pp-lilii.mp4"></video><video id="pvC" muted playsinline preload="auto" src="pp-chasy.mp4"></video></div>
+  <canvas id="pmix" width="1280" height="720"></canvas><video id="pvC" muted playsinline preload="auto" src="pp-chasy.mp4"></video></div>
  <div class="bg"></div>
  <canvas id="wgl"></canvas>
  <div class="lbl m"><span class="br sec-lbl">работы</span><span class="mute">листай и нажми</span></div>
@@ -248,7 +255,7 @@ html.lock{overflow:hidden}
 
 </div>
 
-<div class="ld" id="ld"><div class="n" id="ldn">000</div><div class="bar"><i id="ldb"></i></div><div class="c">HISS Studio · загрузка</div></div>
+<div class="ld" id="ld"><canvas id="ldc"></canvas><div class="n" id="ldn">000</div><div class="bar"><i id="ldb"></i></div><div class="c">HISS Studio · загрузка</div></div>
 <div class="hint fx hd">листай ↓</div>
 <button class="again fx hd" id="again">↻ сначала</button>
 <div class="top fx"><div><b>HISS STUDIO</b><span>Лилия Александрова · дизайнер сайтов</span></div><a href="https://t.me/sadbabycobra" target="_blank" rel="noopener">Связаться</a></div>
@@ -308,10 +315,29 @@ html.lock{overflow:hidden}
 <script>
 (function(){ if(window.__GRID_MANUAL) return; const S=window.GRID,ld=document.getElementById('ld'),ln=document.getElementById('ldn'),lb=document.getElementById('ldb');let t0=0,run=0;
  // как у нового гостя: загрузка 000→100, потом обводка клетками и проявление
- function start(){t0=performance.now();S.rev=0;S.fill=0;document.body.classList.remove('on');ld.classList.remove('out');if(!run){run=1;requestAnimationFrame(an);}}
- function an(){const t=(performance.now()-t0)/1000,L=1.8;const k=Math.min(1,t/L);ln.textContent=String(Math.round(k*k*(3-2*k)*100)).padStart(3,'0');lb.style.width=(k*100)+'%';
-  if(t>L)ld.classList.add('out');const u=t-L-.3;S.rev=Math.max(0,Math.min(1,u/1.6));S.fill=Math.max(0,Math.min(1,(u-1.4)/2.2));if(u>2.4)document.body.classList.add('on');
-  if(u<5)requestAnimationFrame(an);else run=0;}
+ function start(){t0=performance.now();if(typeof snInit==='function')snInit();S.rev=0;S.fill=0;document.body.classList.remove('on');ld.classList.remove('out');if(!run){run=1;requestAnimationFrame(an);}}
+ // ЗАГРУЗЧИК (lil 07.12): 6 «змеек» из хромовых квадратов по сетке 24 px, след гаснет; на 100 разлетаются
+ const LC=document.getElementById('ldc'),lx=LC.getContext('2d');let SN=[],LW=0,LH=0,CS=24,lt=0;
+ function snInit(){const d=Math.min(devicePixelRatio||1,2);LW=innerWidth;LH=innerHeight;LC.width=LW*d;LC.height=LH*d;lx.setTransform(d,0,0,d,0,0);
+  const cx=Math.floor(LW/CS/2),cy=Math.floor(LH/CS/2);SN=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2;SN.push({x:cx+Math.round(Math.cos(a)*4),y:cy+Math.round(Math.sin(a)*3),d:i%4,tr:[],len:10+Math.floor(Math.random()*8)});}lt=0;}
+ const DX=[1,0,-1,0],DY=[0,1,0,-1];
+ function snStep(){const gw=Math.floor(LW/CS),gh=Math.floor(LH/CS),cx=gw/2,cy=gh/2;
+  for(const s of SN){ if(Math.random()<.28){s.d=(s.d+(Math.random()<.5?1:3))%4;}
+   // мягко держим у центра
+   const nx=s.x+DX[s.d],ny=s.y+DY[s.d]; if(Math.abs(nx-cx)>gw*.32||Math.abs(ny-cy)>gh*.3) s.d=(s.d+2)%4;
+   s.x+=DX[s.d];s.y+=DY[s.d];s.tr.unshift({x:s.x*CS,y:s.y*CS,vx:0,vy:0});if(s.tr.length>s.len)s.tr.pop();}}
+ function chromeCell(x,y,sz,a){const g=lx.createLinearGradient(x,y,x+sz*.4,y+sz);g.addColorStop(0,'#fbfdff');g.addColorStop(.35,'#9aa2ad');g.addColorStop(.55,'#3b4048');g.addColorStop(.8,'#a9b1bb');g.addColorStop(1,'#eef4ff');
+  lx.globalAlpha=a;lx.fillStyle=g;lx.fillRect(x,y,sz,sz);lx.fillStyle='rgba(255,255,255,.55)';lx.fillRect(x,y,sz,1.2);lx.fillRect(x,y,1.2,sz);lx.fillStyle='rgba(0,0,0,.5)';lx.fillRect(x,y+sz-1.2,sz,1.2);lx.fillRect(x+sz-1.2,y,1.2,sz);}
+ function snDraw(t,L){lx.globalAlpha=1;lx.clearRect(0,0,LW,LH);lx.strokeStyle='rgba(192,196,200,.05)';lx.lineWidth=1;lx.beginPath();for(let x=0;x<LW;x+=CS){lx.moveTo(x+.5,0);lx.lineTo(x+.5,LH);}for(let y=0;y<LH;y+=CS){lx.moveTo(0,y+.5);lx.lineTo(LW,y+.5);}lx.stroke();
+  const out=Math.max(0,t-L);
+  if(out<=0){const n=Math.floor(t/.055);while(lt<n){snStep();lt++;}}
+  else for(const s of SN)for(const c of s.tr){if(!c.vx&&!c.vy){const dx=c.x-LW/2,dy=c.y-LH/2,r=Math.hypot(dx,dy)||1,v=(600+Math.random()*900);c.vx=dx/r*v;c.vy=dy/r*v;}c.x+=c.vx/60;c.y+=c.vy/60;}
+  for(const s of SN)s.tr.forEach((c,i)=>{const k=1-i/s.tr.length,sz=CS*(out>0?.9-out*.5:(i?.82:.92)),o=(CS-sz)/2;chromeCell(c.x+o,c.y+o,Math.max(2,sz),Math.pow(k,1.4)*(1-Math.min(1,out/.9)));});
+  lx.globalAlpha=1;}
+ snInit();addEventListener('resize',snInit);
+ function an(){const t=window.__ldT!=null?window.__ldT:(performance.now()-t0)/1000,L=2.2;snDraw(t,L);const k=Math.min(1,t/L);ln.textContent=String(Math.round(k*k*(3-2*k)*100)).padStart(3,'0');lb.style.width=(k*100)+'%';
+  if(t>L)ld.classList.add('out');const u=t-L-.1;S.rev=Math.max(0,Math.min(1,u/1.6));S.fill=Math.max(0,Math.min(1,(u-1.4)/2.2));if(u>2.4)document.body.classList.add('on');
+  if(u<5||window.__ldT!=null)requestAnimationFrame(an);else run=0;}
  document.getElementById('again').addEventListener('click',start);start();})();
 </script>
 <script>
@@ -339,7 +365,7 @@ html.lock{overflow:hidden}
   // 2) лилии — как в утверждённой версии
   const Pt=cl(.27,.92,P); LPs+=(Pt-LPs)*(window.__fixP!=null?1:1-Math.pow(.88,(window.__dt||.016)*60)); if(P>.9) LPs=Pt; const p=LPs; window.__LPs=LPs;
   LY.classList.toggle('on',P>.22); C.t=performance.now()/1000; C.rev=cl(0,.3,p); C.fill=cl(.08,.7,p);
-  C.tl=Math.sin(p*Math.PI*1.2-.3)*.9; LC.style.opacity=cl(.27,.33,P).toFixed(3);
+  C.tl=Math.sin(p*Math.PI*1.2-.3)*.9; window.__LTL=C.tl; window.__LP=p; LC.style.opacity=cl(.27,.33,P).toFixed(3);
   LC.style.transform=`rotateY(${(C.tl*9).toFixed(2)}deg) rotateX(${(2-p*4).toFixed(2)}deg) scale(${(1.02+p*.06).toFixed(3)})`;
   if(vL.readyState>=1&&vL.duration){const tt=Math.min(vL.duration-.05,cl(.04,.85,p)*vL.duration); if(Math.abs(tt-lastL)>.02&&!vL.seeking){vL.currentTime=tt;lastL=tt;}}
   const SV=g.ownerSVGElement.getBoundingClientRect(), SX=1000/Math.max(1,SV.width), SY=1000/Math.max(1,SV.height);
@@ -456,11 +482,12 @@ html.lock{overflow:hidden}
 
 <script>
 // Кристальные слова, как HISS (lil 07.12): БРИФ·ДИЗАЙН·ЗАПУСК в часах, «ЕСТЬ ПРОЕКТ?» в финале. getK: номер слова, -1 = кристаллы осыпаются вниз
-window.CRYS=function(cv,sec,el,W,getK,getProg,getFall){ const eQ=t=>1-Math.pow(1-t,4), cl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a))); if(!cv||!sec||!el) return;
+window.CRYS=function(cv,sec,el,W,getK,getProg,getFall,ruby){ const eQ=t=>1-Math.pow(1-t,4), cl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a))); if(!cv||!sec||!el) return;
  const ctx=cv.getContext('2d'); let dpr=1,CW=0,CHh=0,T=[],P=[],cur=-2,built=false,mx=-1e4,my=-1e4;
  const SP=document.createElement('canvas'); SP.width=SP.height=64; { const c=SP.getContext('2d'), gr=c.createLinearGradient(0,0,0,64);
-  gr.addColorStop(0,'#fbfdff'); gr.addColorStop(.38,'#9aa2ad'); gr.addColorStop(.5,'#3b4048'); gr.addColorStop(.56,'#a9b1bb'); gr.addColorStop(1,'#eef4ff');
-  c.fillStyle=gr; c.fillRect(0,0,64,64); c.fillStyle='rgba(255,255,255,.9)'; c.fillRect(0,0,64,3); c.fillRect(0,0,3,64); c.fillStyle='rgba(0,0,0,.6)'; c.fillRect(0,61,64,3); c.fillRect(61,0,3,64); }
+  if(ruby){ gr.addColorStop(0,'#f3b6c0'); gr.addColorStop(.36,'#b8364c'); gr.addColorStop(.5,'#4a0d18'); gr.addColorStop(.58,'#6E1423'); gr.addColorStop(1,'#d2607a'); } // вишня-рубин с переливом (lil 08.12)
+  else { gr.addColorStop(0,'#fbfdff'); gr.addColorStop(.38,'#9aa2ad'); gr.addColorStop(.5,'#3b4048'); gr.addColorStop(.56,'#a9b1bb'); gr.addColorStop(1,'#eef4ff'); }
+  c.fillStyle=gr; c.fillRect(0,0,64,64); c.fillStyle=ruby?'rgba(255,214,222,.85)':'rgba(255,255,255,.9)'; c.fillRect(0,0,64,3); c.fillRect(0,0,3,64); c.fillStyle='rgba(0,0,0,.6)'; c.fillRect(0,61,64,3); c.fillRect(61,0,3,64); }
  function build(){ const r=cv.getBoundingClientRect(); if(!r.width) return; dpr=Math.min(devicePixelRatio||1,2); CW=r.width; CHh=r.height; cv.width=CW*dpr; cv.height=CHh*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
   const cs=getComputedStyle(el), orc=el.getBoundingClientRect(), fs=parseFloat(cs.fontSize)||120, cx=orc.left-r.left+orc.width/2, cy=orc.top-r.top+orc.height/2+fs*.06, gs=Math.max(3,Math.round(fs/21));
   const oc2=document.createElement('canvas'); oc2.width=Math.ceil(CW); oc2.height=Math.ceil(fs*1.6); const c=oc2.getContext('2d');
@@ -484,12 +511,12 @@ window.CRYS=function(cv,sec,el,W,getK,getProg,getFall){ const eQ=t=>1-Math.pow(1
     else if(cur>=0&&getProg&&p.sx!=null){ const tt=eQ(cl(p.d*1.3,p.d*1.3+.5,getProg())); p.x=p.sx+(p.tx-p.sx)*tt; p.y=p.sy+(p.ty-p.sy)*tt; p.vx=p.vy=0; p.a=p.ta*tt; p.s=p.ts; }
     if(p.a<.01||p.y>CHh+40) continue; const tw=.85+.15*Math.sin(now*3+p.sp*20);
     ctx.globalAlpha=p.a*tw; ctx.drawImage(SP,p.x-p.s/2,p.y-p.s/2,p.s*.92,p.s*.92);
-    if(p.sp>.985){ ctx.globalAlpha=p.a*Math.max(0,Math.sin(now*2+p.sp*40)); ctx.fillStyle='#fff'; ctx.fillRect(p.x-1,p.y-p.s*.6,2,p.s*1.2); ctx.fillRect(p.x-p.s*.6,p.y-1,p.s*1.2,2); } }
+    if(p.sp>(ruby?.95:.985)){ ctx.globalAlpha=p.a*Math.max(0,Math.sin(now*2+p.sp*40)); ctx.fillStyle=ruby?'#ffd0da':'#fff'; ctx.fillRect(p.x-1,p.y-p.s*.6,2,p.s*1.2); ctx.fillRect(p.x-p.s*.6,p.y-1,p.s*1.2,2); } }
    ctx.globalAlpha=1; }
   requestAnimationFrame(f); })(); };
 (function(){ const sec=document.getElementById('order'), oc=sec&&sec.querySelector('.onum .oc'), fin=document.getElementById('final');
  CRYS(document.getElementById('owc'),sec,sec&&sec.querySelector('.oword'),['БРИФ','ДИЗАЙН','ЗАПУСК'],()=>{ if(fin&&fin.getBoundingClientRect().top<innerHeight*.92) return -1; return Math.max(0,Math.min(2,(parseInt(oc&&oc.textContent,10)||1)-1)); },null,()=>window.__ODR||0);
- CRYS(document.getElementById('fwc'),fin,fin&&fin.querySelector('.fq'),['ЕСТЬ ПРОЕКТ?'],()=> fin.getBoundingClientRect().top<innerHeight*.9?0:-1, ()=>Math.max(0,Math.min(1,(.9-fin.getBoundingClientRect().top/innerHeight)/.6)));
+ CRYS(document.getElementById('fwc'),fin,fin&&fin.querySelector('.fq'),['ЕСТЬ ПРОЕКТ?'],()=> fin.getBoundingClientRect().top<innerHeight*.9?0:-1, ()=>Math.max(0,Math.min(1,(.9-fin.getBoundingClientRect().top/innerHeight)/.6)),null,1);
 })();
 // РАБОТЫ → ЧАСЫ одной сценой (lil 07.12): карусель стоит, карточка осыпается квадратами (uOut в шейдере), часы проявляются из темноты без границы
 (function(){ const sec=document.getElementById('order'), wk=document.querySelector('.niz .works'), cl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a))); if(!sec||!wk||window.__PROTO) return;
@@ -614,8 +641,8 @@ window.CRYS=function(cv,sec,el,W,getK,getProg,getFall){ const eQ=t=>1-Math.pow(1
 .niz .flash,.niz .works #wgl,.niz .works>.lbl,.niz .works .wmeta,.niz .works .whint,.niz .works .prog,.niz .works>.bg{display:none!important}
 .niz .order{margin-top:-100vh}
 .top{z-index:60!important}
-.pp{position:absolute;inset:0;z-index:5;background:#050506;opacity:0;overflow:hidden}
-#pgcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pp{position:absolute;inset:0;z-index:5;background:#050506;opacity:0;overflow:hidden;perspective:1400px}
+#pgcv{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 60%}
 #pmix,#pvL,#pvC{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
 .pp-lbl{position:absolute;left:44px;top:84px;z-index:3;display:flex;gap:18px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:0}
 .pp-lbl b{color:#eef0f2;font-weight:600}.pp-lbl span{color:#8d9298}

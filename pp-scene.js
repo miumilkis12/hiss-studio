@@ -2,7 +2,7 @@
 (function(){
  const pp=document.getElementById('pp'), cv=document.getElementById('pgcv'), mix=document.getElementById('pmix'); if(!pp||!cv||!window.makeGrid) return;
  const S=window.makeGrid(cv), m=mix.getContext('2d'); if(!S) return;
- const vL=document.getElementById('pvL'), vC=document.getElementById('pvC'), wk=document.getElementById('works'), od=document.getElementById('order');
+ const vL=document.getElementById('gvLi'), vC=document.getElementById('pvC'), wk=document.getElementById('works'), od=document.getElementById('order');
  const hero=document.getElementById('phero'), heroImg=document.getElementById('pheroImg'), lbl=document.getElementById('plbl'), cnt=document.getElementById('pcnt');
  const W=[1,2,3,4,5].map(i=>{const im=new Image();im.src='ppw/w'+i+'.jpg';return im});
  const sst=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
@@ -73,7 +73,7 @@
    let d=(target-P)*(1-Math.pow(.91,dt*60)); const mxs=.36*dt; d=Math.max(-mxs,Math.min(mxs,d)); P+=d;
    const p=P; S.t=ts/1000; S.rev=1; S.tl=0;
    let src;
-   if(p<.42){src='M';seek(vL,1);} else if(p<.72){src='W';} else if(p<.88){src='X';} else {src='C';seek(vC,cl(.88,1,p));}
+   if(p<.42){src='M'; if(vL.readyState>=1&&vL.duration&&!vL.seeking&&Math.abs(vL.currentTime-(vL.duration-.05))>.02) vL.currentTime=vL.duration-.05;} else if(p<.72){src='W';} else if(p<.88){src='X';} else {src='C';seek(vC,cl(.88,1,p));}
    if(p<.88&&!clkReady){seek(vC,0); if(vC.readyState>=2&&!vC.seeking&&vC.currentTime<.2){qc.fillStyle='#050506';qc.fillRect(0,0,1280,720);qc.drawImage(vC,0,0,1280,720);clkReady=true;}}
    if(src==='M'){ if(vL.readyState>=2&&!vL.seeking){lc.drawImage(vL,0,0,1280,720);if(!movers&&vL.currentTime>vL.duration-.3&&(++mvTry%20===1))movers=buildMovers();}
      if(movers)drawMorphGen(movers,lilyC,cardC,cl(.265,.415,p),ts/1000,{c:car0(),a:sst(.37,.415,p)},.9); else if(vL.readyState>=2)m.drawImage(vL,0,0,1280,720); }
@@ -84,6 +84,11 @@
    cv.dataset.rb=(src==='C'||(src==='X'&&p>.82))?'1':'';
    if(src==='M'){const k=cl(.28,.36,p);if(k<.5)cv.dataset.up='1';else delete cv.dataset.up;cv.dataset.lt=(.42*(1-k)).toFixed(3);}
    else {delete cv.dataset.up;cv.dataset.lt='0';}
+   { const j=src==='M'?1-ease(cl(.27,.36,p)):0, tl=(window.__LTL||0)*j, lp=window.__LP!=null?window.__LP:1;
+     if(j>0){ const ins=4*j; cv.style.inset=(-ins)+'%'; cv.style.width=(100+2*ins)+'%'; cv.style.height=(100+2*ins)+'%';
+       cv.style.transform=`rotateY(${(tl*9).toFixed(2)}deg) rotateX(${((2-lp*4)*j).toFixed(2)}deg) scale(${(1+(.02+lp*.06)*j).toFixed(3)})`; }
+     else if(cv.style.transform){ cv.style.transform=''; cv.style.inset=''; cv.style.width=''; cv.style.height=''; }
+     S.tl=tl; }
    S.fill=1; S.dr=0; S.draw();
    const rot=ROT(p), ci=Math.round(rot), q=pose(ci,rot), r=cv.getBoundingClientRect();
    const k=Math.max(r.width/1280,r.height/720), ox=(r.width-1280*k)/2, oy=(r.height-720*k)/2;

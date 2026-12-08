@@ -141,7 +141,7 @@ window.makeGrid = function (cv, opt) {
   let dpr = 1;
   function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * dpr || innerWidth * dpr; cv.height = cv.clientHeight * dpr || innerHeight * dpr; gl.viewport(0, 0, cv.width, cv.height); }
   size(); addEventListener('resize', size);
-  function draw() {
+  function draw() { if (cv.clientWidth && (Math.abs(cv.clientWidth * dpr - cv.width) > 1 || Math.abs(cv.clientHeight * dpr - cv.height) > 1)) size(); // после смены ширины окна (закреплённые блоки меняют размер позже события resize)
     const src = pick(); // пока новое видео подгружается, держим последний кадр (без мигания фото)
     let w = lastWH[0], h = lastWH[1];
     if (src) { const sw = src.videoWidth || src.naturalWidth || (src.tagName === "CANVAS" ? src.width : 0), sh = src.videoHeight || src.naturalHeight || (src.tagName === "CANVAS" ? src.height : 0);
