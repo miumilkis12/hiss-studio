@@ -137,7 +137,7 @@ html.lock{overflow:hidden}
 .niz .final{min-height:100vh!important;gap:0!important}
 .niz .final .bg{filter:brightness(.28)!important}
 .niz .final .lbl{color:#9a9ea4;margin-bottom:4vh}
-.niz .final .fq{font-size:clamp(52px,8.4vw,150px);font-weight:600;letter-spacing:-.03em;text-transform:uppercase;color:#fff}
+.niz .final .fq{font-size:clamp(40px,8vw,140px);line-height:1!important;font-weight:600;letter-spacing:-.03em;text-transform:uppercase;color:#fff}
 .niz .final p{margin-top:2.6vh;font-size:15px!important;color:#cfd1d4!important}
 .niz .tlink{margin-top:5vh;display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#c0c4c8;text-decoration:none;border-bottom:1px solid rgba(192,196,200,.5);padding-bottom:6px;transition:color .3s,border-color .3s}
 .niz .tlink:hover{color:#fff;border-color:#fff}
@@ -226,7 +226,7 @@ html.lock{overflow:hidden}
 <section class="final dark" id="final">
  <div class="bg"></div><img id="fimg" src="img/kai/w/s2-a.jpg" alt="" style="display:none"><canvas id="fcv" data-src="fimg" data-fit="cover" data-nofb="1" data-rb="1" aria-hidden="true"></canvas><canvas id="fwc" aria-hidden="true"></canvas>
  <div class="m lbl"><span class="br">связаться</span></div>
- <h2 class="tw fq">Есть проект?</h2>
+ <h2 class="tw fq">Хочешь<br>такой сайт?</h2>
  <p class="tw">Напиши мне в&nbsp;Telegram. Пришлю анкету и&nbsp;примеры работ.</p>
  <a class="tlink" href="https://t.me/sadbabycobra" target="_blank" rel="noopener">Написать мне <span class="gem"></span></a>
  <span class="spark" style="left:50%;top:22%;--s:40px"><i></i></span>
@@ -336,7 +336,7 @@ html.lock{overflow:hidden}
   lx.globalAlpha=1;}
  snInit();addEventListener('resize',snInit);
  let LD=null; function rdy(){ const it=[]; document.querySelectorAll('video').forEach(v=>{ if(v.preload!=='none'&&(v.currentSrc||v.getAttribute('src')||v.querySelector('source'))) it.push(v.readyState>=2?1:v.readyState/2); }); const im=[...document.images]; it.push(im.length?im.filter(i=>i.complete).length/im.length:1); it.push(document.readyState==='complete'?1:0); it.push(document.fonts&&document.fonts.status!=='loaded'?0:1); if(window.__PROTO) it.push(window.__ppMv?1:0); return it.reduce((a,b)=>a+b,0)/it.length; }
- function an(){const t=window.__ldT!=null?window.__ldT:(performance.now()-t0)/1000; if(t<.05) LD=null; let r=1; if(LD==null){ r=window.__ldT!=null||t>12?1:rdy(); if(r>=1&&t>=2.2) LD=t; } const L=LD!=null?LD:1e9; snDraw(t,L);const k=LD!=null?1:Math.min(t/2.2,r)*.99;ln.textContent=String(Math.round(k*k*(3-2*k)*100)).padStart(3,'0');lb.style.width=(k*100)+'%';
+ function an(){const t=window.__ldT!=null?window.__ldT:(performance.now()-t0)/1000; if(t<.05) LD=null; let r=1; if(LD==null){ r=window.__ldT!=null||t>12?1:rdy(); if(r>=1&&t>=2.2) LD=t; } const L=LD!=null?LD:1e9; { const lock=LD==null&&window.__ldT==null&&!/[?&]rec/.test(location.search); const ov=lock?'hidden':''; if(document.documentElement.style.overflow!==ov) document.documentElement.style.overflow=ov; } snDraw(t,L);const k=LD!=null?1:Math.min(t/2.2,r)*.99;ln.textContent=String(Math.round(k*k*(3-2*k)*100)).padStart(3,'0');lb.style.width=(k*100)+'%';
   if(t>L)ld.classList.add('out');const u=t-L-.1;S.rev=Math.max(0,Math.min(1,u/1.6));S.fill=Math.max(0,Math.min(1,(u-1.4)/2.2));if(u>2.4)document.body.classList.add('on');
   if(u<5||window.__ldT!=null)requestAnimationFrame(an);else run=0;}
  document.getElementById('again').addEventListener('click',start);start();})();
@@ -491,10 +491,10 @@ window.CRYS=function(cv,sec,el,W,getK,getProg,getFall,ruby){ const eQ=t=>1-Math.
   c.fillStyle=gr; c.fillRect(0,0,64,64); c.fillStyle=ruby?'rgba(255,214,222,.85)':'rgba(255,255,255,.9)'; c.fillRect(0,0,64,3); c.fillRect(0,0,3,64); c.fillStyle='rgba(0,0,0,.6)'; c.fillRect(0,61,64,3); c.fillRect(61,0,3,64); }
  let ST=null; if(ruby){ const im=new Image(); im.onload=()=>{ const t=document.createElement('canvas'); t.width=im.naturalWidth; t.height=im.naturalHeight; const g=t.getContext('2d'); g.drawImage(im,0,0); ST=t; }; im.src='kamen.jpg'; } // квадраты, вырезанные из камня (как у «Написать мне», lil 08.12)
  function build(){ const r=cv.getBoundingClientRect(); if(!r.width) return; dpr=Math.min(devicePixelRatio||1,2); CW=r.width; CHh=r.height; cv.width=CW*dpr; cv.height=CHh*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-  const cs=getComputedStyle(el), orc=el.getBoundingClientRect(), fs=parseFloat(cs.fontSize)||120, cx=orc.left-r.left+orc.width/2, cy=orc.top-r.top+orc.height/2+fs*.06, gs=Math.max(3,Math.round(fs/21));
-  const oc2=document.createElement('canvas'); oc2.width=Math.ceil(CW); oc2.height=Math.ceil(fs*1.6); const c=oc2.getContext('2d');
+  const cs=getComputedStyle(el), orc=el.getBoundingClientRect(), fs=parseFloat(cs.fontSize)||120, cx=orc.left-r.left+orc.width/2, cy=orc.top-r.top+orc.height/2+fs*.06, gs=Math.max(3,Math.round(fs/(ruby?12:21)));
+  const oc2=document.createElement('canvas'); oc2.width=Math.ceil(CW); oc2.height=Math.ceil(fs*1.6+fs*(Math.max(...W.map(w=>w.split('\n').length))-1)); const c=oc2.getContext('2d');
   T=W.map(w=>{ c.clearRect(0,0,oc2.width,oc2.height); c.fillStyle='#fff'; c.font=(cs.fontWeight||600)+' '+fs+'px '+cs.fontFamily; c.textAlign='center'; c.textBaseline='middle'; try{c.letterSpacing=cs.letterSpacing==='normal'?'0px':cs.letterSpacing;}catch(e){}
-   c.fillText(w,oc2.width/2,oc2.height/2); const d=c.getImageData(0,0,oc2.width,oc2.height).data, pts=[];
+   { const ls=w.split('\n'); ls.forEach((l,i)=>c.fillText(l,oc2.width/2,oc2.height/2+(i-(ls.length-1)/2)*fs)); } const d=c.getImageData(0,0,oc2.width,oc2.height).data, pts=[];
    for(let y=0;y<oc2.height;y+=gs)for(let x=0;x<oc2.width;x+=gs){ if(d[((y+(gs>>1))*oc2.width+x+(gs>>1))*4+3]>120) pts.push({x:x-oc2.width/2+cx,y:y-oc2.height/2+cy,s:gs*(Math.random()<.12?1.6:Math.random()<.55?1.05:.75)}); }
    if(pts.length){ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; for(const q of pts){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y);} const ww=Math.max(1,x1-x0), hh=Math.max(1,y1-y0), k=.94/ww, vo=(1-hh*k)/2; for(const q of pts){ q.u=.03+(q.x-x0)*k; q.v=vo+(q.y-y0)*k; q.k=k; } }
    for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]];} return pts; });
@@ -513,13 +513,13 @@ window.CRYS=function(cv,sec,el,W,getK,getProg,getFall,ruby){ const eQ=t=>1-Math.
     if(cur<0&&getFall&&p.fx!=null){ const ff=cl(p.d*1.2,p.d*1.2+.55,getFall()); p.x=p.fx+(p.tx-p.fx)*.3*ff; p.y=p.fy+ff*ff*CHh*1.25; p.vx=p.vy=0; p.a=1-cl(.7,1,ff); }
     else if(cur>=0&&getProg&&p.sx!=null&&getProg(cur)!=null){ const tt=eQ(cl(p.d*1.3,p.d*1.3+.5,getProg(cur))); p.x=p.sx+(p.tx-p.sx)*tt; p.y=p.sy+(p.ty-p.sy)*tt; p.vx=p.vy=0; p.a=p.ta*tt; p.s=p.ts; }
     if(p.a<.01||p.y>CHh+40) continue; const tw=.85+.15*Math.sin(now*3+p.sp*20);
-    ctx.globalAlpha=p.a; if(ST&&p.u!=null){ const tw2=ST.width, th2=ST.height, ss=Math.min(tw2*.5,16+p.sp*30), sx=Math.min(tw2-ss,Math.max(0,p.u*tw2-ss/2)), sy=Math.min(th2-ss,Math.max(0,p.v*tw2-ss/2)), q=p.s*.92, X=p.x-p.s/2, Y=p.y-p.s/2; ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fillRect(X-.5,Y-.5,q+1,q+1); ctx.drawImage(ST,sx,sy,ss,ss,X,Y,q,q); ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(X,Y+q-1,q,1); ctx.fillRect(X+q-1,Y,1,q); ctx.fillStyle='rgba(255,215,226,.5)'; ctx.fillRect(X,Y,q,1); ctx.fillRect(X,Y,1,q); const ph=((now*.22)%1.6)-.3, sh=Math.max(0,1-Math.abs(p.x/CW-ph-(p.y/CHh)*.15)*7); if(sh>0){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=p.a*sh*.55; ctx.fillStyle='#ff9fb4'; ctx.fillRect(X,Y,q,q); ctx.globalCompositeOperation='source-over'; } } else ctx.drawImage(SP,p.x-p.s/2,p.y-p.s/2,p.s*.92,p.s*.92);
+    ctx.globalAlpha=p.a; if(ST&&p.u!=null){ const tw2=ST.width, th2=ST.height, ss=Math.min(tw2*.5,16+p.sp*30), sx=Math.min(tw2-ss,Math.max(0,p.u*tw2-ss/2)), sy=Math.min(th2-ss,Math.max(0,p.v*tw2-ss/2)), q=p.s*.92, X=p.x-p.s/2, Y=p.y-p.s/2; ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fillRect(X-.5,Y-.5,q+1,q+1); ctx.fillStyle='#8f1d33'; ctx.fillRect(X,Y,q,q); ctx.globalAlpha=p.a*.85; ctx.drawImage(ST,sx,sy,ss,ss,X,Y,q,q); ctx.globalAlpha=p.a; ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(X,Y+q-1,q,1); ctx.fillRect(X+q-1,Y,1,q); ctx.fillStyle='rgba(255,215,226,.5)'; ctx.fillRect(X,Y,q,1); ctx.fillRect(X,Y,1,q); const ph=((now*.22)%1.6)-.3, sh=Math.max(0,1-Math.abs(p.x/CW-ph-(p.y/CHh)*.15)*7); if(sh>0){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=p.a*sh*.55; ctx.fillStyle='#ff9fb4'; ctx.fillRect(X,Y,q,q); ctx.globalCompositeOperation='source-over'; } } else ctx.drawImage(SP,p.x-p.s/2,p.y-p.s/2,p.s*.92,p.s*.92);
     if(p.sp>(ruby?.982:.985)){ ctx.globalAlpha=p.a*Math.max(0,Math.sin(now*2+p.sp*40)); ctx.fillStyle='#fff'; ctx.fillRect(p.x-1,p.y-p.s*.6,2,p.s*1.2); ctx.fillRect(p.x-p.s*.6,p.y-1,p.s*1.2,2); } }
    ctx.globalAlpha=1; }
   requestAnimationFrame(f); })(); };
 (function(){ const sec=document.getElementById('order'), oc=sec&&sec.querySelector('.onum .oc'), fin=document.getElementById('final');
  CRYS(document.getElementById('owc'),sec,sec&&sec.querySelector('.oword'),['БРИФ','ДИЗАЙН','ЗАПУСК'],()=>{ if(fin&&fin.getBoundingClientRect().top<innerHeight*.92) return -1; if(window.__PROTO&&sec.getBoundingClientRect().top>1) return -2; return Math.max(0,Math.min(2,(parseInt(oc&&oc.textContent,10)||1)-1)); },window.__PROTO?(k=>k===0?Math.min(1,(window.__OP||0)/.24):null):null,()=>window.__ODR||0);
- CRYS(document.getElementById('fwc'),fin,fin&&fin.querySelector('.fq'),['ЕСТЬ ПРОЕКТ?'],()=> fin.getBoundingClientRect().top<innerHeight*.9?0:-1, ()=>Math.max(0,Math.min(1,(.9-fin.getBoundingClientRect().top/innerHeight)/.6)),null,1);
+ CRYS(document.getElementById('fwc'),fin,fin&&fin.querySelector('.fq'),['ХОЧЕШЬ\nТАКОЙ САЙТ?'],()=> fin.getBoundingClientRect().top<innerHeight*.9?0:-1, ()=>Math.max(0,Math.min(1,(.9-fin.getBoundingClientRect().top/innerHeight)/.6)),null,1);
 })();
 // РАБОТЫ → ЧАСЫ одной сценой (lil 07.12): карусель стоит, карточка осыпается квадратами (uOut в шейдере), часы проявляются из темноты без границы
 (function(){ const sec=document.getElementById('order'), wk=document.querySelector('.niz .works'), cl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a))); if(!sec||!wk||window.__PROTO) return;
