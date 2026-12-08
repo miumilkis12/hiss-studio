@@ -68,8 +68,11 @@
  function frame(ts){
    const wt=wk.getBoundingClientRect().top, ot=od?od.getBoundingClientRect().top:1e9;
    const on=wt<=1&&ot>1; window.__PPon=on||(ot<=1&&wt<=1)?1:0; pp.style.opacity=on?'1':'0'; if(od) od.style.opacity=ot>1?'0':'';
-   const target=.26+.74*(window.__wP||0); const dt=Math.min(.1,(ts-(lt||ts))/1000); lt=ts;
-   if(!on){ P=target; requestAnimationFrame(frame); return; }
+   const target=.26+.62*(window.__wP||0); const dt=Math.min(.1,(ts-(lt||ts))/1000); lt=ts;
+   if(!on){ P=target;
+     // заранее, пока лилии сайта ещё на экране: снимок последнего кадра и раскладка квадратов (иначе на стыке подвисало)
+     if(!movers&&W[0].complete&&W[0].naturalWidth&&(window.SCP||0)>.9&&vL.readyState>=2&&!vL.seeking&&vL.duration&&vL.currentTime>vL.duration-.3&&(++mvTry%10===1)){ lc.drawImage(vL,0,0,1280,720); movers=buildMovers(); }
+     requestAnimationFrame(frame); return; }
    let d=(target-P)*(1-Math.pow(.91,dt*60)); const mxs=.36*dt; d=Math.max(-mxs,Math.min(mxs,d)); P+=d;
    const p=P; S.t=ts/1000; S.rev=1; S.tl=0;
    let src;
