@@ -63,6 +63,16 @@
  let car0C=null; function car0(){ if(car0C)return car0C; if(!W.every(i=>i.complete))return cardC; car0C=mk();const k=car0C.getContext('2d');
    k.fillStyle='#050506';k.fillRect(0,0,1280,720); W.map((im,i)=>[i,pose(i,0)]).filter(o=>o[1].vis).sort((a,b)=>a[1].z-b[1].z).forEach(([i,q])=>{k.globalAlpha=q.a;k.drawImage(W[i],q.x-q.w/2,q.y-q.h/2,q.w,q.h);k.strokeStyle='rgba(240,242,245,.9)';k.lineWidth=2;k.strokeRect(q.x-q.w/2,q.y-q.h/2,q.w,q.h);}); k.globalAlpha=1; return car0C; }
  function ROT(p){const g=cl(.46,.72,p)*4,i=Math.min(3,Math.floor(g)),f=g-i;return i+ease(cl(.45,1,f));}
+ // заранее при загрузке (разбор аниматора 08.12): скрытая копия лилий → последний кадр → квадраты, снимок карусели, прогрев шейдера. На стыке только рисуем.
+ { const vH=document.createElement('video'); vH.muted=true; vH.playsInline=true; vH.preload='auto'; vH.src=vL.currentSrc||vL.getAttribute('src')||'liliya-i.mp4';
+   const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:400}):setTimeout(f,60);
+   const go=()=>{ if(movers) return; if(!(W[0].complete&&W[0].naturalWidth)){ setTimeout(go,200); return; }
+     idle(()=>{ lc.drawImage(vH,0,0,1280,720); movers=buildMovers(); window.__ppMv=performance.now()|0; idle(()=>{ car0(); vH.removeAttribute('src'); vH.load();
+       idle(()=>{ try{ m.fillStyle='#050506'; m.fillRect(0,0,1280,720); m.drawImage(lilyC,0,0); S.t=0; S.rev=1; S.fill=1; S.dr=0; S.draw(); }catch(e){} }); }); }); };
+   vH.addEventListener('loadedmetadata',()=>{ vH.currentTime=Math.max(0,vH.duration-.05); },{once:true});
+   vH.addEventListener('seeked',go,{once:true}); vH.load(); setTimeout(()=>{ if(!movers&&vH.readyState<2){ const q=vH.play(); q&&q.then(()=>{vH.pause(); vH.currentTime=Math.max(0,(vH.duration||1)-.05);}).catch(()=>{}); } },3000); }
+ { const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:400}):setTimeout(f,60); const pre2=()=>{ if(movers2) return; if(clkReady&&W.every(i=>i.complete&&i.naturalWidth)) idle(()=>{ if(!movers2) movers2=buildMovers2(); }); else setTimeout(pre2,400); }; setTimeout(pre2,1500);
+   const preC=()=>{ if(clkReady) return; seek(vC,0); if(vC.readyState>=2&&!vC.seeking&&vC.currentTime<.2){qc.fillStyle='#050506';qc.fillRect(0,0,1280,720);qc.drawImage(vC,0,0,1280,720);clkReady=true;} else setTimeout(preC,300); }; setTimeout(preC,800); }
  // прогресс: закреплённый блок работ (0..1) → таймлайн пробы .26..1 (часы на сайте забирают сцену после .87)
  let P=.26, lt=0;
  function frame(ts){
@@ -76,9 +86,9 @@
    let d=(target-P)*(1-Math.pow(.91,dt*60)); const mxs=.36*dt; d=Math.max(-mxs,Math.min(mxs,d)); P+=d;
    const p=P; S.t=ts/1000; S.rev=1; S.tl=0;
    let src;
-   if(p<.42){src='M'; if(vL.readyState>=1&&vL.duration&&!vL.seeking&&Math.abs(vL.currentTime-(vL.duration-.05))>.02) vL.currentTime=vL.duration-.05;} else if(p<.72){src='W';} else if(p<.88){src='X';} else {src='C';seek(vC,cl(.88,1,p));}
+   if(p<.42){src='M'; if(!movers&&vL.readyState>=1&&vL.duration&&!vL.seeking&&Math.abs(vL.currentTime-(vL.duration-.05))>.02) vL.currentTime=vL.duration-.05;} else if(p<.72){src='W';} else if(p<.88){src='X';} else {src='C';seek(vC,cl(.88,1,p));}
    if(p<.88&&!clkReady){seek(vC,0); if(vC.readyState>=2&&!vC.seeking&&vC.currentTime<.2){qc.fillStyle='#050506';qc.fillRect(0,0,1280,720);qc.drawImage(vC,0,0,1280,720);clkReady=true;}}
-   if(src==='M'){ if(vL.readyState>=2&&!vL.seeking){lc.drawImage(vL,0,0,1280,720);if(!movers&&vL.currentTime>vL.duration-.3&&(++mvTry%20===1))movers=buildMovers();}
+   if(src==='M'){ if(!movers&&vL.readyState>=2&&!vL.seeking){lc.drawImage(vL,0,0,1280,720);if(!movers&&vL.currentTime>vL.duration-.3&&(++mvTry%20===1))movers=buildMovers();}
      if(movers)drawMorphGen(movers,lilyC,cardC,cl(.265,.415,p),ts/1000,{c:car0(),a:sst(.37,.415,p)},.9); else if(vL.readyState>=2)m.drawImage(vL,0,0,1280,720); }
    else if(src==='W'){ drawCarousel(ROT(p)); }
    else if(src==='X'){ if(!movers2&&clkReady&&W.every(i=>i.complete)&&(++mv2Try%20===1))movers2=buildMovers2();
