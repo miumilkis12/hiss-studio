@@ -212,7 +212,7 @@ html.lock{overflow:hidden}
 </section>
 
 <section class="order" id="order">
- <div class="bg"></div><video class="ocv" id="ocvid" aria-hidden="true" muted playsinline loop preload="auto"><source src="chasy.webm" type="video/webm"><source src="chasy.mp4" type="video/mp4"></video><canvas id="owc" aria-hidden="true"></canvas><canvas id="ccv" data-src="ocvid" data-fit="cover" data-nofb="1" data-rb="1" aria-hidden="true"></canvas><div class="oshade" aria-hidden="true"></div>
+ <div class="bg"></div><video class="ocv" id="ocvid" aria-hidden="true" muted playsinline loop preload="auto"><source src="chasy-k.mp4" type="video/mp4"><source src="chasy.webm" type="video/webm"></video><canvas id="owc" aria-hidden="true"></canvas><canvas id="ccv" data-src="ocvid" data-fit="cover" data-nofb="1" data-rb="1" aria-hidden="true"></canvas><div class="oshade" aria-hidden="true"></div>
  <div class="in">
   <div class="m lbl"><span class="br">как работаем</span></div>
   <div class="onum m"><span class="oc">01</span> / 03</div>
@@ -335,7 +335,8 @@ html.lock{overflow:hidden}
   for(const s of SN)s.tr.forEach((c,i)=>{const k=1-i/s.tr.length,sz=CS*(out>0?.9-out*.5:(i?.82:.92)),o=(CS-sz)/2;chromeCell(c.x+o,c.y+o,Math.max(2,sz),Math.pow(k,1.4)*(1-Math.min(1,out/.9)));});
   lx.globalAlpha=1;}
  snInit();addEventListener('resize',snInit);
- function an(){const t=window.__ldT!=null?window.__ldT:(performance.now()-t0)/1000,L=2.2;snDraw(t,L);const k=Math.min(1,t/L);ln.textContent=String(Math.round(k*k*(3-2*k)*100)).padStart(3,'0');lb.style.width=(k*100)+'%';
+ let LD=null; function rdy(){ const it=[]; document.querySelectorAll('video').forEach(v=>{ if(v.preload!=='none'&&(v.currentSrc||v.getAttribute('src')||v.querySelector('source'))) it.push(v.readyState>=2?1:v.readyState/2); }); const im=[...document.images]; it.push(im.length?im.filter(i=>i.complete).length/im.length:1); it.push(document.readyState==='complete'?1:0); it.push(document.fonts&&document.fonts.status!=='loaded'?0:1); if(window.__PROTO) it.push(window.__ppMv?1:0); return it.reduce((a,b)=>a+b,0)/it.length; }
+ function an(){const t=window.__ldT!=null?window.__ldT:(performance.now()-t0)/1000; if(t<.05) LD=null; let r=1; if(LD==null){ r=window.__ldT!=null||t>12?1:rdy(); if(r>=1&&t>=2.2) LD=t; } const L=LD!=null?LD:1e9; snDraw(t,L);const k=LD!=null?1:Math.min(t/2.2,r)*.99;ln.textContent=String(Math.round(k*k*(3-2*k)*100)).padStart(3,'0');lb.style.width=(k*100)+'%';
   if(t>L)ld.classList.add('out');const u=t-L-.1;S.rev=Math.max(0,Math.min(1,u/1.6));S.fill=Math.max(0,Math.min(1,(u-1.4)/2.2));if(u>2.4)document.body.classList.add('on');
   if(u<5||window.__ldT!=null)requestAnimationFrame(an);else run=0;}
  document.getElementById('again').addEventListener('click',start);start();})();
@@ -510,14 +511,14 @@ window.CRYS=function(cv,sec,el,W,getK,getProg,getFall,ruby){ const eQ=t=>1-Math.
     const dx=p.x-mx, dy=p.y-my, dd=dx*dx+dy*dy; if(dd<6400){const q=(1-Math.sqrt(dd)/80)*3;p.vx+=dx/Math.sqrt(dd+1)*q;p.vy+=dy/Math.sqrt(dd+1)*q;}
     p.x+=p.vx; p.y+=p.vy; }
     if(cur<0&&getFall&&p.fx!=null){ const ff=cl(p.d*1.2,p.d*1.2+.55,getFall()); p.x=p.fx+(p.tx-p.fx)*.3*ff; p.y=p.fy+ff*ff*CHh*1.25; p.vx=p.vy=0; p.a=1-cl(.7,1,ff); }
-    else if(cur>=0&&getProg&&p.sx!=null){ const tt=eQ(cl(p.d*1.3,p.d*1.3+.5,getProg())); p.x=p.sx+(p.tx-p.sx)*tt; p.y=p.sy+(p.ty-p.sy)*tt; p.vx=p.vy=0; p.a=p.ta*tt; p.s=p.ts; }
+    else if(cur>=0&&getProg&&p.sx!=null&&getProg(cur)!=null){ const tt=eQ(cl(p.d*1.3,p.d*1.3+.5,getProg(cur))); p.x=p.sx+(p.tx-p.sx)*tt; p.y=p.sy+(p.ty-p.sy)*tt; p.vx=p.vy=0; p.a=p.ta*tt; p.s=p.ts; }
     if(p.a<.01||p.y>CHh+40) continue; const tw=.85+.15*Math.sin(now*3+p.sp*20);
     ctx.globalAlpha=p.a; if(ST&&p.u!=null){ const tw2=ST.width, th2=ST.height, ss=Math.min(tw2*.5,16+p.sp*30), sx=Math.min(tw2-ss,Math.max(0,p.u*tw2-ss/2)), sy=Math.min(th2-ss,Math.max(0,p.v*tw2-ss/2)), q=p.s*.92, X=p.x-p.s/2, Y=p.y-p.s/2; ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fillRect(X-.5,Y-.5,q+1,q+1); ctx.drawImage(ST,sx,sy,ss,ss,X,Y,q,q); ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(X,Y+q-1,q,1); ctx.fillRect(X+q-1,Y,1,q); ctx.fillStyle='rgba(255,215,226,.5)'; ctx.fillRect(X,Y,q,1); ctx.fillRect(X,Y,1,q); const ph=((now*.22)%1.6)-.3, sh=Math.max(0,1-Math.abs(p.x/CW-ph-(p.y/CHh)*.15)*7); if(sh>0){ ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=p.a*sh*.55; ctx.fillStyle='#ff9fb4'; ctx.fillRect(X,Y,q,q); ctx.globalCompositeOperation='source-over'; } } else ctx.drawImage(SP,p.x-p.s/2,p.y-p.s/2,p.s*.92,p.s*.92);
     if(p.sp>(ruby?.982:.985)){ ctx.globalAlpha=p.a*Math.max(0,Math.sin(now*2+p.sp*40)); ctx.fillStyle='#fff'; ctx.fillRect(p.x-1,p.y-p.s*.6,2,p.s*1.2); ctx.fillRect(p.x-p.s*.6,p.y-1,p.s*1.2,2); } }
    ctx.globalAlpha=1; }
   requestAnimationFrame(f); })(); };
 (function(){ const sec=document.getElementById('order'), oc=sec&&sec.querySelector('.onum .oc'), fin=document.getElementById('final');
- CRYS(document.getElementById('owc'),sec,sec&&sec.querySelector('.oword'),['БРИФ','ДИЗАЙН','ЗАПУСК'],()=>{ if(fin&&fin.getBoundingClientRect().top<innerHeight*.92) return -1; if(window.__PROTO&&sec.getBoundingClientRect().top>1) return -2; return Math.max(0,Math.min(2,(parseInt(oc&&oc.textContent,10)||1)-1)); },null,()=>window.__ODR||0);
+ CRYS(document.getElementById('owc'),sec,sec&&sec.querySelector('.oword'),['БРИФ','ДИЗАЙН','ЗАПУСК'],()=>{ if(fin&&fin.getBoundingClientRect().top<innerHeight*.92) return -1; if(window.__PROTO&&sec.getBoundingClientRect().top>1) return -2; return Math.max(0,Math.min(2,(parseInt(oc&&oc.textContent,10)||1)-1)); },window.__PROTO?(k=>k===0?Math.min(1,(window.__OP||0)/.24):null):null,()=>window.__ODR||0);
  CRYS(document.getElementById('fwc'),fin,fin&&fin.querySelector('.fq'),['ЕСТЬ ПРОЕКТ?'],()=> fin.getBoundingClientRect().top<innerHeight*.9?0:-1, ()=>Math.max(0,Math.min(1,(.9-fin.getBoundingClientRect().top/innerHeight)/.6)),null,1);
 })();
 // РАБОТЫ → ЧАСЫ одной сценой (lil 07.12): карусель стоит, карточка осыпается квадратами (uOut в шейдере), часы проявляются из темноты без границы
