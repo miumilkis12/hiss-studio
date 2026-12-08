@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HISS — лилии сеткой, проба</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050506;color:#eef0f2;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.scene{height:420vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1400px}
+#gcv{position:absolute;inset:-4%;width:108%;height:108%;display:block;transform-origin:50% 60%;will-change:transform}
+#gvid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+  .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,6,.85) 0%,rgba(5,5,6,.55) 32%,transparent 55%);opacity:0;transition:opacity .8s}.shade.on{opacity:1}
+svg.stems{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.txt{position:absolute;left:6vw;top:50%;transform:translateY(-50%);max-width:34ch;z-index:3;text-shadow:0 2px 16px #000,0 0 3px #000}
+.txt .lbl{font-size:11px;letter-spacing:.3em;color:#8d9298;text-transform:uppercase}
+.txt h2{font-weight:600;font-size:clamp(28px,3.4vw,56px);line-height:1.05;letter-spacing:-.03em;margin:18px 0 22px;text-transform:uppercase}
+.txt p{font-size:14px;line-height:1.7;color:#cfd2d6}
+.txt ul{list-style:none;margin-top:26px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c0c4c8}
+.txt li{padding:9px 0;border-top:1px solid rgba(192,196,200,.22)}.txt li span{color:#8d9298;margin-right:14px}
+.txt>*{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}.txt.on>*{opacity:1;transform:none}
+.txt.on>*:nth-child(2){transition-delay:.1s}.txt.on>*:nth-child(3){transition-delay:.2s}.txt.on>*:nth-child(4){transition-delay:.3s}
+.hint{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:#8d9298;text-transform:uppercase;z-index:4}
+.tail{height:60vh;display:flex;align-items:center;justify-content:center;color:#8d9298;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+@media (max-width:760px){.txt{left:20px;right:20px;top:auto;bottom:8vh;transform:none}.txt ul{display:none}}
+</style></head><body>
+<section class="scene"><div class="stick">
+<video id="gvid" muted playsinline preload="auto"><source src="liliya-i.mp4" type="video/mp4"></video>
+<canvas id="gcv" data-src="gvid" data-fit="cover" data-lt=".42" data-up="1"></canvas>
+<svg class="stems" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+  <linearGradient id="chr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5a5f66"/><stop offset=".35" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#8d939a"/><stop offset=".7" stop-color="#ffffff"/><stop offset="1" stop-color="#b9bec4"/></linearGradient>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <g fill="none" stroke="url(#chr)" stroke-linecap="round" filter="url(#gl)" id="stems"></g>
+ <g id="buds" fill="#fff" filter="url(#gl)"></g>
+</svg>
+<div class="shade" id="shade"></div><div class="txt" id="txt"><div class="lbl">[ манифест ]</div><h2>Сайты, которые запоминают</h2><p>Сайт не обязан быть скучным. Я делаю такие, после которых тебе пишут: «а можно так же?»</p>
+<ul><li><span>01</span>лендинги и визитки</li><li><span>02</span>анимационные сайты: скролл, 3D, частицы</li><li><span>03</span>приложения и сервисы для ИИ</li><li><span>04</span>айдентика и обложки</li></ul></div>
+</div></section>
+<div class="tail">дальше работы</div>
+<div class="hint">листай ↓</div>
+<script>window.__GRID_MANUAL=1</script>
+<script src="grid.js"></script>
+<script>
+(function(){
+ // хромовые стебли: тонкие изогнутые линии растут снизу до самого верха, на концах вспыхивают бутоны-звёзды
+ const g=document.getElementById('stems'),bd=document.getElementById('buds'),N=9,paths=[],buds=[];
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let i=0;i<N;i++){const x0=80+i*(840/(N-1))+(rnd()-.5)*40, top=20+rnd()*120, sw=(rnd()-.5)*160;
+  const d=`M${x0},1010 C${x0+sw*.3},760 ${x0-sw},520 ${x0+sw*.5},${top+260} S${x0-sw*.4},${top+60} ${x0+sw*.2},${top}`;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('stroke-width',(.8+rnd()*1.4).toFixed(2));p.setAttribute('vector-effect','non-scaling-stroke');g.appendChild(p);
+  const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','0');bd.appendChild(c);
+  paths.push({p,L,d0:.04+rnd()*.12,len:.45+rnd()*.25});buds.push(c);}
+ const v=document.getElementById('gvid'),S=window.GRID,sc=document.querySelector('.scene'),cv=document.getElementById('gcv'),tx=document.getElementById('txt');
+ let P=0,Pt=0,last=-1;const cl=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+ function prog(){const r=sc.getBoundingClientRect();return cl(0,1,-r.top/(r.height-innerHeight));}
+ window.__setP=p=>{Pt=P=p;};
+ function frame(ts){
+  Pt=window.__fixP!=null?window.__fixP:prog(); P+=(Pt-P)*.12; if(window.__fixP!=null)P=Pt;
+  S.t=ts/1000; S.rev=cl(0,.3,P); S.fill=cl(.08,.7,P);
+  // лёгкий 3D-поворот при скролле, как у лилии
+  S.tl=Math.sin(P*Math.PI*1.2-.3)*.9;
+  cv.style.transform=`rotateY(${(S.tl*9).toFixed(2)}deg) rotateX(${(2-P*4).toFixed(2)}deg) scale(${(1.02+P*.06).toFixed(3)})`;
+  // видео цветов идёт вместе со скроллом
+  if(v.readyState>=1&&v.duration){const t=Math.min(v.duration-.05,cl(.04,.85,P)*v.duration); if(Math.abs(t-last)>.02){v.currentTime=t;last=t;}}
+  // стебли растут, бутоны загораются на верхушках
+  paths.forEach((o,i)=>{const k=cl(o.d0,o.d0+o.len,P);o.p.style.strokeDashoffset=o.L*(1-k);
+   const pt=o.p.getPointAtLength(o.L*Math.max(.001,k)),c=buds[i];c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',(k>.02&&k<1?2.2:k>=1?3.4:0)+'');c.style.opacity=k>.02?1:0;});
+  tx.classList.toggle('on',P>.42&&P<.97);document.getElementById('shade').classList.toggle('on',P>.4&&P<.97);
+  S.draw(); requestAnimationFrame(frame);}
+ requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
