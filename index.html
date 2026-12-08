@@ -58,7 +58,10 @@ html,body{background:#050506;color:#eef0f2;font-family:"IBM Plex Mono",ui-monosp
 .niz .br{display:inline-flex;gap:.6em}
 .niz #owc{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:4;pointer-events:none}.niz .order .oword{font-size:clamp(66px,11.8vw,200px)!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background:none!important;filter:none!important}
 .niz #ccv{transform:scaleX(1.1)}
-.niz #fwc{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3;pointer-events:none;filter:drop-shadow(0 0 14px rgba(190,30,70,.55)) drop-shadow(0 0 30px rgba(120,10,40,.28))}.niz .final .fq{color:transparent!important;-webkit-text-fill-color:transparent!important;background:none!important;text-shadow:none!important}
+.niz #fwc{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3;pointer-events:none;filter:drop-shadow(0 0 14px rgba(190,30,70,.55)) drop-shadow(0 0 30px rgba(120,10,40,.28))}.niz .final .fq{font-weight:600!important;letter-spacing:-.02em!important;text-transform:uppercase;background:none!important;color:#f6f7f9!important;-webkit-text-fill-color:#f6f7f9!important;text-shadow:0 2px 3px #000,0 0 28px rgba(140,18,44,.7),0 0 60px rgba(0,0,0,.9)!important;filter:none!important;position:relative;z-index:5!important;padding-top:.12em}
+.niz .final p,.niz .final .tlink,.niz .final .lbl{position:relative;z-index:5!important}
+.niz .final p{color:#f1f2f4!important;font-size:17px!important;background:rgba(5,5,6,.78);padding:10px 18px;border:1px solid rgba(192,196,200,.18)}
+.niz .final::before{content:'';position:absolute;left:50%;top:50%;width:min(1200px,110vw);height:70vh;transform:translate(-50%,-50%);background:radial-gradient(ellipse closest-side,rgba(5,5,6,.8) 35%,rgba(5,5,6,0) 100%);z-index:3;pointer-events:none}
 .niz .order .odesc{background:radial-gradient(ellipse closest-side,rgba(5,5,6,.82) 55%,rgba(5,5,6,0) 100%)!important;padding:22px 56px!important}
 .niz .foot .sword{background:none!important;overflow:visible!important}.niz .foot .sword:after{display:none}.niz .works .bg{display:none!important}.niz .works{background:#050506!important}.niz .foot .swp{margin-top:0!important;padding-bottom:6vh!important}.niz section.order{background:linear-gradient(180deg,rgba(5,5,6,0) 0,#050506 45vh)!important}.niz .niz-x,.niz section.final{background:linear-gradient(180deg,rgba(5,5,6,0) 0,#050506 40vh)!important}.niz #fcv{-webkit-mask:radial-gradient(ellipse 34% 48% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 34% 48% at 50% 50%,#000 55%,transparent 100%)}.niz #scv{position:absolute;left:-4%;top:-10%;width:108%;height:120%;display:block;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}.niz .foot .sword{border-radius:0!important;box-shadow:none!important}
 .niz #ccv,.niz #fcv{position:absolute;inset:0;width:100%;height:100%;display:block}.niz .final .bg{display:none}.niz #fcv{opacity:.9;filter:brightness(.55) contrast(1.1)}
@@ -137,7 +140,7 @@ html.lock{overflow:hidden}
 .niz .final{min-height:100vh!important;gap:0!important}
 .niz .final .bg{filter:brightness(.28)!important}
 .niz .final .lbl{color:#9a9ea4;margin-bottom:4vh}
-.niz .final .fq{font-size:clamp(40px,8vw,140px);line-height:1!important;font-weight:600;letter-spacing:-.03em;text-transform:uppercase;color:#fff}
+.niz .final .fq{font-size:clamp(46px,8vw,140px);line-height:.95!important;font-weight:600;letter-spacing:-.03em;text-transform:uppercase;color:#fff}
 .niz .final p{margin-top:2.6vh;font-size:15px!important;color:#cfd1d4!important}
 .niz .tlink{margin-top:5vh;display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#c0c4c8;text-decoration:none;border-bottom:1px solid rgba(192,196,200,.5);padding-bottom:6px;transition:color .3s,border-color .3s}
 .niz .tlink:hover{color:#fff;border-color:#fff}
@@ -519,7 +522,7 @@ window.CRYS=function(cv,sec,el,W,getK,getProg,getFall,ruby){ const eQ=t=>1-Math.
   requestAnimationFrame(f); })(); };
 (function(){ const sec=document.getElementById('order'), oc=sec&&sec.querySelector('.onum .oc'), fin=document.getElementById('final');
  CRYS(document.getElementById('owc'),sec,sec&&sec.querySelector('.oword'),['БРИФ','ДИЗАЙН','ЗАПУСК'],()=>{ if(fin&&fin.getBoundingClientRect().top<innerHeight*.92) return -1; if(window.__PROTO&&sec.getBoundingClientRect().top>1) return -2; return Math.max(0,Math.min(2,(parseInt(oc&&oc.textContent,10)||1)-1)); },window.__PROTO?(k=>k===0?Math.min(1,(window.__OP||0)/.24):null):null,()=>window.__ODR||0);
- CRYS(document.getElementById('fwc'),fin,fin&&fin.querySelector('.fq'),['ХОЧЕШЬ\nТАКОЙ САЙТ?'],()=> fin.getBoundingClientRect().top<innerHeight*.9?0:-1, ()=>Math.max(0,Math.min(1,(.9-fin.getBoundingClientRect().top/innerHeight)/.6)),null,1);
+ if(0)CRYS(document.getElementById('fwc'),fin,fin&&fin.querySelector('.fq'),['ХОЧЕШЬ\nТАКОЙ САЙТ?'],()=> fin.getBoundingClientRect().top<innerHeight*.9?0:-1, ()=>Math.max(0,Math.min(1,(.9-fin.getBoundingClientRect().top/innerHeight)/.6)),null,1);
 })();
 // РАБОТЫ → ЧАСЫ одной сценой (lil 07.12): карусель стоит, карточка осыпается квадратами (uOut в шейдере), часы проявляются из темноты без границы
 (function(){ const sec=document.getElementById('order'), wk=document.querySelector('.niz .works'), cl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a))); if(!sec||!wk||window.__PROTO) return;
