@@ -180,7 +180,7 @@ html.lock{overflow:hidden}
 .ld .c{background:#050506;padding:4px 8px}
 </style></head><body>
 <video id="gvid" muted playsinline preload="none"><source src="povorot.mp4" type="video/mp4"></video>
-<img id="gimg" src="p.jpg" style="display:none">
+<img id="gimg" style="display:none"><script>document.getElementById('gimg').src=window.__MOB?'p-m.jpg':'p.jpg'</script>
 <canvas id="gcv" data-src="gvid"></canvas>
 <video id="gvLi" muted playsinline preload="auto" style="display:none"></video><script>document.getElementById('gvLi').src=window.__MOB?'liliya-i-m.mp4':'liliya-i.mp4'</script>
 <div id="lily"><canvas id="lcv" data-src="gvLi" data-fit="cover" data-lt=".42" data-up="1"></canvas>
@@ -281,8 +281,8 @@ html.lock{overflow:hidden}
  const N=window.__MOB?{L:1,BL:7}:{L:42,R:36,UL:37,U:32,D:25,BL:7}, F={};
  const fc=document.createElement('canvas'); fc.id='gfr'; fc.width=600; fc.height=1067; fc.style.display='none'; document.body.appendChild(fc);
  const g=fc.getContext('2d');
- function load(k){F[k]=[];for(let i=1;i<=N[k];i++){const im=new Image();im.decoding='async';im.src='fr/'+k+'/'+String(i).padStart(2,'0')+'.jpg';F[k].push(im);}}
- (window.__MOB?['L','BL']:['L','R','BL']).forEach(load); addEventListener('load',()=>{let q=window.__MOB?[]:['UL','U','D'];(function n(){if(!q.length)return;load(q.shift());setTimeout(n,500);})();});
+ function load(k){F[k]=[];for(let i=1;i<=N[k];i++){const im=new Image();im.decoding='async';im.src=(window.__MOB&&(k=='L'||k=='BL')?'fr-m/':'fr/')+k+'/'+String(i).padStart(2,'0')+'.jpg';F[k].push(im);}}
+ (window.__MOB?['L','BL']:['L','BL']).forEach(load); window.__fr0=F.L[0]; if(!window.__MOB) setTimeout(()=>load('R'),1500); addEventListener('load',()=>{let q=window.__MOB?[]:['UL','U','D'];(function n(){if(!q.length)return;load(q.shift());setTimeout(n,500);})();});
  const ok=im=>im&&im.complete&&im.naturalWidth>0;
  let mx=-1,my=-1,cur='L',ct=0,cv=0,prev=null,fadeT=0,blinkT=-1,nextBlink=performance.now()+2500;
  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;});
@@ -338,8 +338,8 @@ html.lock{overflow:hidden}
   for(const s of SN)s.tr.forEach((c,i)=>{const k=1-i/s.tr.length,sz=CS*(out>0?.9-out*.5:(i?.82:.92)),o=(CS-sz)/2;chromeCell(c.x+o,c.y+o,Math.max(2,sz),Math.pow(k,1.4)*(1-Math.min(1,out/.9)));});
   lx.globalAlpha=1;}
  snInit();addEventListener('resize',snInit);
- let LD=null; function rdy(){ const it=[]; document.querySelectorAll('video').forEach(v=>{ if(v.preload!=='none'&&(v.currentSrc||v.getAttribute('src')||v.querySelector('source'))) it.push(v.readyState>=2?1:v.readyState/2); }); const im=[...document.images]; it.push(im.length?im.filter(i=>i.complete).length/im.length:1); it.push(document.readyState==='complete'?1:0); it.push(document.fonts&&document.fonts.status!=='loaded'?0:1); if(window.__PROTO) it.push(window.__ppMv?1:0); return it.reduce((a,b)=>a+b,0)/it.length; }
- function an(){const t=window.__ldT!=null?window.__ldT:(performance.now()-t0)/1000; if(t<.05) LD=null; let r=1; if(LD==null){ r=window.__ldT!=null||t>12?1:rdy(); if(r>=1&&t>=2.2) LD=t; } const L=LD!=null?LD:1e9; { const lock=LD==null&&window.__ldT==null&&!/[?&]rec/.test(location.search); const ov=lock?'hidden':''; if(document.documentElement.style.overflow!==ov) document.documentElement.style.overflow=ov; } snDraw(t,L);const k=LD!=null?1:Math.min(t/2.2,r)*.99;ln.textContent=String(Math.round(k*k*(3-2*k)*100)).padStart(3,'0');lb.style.width=(k*100)+'%';
+ let LD=null; function rdy(){ const ok=im=>!!(im&&im.complete&&im.naturalWidth); const g=document.getElementById('gimg'); const it=[ok(g)?1:0, ok(window.__fr0)?1:0, document.fonts&&document.fonts.status!=='loaded'?0:1]; return it.reduce((a,b)=>a+b,0)/it.length; }
+ function an(){const t=window.__ldT!=null?window.__ldT:(performance.now()-t0)/1000; if(t<.05) LD=null; let r=1; if(LD==null){ r=window.__ldT!=null||t>5?1:rdy(); if(r>=1&&t>=2.2) LD=t; } const L=LD!=null?LD:1e9; { const lock=LD==null&&window.__ldT==null&&!/[?&]rec/.test(location.search); const ov=lock?'hidden':''; if(document.documentElement.style.overflow!==ov) document.documentElement.style.overflow=ov; } snDraw(t,L);const k=LD!=null?1:Math.min(t/2.2,r)*.99;ln.textContent=String(Math.round(k*k*(3-2*k)*100)).padStart(3,'0');lb.style.width=(k*100)+'%';
   if(t>L)ld.classList.add('out');const u=t-L-.1;S.rev=Math.max(0,Math.min(1,u/1.6));S.fill=Math.max(0,Math.min(1,(u-1.4)/2.2));if(u>2.4)document.body.classList.add('on');
   if(u<5||window.__ldT!=null)requestAnimationFrame(an);else run=0;}
  document.getElementById('again').addEventListener('click',start);start();})();
