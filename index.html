@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>window.__MOB=matchMedia("(max-width:760px)").matches||matchMedia("(hover:none) and (pointer:coarse)").matches;</script>
 <title>HISS Studio — главная, проба сетки</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@ html,body{background:#050506;color:#eef0f2;font-family:"IBM Plex Mono",ui-monosp
 .ld .bar{width:min(240px,50vw);height:1px;background:rgba(192,196,200,.25)}.ld .bar i{display:block;height:100%;width:0;background:#e9ecef}
 .again{position:fixed;right:44px;bottom:60px;z-index:4;background:none;border:1px solid rgba(192,196,200,.4);color:#c0c4c8;font:inherit;font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
 .again:hover{color:#fff;border-color:#fff}
-@media (max-width:760px){.top{left:20px;right:20px;top:22px}.top span{display:none}.nm{top:auto;bottom:90px;transform:none}.nm.l{left:20px}.nm.r{right:20px}.nm i{display:none}.bot{left:20px;right:20px}}
+@media (max-width:760px){.top{left:20px;right:20px;top:22px}.top span{display:none}.nm{top:auto;bottom:90px;transform:none}.nm.l{left:20px}.nm.r{right:20px}.nm i{display:none}.bot{left:20px;right:20px;bottom:auto;top:58px;font-size:9px;letter-spacing:.24em}.again{display:none}.nm{bottom:76px}}
 .niz{--blk:#0D0E11;--glass:#1A1B20;--ink:#121316;--milk:#EEE8DC;--mute:#9A9EA4;--steel:#C0C4C8;--fog:#E9E6E0;--cherry:#5E0B1F;
 --chrome:linear-gradient(180deg,#ffffff 0%,#f4f6f7 16%,#aeb4b8 38%,#3f4448 51%,#dfe3e6 62%,#ffffff 72%,#8d9499 100%)}
 .niz .m{font-family:"Cormorant SC",Georgia,serif;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
@@ -182,7 +182,7 @@ html.lock{overflow:hidden}
 <video id="gvid" muted playsinline preload="none"><source src="povorot.mp4" type="video/mp4"></video>
 <img id="gimg" src="p.jpg" style="display:none">
 <canvas id="gcv" data-src="gvid"></canvas>
-<video id="gvLi" muted playsinline preload="auto" src="liliya-i.mp4" style="display:none"></video>
+<video id="gvLi" muted playsinline preload="auto" style="display:none"></video><script>document.getElementById('gvLi').src=window.__MOB?'liliya-i-m.mp4':'liliya-i.mp4'</script>
 <div id="lily"><canvas id="lcv" data-src="gvLi" data-fit="cover" data-lt=".42" data-up="1"></canvas>
 <svg class="stems" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
  <defs>
@@ -201,7 +201,7 @@ html.lock{overflow:hidden}
  <div class="pp" id="pp"><canvas id="pgcv" data-src="pmix" data-fit="cover"></canvas>
   <div id="phero" role="button" tabindex="0" aria-label="открыть работу"><img id="pheroImg" alt=""><span class="go">открыть →</span></div>
   <div class="pp-lbl" id="plbl"><b>[ работы ]</b><span>листай</span></div><div class="pp-cnt" id="pcnt">01 / 05</div>
-  <canvas id="pmix" width="1280" height="720"></canvas><video id="pvC" muted playsinline preload="auto" src="pp-chasy.mp4"></video></div>
+  <canvas id="pmix" width="1280" height="720"></canvas><video id="pvC" muted playsinline preload="auto"></video><script>document.getElementById('pvC').src=window.__MOB?'pp-chasy-m.mp4':'pp-chasy.mp4'</script></div>
  <div class="bg"></div>
  <canvas id="wgl"></canvas>
  <div class="lbl m"><span class="br sec-lbl">работы</span><span class="mute">листай и нажми</span></div>
@@ -215,7 +215,7 @@ html.lock{overflow:hidden}
 </section>
 
 <section class="order" id="order">
- <div class="bg"></div><video class="ocv" id="ocvid" aria-hidden="true" muted playsinline loop preload="auto"><source src="chasy-k.mp4" type="video/mp4"><source src="chasy.webm" type="video/webm"></video><canvas id="owc" aria-hidden="true"></canvas><canvas id="ccv" data-src="ocvid" data-fit="cover" data-nofb="1" data-rb="1" aria-hidden="true"></canvas><div class="oshade" aria-hidden="true"></div>
+ <div class="bg"></div><video class="ocv" id="ocvid" aria-hidden="true" muted playsinline loop preload="auto"></video><script>document.getElementById('ocvid').src=window.__MOB?'chasy-k-m.mp4':'chasy-k.mp4'</script><canvas id="owc" aria-hidden="true"></canvas><canvas id="ccv" data-src="ocvid" data-fit="cover" data-nofb="1" data-rb="1" aria-hidden="true"></canvas><div class="oshade" aria-hidden="true"></div>
  <div class="in">
   <div class="m lbl"><span class="br">как работаем</span></div>
   <div class="onum m"><span class="oc">01</span> / 03</div>
@@ -278,11 +278,11 @@ html.lock{overflow:hidden}
 // UR = krug 0–2 с (вправо, потом вверх), D = vniz, BL = моргание (vpravo-1 0.30–0.52 с).
 // Голова двигается ТОЛЬКО за мышью: направление от её глаз к курсору. Мышь стоит — взгляд держится, только моргает.
 (function(){const S=window.GRID,c=document.getElementById('gcv');
- const N={L:42,R:36,UL:37,U:32,D:25,BL:7}, F={};
+ const N=window.__MOB?{L:1,BL:7}:{L:42,R:36,UL:37,U:32,D:25,BL:7}, F={};
  const fc=document.createElement('canvas'); fc.id='gfr'; fc.width=600; fc.height=1067; fc.style.display='none'; document.body.appendChild(fc);
  const g=fc.getContext('2d');
  function load(k){F[k]=[];for(let i=1;i<=N[k];i++){const im=new Image();im.decoding='async';im.src='fr/'+k+'/'+String(i).padStart(2,'0')+'.jpg';F[k].push(im);}}
- ['L','R','BL'].forEach(load); addEventListener('load',()=>{let q=['UL','U','D'];(function n(){if(!q.length)return;load(q.shift());setTimeout(n,500);})();});
+ (window.__MOB?['L','BL']:['L','R','BL']).forEach(load); addEventListener('load',()=>{let q=window.__MOB?[]:['UL','U','D'];(function n(){if(!q.length)return;load(q.shift());setTimeout(n,500);})();});
  const ok=im=>im&&im.complete&&im.naturalWidth>0;
  let mx=-1,my=-1,cur='L',ct=0,cv=0,prev=null,fadeT=0,blinkT=-1,nextBlink=performance.now()+2500;
  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;});

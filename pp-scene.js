@@ -102,6 +102,10 @@
        cv.style.transform=`rotateY(${(tl*9).toFixed(2)}deg) rotateX(${((2-lp*4)*j).toFixed(2)}deg) scale(${(1+(.02+lp*.06)*j).toFixed(3)})`; }
      else if(cv.style.transform){ cv.style.transform=''; cv.style.inset=''; cv.style.width=''; cv.style.height=''; }
      S.tl=tl; }
+   // телефон (вертикальный экран): сцена 16:9 не обрезается, а сжимается в полосу по ширине (карусель целиком), к лилиям и часам — снова на весь экран
+   { const r0=pp.getBoundingClientRect(), port=r0.height>r0.width*1.15;
+     if(port){ const bnd=src==='M'?ease(cl(.33,.42,p)):src==='W'?1:src==='X'?1-ease(cl(.78,.88,p)):0, band=Math.min(1,(r0.width*720/1280*1.3)/r0.height), bh=1-(1-band)*bnd;
+       if(bnd>0){ cv.style.top=((1-bh)/2*100).toFixed(2)+'%'; cv.style.height=(bh*100).toFixed(2)+'%'; cv.style.bottom='auto'; } else if(cv.style.top){ cv.style.top=''; cv.style.height=''; cv.style.bottom=''; } } }
    S.fill=1; S.dr=0; S.draw();
    const rot=ROT(p), ci=Math.round(rot), q=pose(ci,rot), r=cv.getBoundingClientRect();
    const k=Math.max(r.width/1280,r.height/720), ox=(r.width-1280*k)/2, oy=(r.height-720*k)/2;
@@ -109,7 +113,7 @@
    const ha=src==='W'?ease(cl(.44,.48,p))*(1-ease(cl(.71,.74,p)))*near:0;
    hero.style.opacity=ha.toFixed(3);hero.style.pointerEvents=ha>.6?'auto':'none';
    if(ha>0){ if(heroImg.dataset.i!=ci){heroImg.src=W[ci].src;heroImg.dataset.i=ci;}
-     hero.style.left=(ox+(q.x-q.w/2)*k)+'px';hero.style.top=(oy+(q.y-q.h/2)*k)+'px';hero.style.width=(q.w*k)+'px';hero.style.height=(q.h*k)+'px';}
+     { const pr=pp.getBoundingClientRect(), dx=r.left-pr.left, dy=r.top-pr.top; hero.style.left=(dx+ox+(q.x-q.w/2)*k)+'px';hero.style.top=(dy+oy+(q.y-q.h/2)*k)+'px'; }hero.style.width=(q.w*k)+'px';hero.style.height=(q.h*k)+'px';}
    const la=src==='W'?ease(cl(.44,.48,p))*(1-ease(cl(.72,.75,p))):0; lbl.style.opacity=la; cnt.style.opacity=la;
    cnt.textContent='0'+(ci+1)+' / 05';
    requestAnimationFrame(frame);
