@@ -146,7 +146,7 @@ window.makeGrid = function (cv, opt) {
     const src = pick(); // пока новое видео подгружается, держим последний кадр (без мигания фото)
     let w = lastWH[0], h = lastWH[1];
     if (src) { const sw = src.videoWidth || src.naturalWidth || (src.tagName === "CANVAS" ? src.width : 0), sh = src.videoHeight || src.naturalHeight || (src.tagName === "CANVAS" ? src.height : 0);
-      if (sw && (src.readyState === undefined || src.readyState >= 2)) { const tk = src.tagName === 'VIDEO' ? src.currentTime + (src.__pv || 0) * 1e4 : src.tagName === 'CANVAS' ? -1 : 0; if (src !== lastSrc || tk !== lastTk || tk === -1) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); lastSrc = src; lastTk = (src.seeking || src.paused === false) ? NaN : tk; } w = sw; h = sh; lastWH = [w, h]; if (src.tagName === 'VIDEO') up1 = true; } } // 11.12: тот же кадр/картинку повторно в видеокарту не грузим (телефон)
+      if (sw && (src.readyState === undefined || src.readyState >= 2)) { const tk = src.tagName === 'VIDEO' ? (window.__SAF ? -1 : src.currentTime + (src.__pv || 0) * 1e4) : src.tagName === 'CANVAS' ? -1 : 0; if (src !== lastSrc || tk !== lastTk || tk === -1) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); lastSrc = src; lastTk = (src.seeking || src.paused === false) ? NaN : tk; } w = sw; h = sh; lastWH = [w, h]; if (src.tagName === 'VIDEO') up1 = true; } } // 11.12: тот же кадр/картинку повторно в видеокарту не грузим (телефон)
     S.mp *= .93;
     gl.uniform2f(U('R'), cv.width, cv.height); gl.uniform2f(U('VA'), w || 9, h || 16);
     gl.uniform1f(U('t'), S.t); gl.uniform1f(U('rev'), S.rev); gl.uniform1f(U('fill'), S.fill);
