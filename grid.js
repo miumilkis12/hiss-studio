@@ -141,11 +141,12 @@ window.makeGrid = function (cv, opt) {
   let dpr = 1;
   function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * dpr || innerWidth * dpr; cv.height = cv.clientHeight * dpr || innerHeight * dpr; gl.viewport(0, 0, cv.width, cv.height); }
   size(); addEventListener('resize', size);
+  let lastSrc = null, lastTk = NaN;
   function draw() { if (cv.clientWidth && (Math.abs(cv.clientWidth * dpr - cv.width) > 1 || Math.abs(cv.clientHeight * dpr - cv.height) > 1)) size(); // после смены ширины окна (закреплённые блоки меняют размер позже события resize)
     const src = pick(); // пока новое видео подгружается, держим последний кадр (без мигания фото)
     let w = lastWH[0], h = lastWH[1];
     if (src) { const sw = src.videoWidth || src.naturalWidth || (src.tagName === "CANVAS" ? src.width : 0), sh = src.videoHeight || src.naturalHeight || (src.tagName === "CANVAS" ? src.height : 0);
-      if (sw && (src.readyState === undefined || src.readyState >= 2)) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); w = sw; h = sh; lastWH = [w, h]; if (src.tagName === 'VIDEO') up1 = true; } }
+      if (sw && (src.readyState === undefined || src.readyState >= 2)) { const tk = src.tagName === 'VIDEO' ? src.currentTime : src.tagName === 'CANVAS' ? -1 : 0; if (src !== lastSrc || tk !== lastTk || tk === -1) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); lastSrc = src; lastTk = (src.seeking || src.paused === false) ? NaN : tk; } w = sw; h = sh; lastWH = [w, h]; if (src.tagName === 'VIDEO') up1 = true; } } // 11.12: тот же кадр/картинку повторно в видеокарту не грузим (телефон)
     S.mp *= .93;
     gl.uniform2f(U('R'), cv.width, cv.height); gl.uniform2f(U('VA'), w || 9, h || 16);
     gl.uniform1f(U('t'), S.t); gl.uniform1f(U('rev'), S.rev); gl.uniform1f(U('fill'), S.fill);
