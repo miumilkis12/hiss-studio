@@ -20,10 +20,11 @@
  const lilyC=mk(),lc=lilyC.getContext('2d',{willReadFrequently:true}), cardC=mk(),cc=cardC.getContext('2d',{willReadFrequently:true});
  const carC=mk(),kc=carC.getContext('2d',{willReadFrequently:true}), clkC=mk(),qc=clkC.getContext('2d',{willReadFrequently:true});
  const R0=pose(0,0);
+ const LITE=!!window.__MOB||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4; // 11.12: лёгкий режим частиц
  let s1=3; const rr=()=>(s1=(s1*16807)%2147483647)/2147483647;
  function lumAt(d,x,y,sz){let s=0,n=0;const st=Math.max(2,sz/4|0);for(let yy=y+1;yy<y+sz&&yy<720;yy+=st)for(let xx=x+1;xx<x+sz&&xx<1280;xx+=st){const o=(yy*1280+xx)*4;s+=d[o]*.3+d[o+1]*.59+d[o+2]*.11;n++;}return n?s/n:0;}
  function tiles(ctx,thr,x0,y0,x1,y1,full){const d=ctx.getImageData(0,0,1280,720).data,T=[];
-   for(let y=y0;y<y1;y+=32)for(let x=x0;x<x1;x+=32){const r=rr(),k=r<.35?1:r<.8?2:4,z=32/k;
+   for(let y=y0;y<y1;y+=32)for(let x=x0;x<x1;x+=32){const r=rr(),k=r<.35?1:(r<.8||LITE)?2:4,z=32/k;
      for(let a=0;a<k;a++)for(let b=0;b<k;b++){const tx=x+a*z,ty=y+b*z;if(tx>=x1||ty>=y1)continue;const L=lumAt(d,tx,ty,z);if(full||L>thr)T.push({x:tx,y:ty,s:z,L});}}
    return T;}
  function shuffle(A){for(let i=A.length-1;i>0;i--){const j=rr()*(i+1)|0;[A[i],A[j]]=[A[j],A[i]];}return A;}
@@ -31,7 +32,7 @@
    dst.forEach((t,i)=>{const s=S2[i%S2.length];out.push({sx:s.x,sy:s.y,ss:s.s,dx:t.x,dy:t.y,ds:t.s,dl:(1-s.y/720)*.38+rr()*.14,ph:rr()*6.28,fall:0});});
    for(let i=dst.length;i<S2.length;i++){const s=S2[i];out.push({sx:s.x,sy:s.y,ss:s.s,dl:(1-s.y/720)*.38+rr()*.14,ph:rr()*6.28,fall:1});}
    return out;}
- function chrome(x,y,w,h,ph,t,a){
+ function chrome(x,y,w,h,ph,t,a){ if(w<10) return;
    const sh=Math.pow(Math.max(0,Math.sin(t*2.2+ph+(x+y)*.006)),6);
    m.globalAlpha=a*(.06+.2*sh);m.fillStyle='#f2f6ff';m.fillRect(x,y,w,Math.max(1,h*.18));m.fillRect(x,y,Math.max(1,w*.12),h);
    m.globalAlpha=a*.22;m.fillStyle='#000';m.fillRect(x,y+h-Math.max(1,h*.14),w,Math.max(1,h*.14));
@@ -46,10 +47,12 @@
      const x=v*v*o.sx+2*v*u*cx+u*u*o.dx, y=v*v*o.sy+2*v*u*cy+u*u*o.dy, z=o.ss+(o.ds-o.ss)*u, f=cl(.5,.95,e);
      m.globalAlpha=1-f;m.drawImage(A,o.sx,o.sy,o.ss,o.ss,x,y,z,z);
      m.globalAlpha=f;m.drawImage(B,o.dx,o.dy,o.ds,o.ds,x,y,z+.4,z+.4);
-     if(boost){const bb=boost*f*(1-cl(.88,1,e));if(bb>0){m.globalCompositeOperation='lighter';m.globalAlpha=bb;m.drawImage(B,o.dx,o.dy,o.ds,o.ds,x,y,z+.4,z+.4);m.globalAlpha=bb*.35;m.fillStyle='#c9d0da';m.fillRect(x,y,z,z);m.globalCompositeOperation='source-over';}}
+     if(boost){const bb=boost*f*(1-cl(.88,1,e));if(bb>0)BQ.push(o.dx,o.dy,o.ds,x,y,z,bb);}
      chrome(x,y,z,z,o.ph,t,1-cl(.9,1,e)*.7);
    }
+   if(BQ.length){ m.globalCompositeOperation='lighter'; for(let i=0;i<BQ.length;i+=7){const bb=BQ[i+6];m.globalAlpha=bb;m.drawImage(B,BQ[i],BQ[i+1],BQ[i+2],BQ[i+2],BQ[i+3],BQ[i+4],BQ[i+5]+.4,BQ[i+5]+.4);} m.fillStyle='#c9d0da'; for(let i=0;i<BQ.length;i+=7){m.globalAlpha=BQ[i+6]*.35;m.fillRect(BQ[i+3],BQ[i+4],BQ[i+5],BQ[i+5]);} m.globalCompositeOperation='source-over'; BQ.length=0; }
    m.globalAlpha=1; }
+ const BQ=[];
  let movers=null, movers2=null, clkReady=false, mvTry=0, mv2Try=0;
  function buildMovers(){
    cc.fillStyle='#050506';cc.fillRect(0,0,1280,720);cc.drawImage(W[0],R0.x-R0.w/2,R0.y-R0.h/2,R0.w,R0.h);
