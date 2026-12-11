@@ -108,7 +108,7 @@
    // телефон (вертикальный экран): сцена 16:9 не обрезается, а сжимается в полосу по ширине (карусель целиком), к лилиям и часам — снова на весь экран
    { const r0=pp.getBoundingClientRect(), port=r0.height>r0.width*1.15;
      if(port){ const bnd=src==='M'?ease(cl(.33,.42,p)):src==='W'?1:src==='X'?1-ease(cl(.78,.88,p)):0, band=Math.min(1,(r0.width*720/1280*1.3)/r0.height), bh=1-(1-band)*bnd;
-       if(bnd>0){ cv.style.top=((1-bh)/2*100).toFixed(2)+'%'; cv.style.height=(bh*100).toFixed(2)+'%'; cv.style.bottom='auto'; } else if(cv.style.top){ cv.style.top=''; cv.style.height=''; cv.style.bottom=''; } } }
+       if(bnd>0){ cv.style.top=((1-bh)/2*100).toFixed(2)+'%'; cv.style.height=(bh*100).toFixed(2)+'%'; cv.style.bottom='auto'; const fe=(bnd*16).toFixed(1), mk=`linear-gradient(180deg,transparent 0,#000 ${fe}%,#000 ${100-fe}%,transparent 100%)`; cv.style.webkitMaskImage=mk; cv.style.maskImage=mk; } else if(cv.style.top){ cv.style.top=''; cv.style.height=''; cv.style.bottom=''; cv.style.webkitMaskImage=''; cv.style.maskImage=''; } } }
    S.fill=1; S.dr=0; S.draw();
    const rot=ROT(p), ci=Math.round(rot), q=pose(ci,rot), r=cv.getBoundingClientRect();
    const k=Math.max(r.width/1280,r.height/720), ox=(r.width-1280*k)/2, oy=(r.height-720*k)/2;
