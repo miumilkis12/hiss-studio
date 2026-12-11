@@ -35,7 +35,7 @@ window.makeGrid = function (cv, opt) {
       if (hit < 0.) px = vec2(-1e5); else px.y += oy; }
     vec2 Mx = M - (px0 - px); // мышь в координатах падающего квадрата
     // зеркало включается не сразу: блоки клеток переключаются по одному, картинка «пересыпается»
-    { vec2 bk = floor(px/(24.*R.y/1000.)); float hb = fract(sin(dot(bk, vec2(12.9898,78.233)))*43758.5453); gFL = FL > 0. ? step(hb, FL) : 0.; gFM = FM > 0. ? step(hb, FM) : 0.; } // 11.12: при FL=0 блок с hb=0 всё равно зеркалился → «чёрный квадрат у глаза»
+    { vec2 bk = floor(px/(24.*R.y/1000.)); float hb = fract(sin(dot(bk, vec2(12.9898,78.233)))*43758.5453); gFL = FL > 0. ? step(hb, FL) : 0.; gFM = FM > 0. ? step(hb, FM) : 0.; }
     // объём: яркое (цветы, лицо) ближе к зрителю, при наклоне сдвигается сильнее фона
     { float l0 = L(toV(px)); px += vec2(TL*(l0-.25)*R.y*.045, -abs(TL)*(l0-.25)*R.y*.01); }
     // фон: выгнутая сетка, как экран-купол
@@ -141,12 +141,11 @@ window.makeGrid = function (cv, opt) {
   let dpr = 1;
   function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * dpr || innerWidth * dpr; cv.height = cv.clientHeight * dpr || innerHeight * dpr; gl.viewport(0, 0, cv.width, cv.height); }
   size(); addEventListener('resize', size);
-  let lastSrc = null, lastTk = NaN;
   function draw() { if (cv.clientWidth && (Math.abs(cv.clientWidth * dpr - cv.width) > 1 || Math.abs(cv.clientHeight * dpr - cv.height) > 1)) size(); // после смены ширины окна (закреплённые блоки меняют размер позже события resize)
     const src = pick(); // пока новое видео подгружается, держим последний кадр (без мигания фото)
     let w = lastWH[0], h = lastWH[1];
     if (src) { const sw = src.videoWidth || src.naturalWidth || (src.tagName === "CANVAS" ? src.width : 0), sh = src.videoHeight || src.naturalHeight || (src.tagName === "CANVAS" ? src.height : 0);
-      if (sw && (src.readyState === undefined || src.readyState >= 2)) { const tk = src.tagName === 'VIDEO' ? (window.__SAF ? -1 : src.currentTime + (src.__pv || 0) * 1e4) : src.tagName === 'CANVAS' ? -1 : 0; if (src !== lastSrc || tk !== lastTk || tk === -1) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); lastSrc = src; lastTk = (src.seeking || src.paused === false) ? NaN : tk; } w = sw; h = sh; lastWH = [w, h]; if (src.tagName === 'VIDEO') up1 = true; } } // 11.12: тот же кадр/картинку повторно в видеокарту не грузим (телефон)
+      if (sw && (src.readyState === undefined || src.readyState >= 2)) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); w = sw; h = sh; lastWH = [w, h]; if (src.tagName === 'VIDEO') up1 = true; } }
     S.mp *= .93;
     gl.uniform2f(U('R'), cv.width, cv.height); gl.uniform2f(U('VA'), w || 9, h || 16);
     gl.uniform1f(U('t'), S.t); gl.uniform1f(U('rev'), S.rev); gl.uniform1f(U('fill'), S.fill);
