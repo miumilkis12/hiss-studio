@@ -184,7 +184,15 @@ html.lock{overflow:hidden}
 <img id="gimg" style="display:none"><script>document.getElementById('gimg').src=window.__MOB?'p-m.jpg':'p.jpg'</script>
 <canvas id="gcv" data-src="gvid"></canvas>
 <video id="gvLi" muted playsinline preload="auto" style="display:none"></video><script>document.getElementById('gvLi').src=window.__MOB?'liliya-i-m.mp4':'liliya-i.mp4'</script>
-<div id="lily"><canvas id="lcv" data-src="gvLi" data-fit="cover" data-lt=".42" data-up="1"></canvas>
+<script>/* 11.12 iPhone: видео, которые листаются скроллом, iPhone не перематывает (вместо цветов было фото, часы стояли). На телефоне те же кадры картинками — как взгляд девочки. */
+window.SEQ=function(id,dir,n,w,h){ const c=document.createElement('canvas'); c.id=id; c.width=w; c.height=h; c.style.display='none'; document.body.appendChild(c); const g=c.getContext('2d'), I=[]; let cur=-1, want=0;
+ const ok=im=>im&&im.complete&&im.naturalWidth>0;
+ function show(){ const k=Math.round(want*(n-1)); let j=-1; for(let d=0;d<n&&j<0;d++){ if(ok(I[k-d])) j=k-d; else if(ok(I[k+d])) j=k+d; } if(j<0||j===cur) return; g.drawImage(I[j],0,0,w,h); cur=j; }
+ for(let i=1;i<=n;i++){ const im=new Image(); im.decoding='async'; im.onload=show; I.push(im); }
+ return { c, first:I[0], last:I[n-1], load(){ I.forEach((im,i)=>{ if(!im.getAttribute('src')) im.src=dir+String(i+1).padStart(2,'0')+'.jpg'; }); }, set(p){ want=Math.max(0,Math.min(1,p)); show(); } }; };
+if(window.__MOB){ window.__LS=SEQ('lfr','lf/',61,960,540); addEventListener('load',()=>setTimeout(()=>window.__LS.load(),1500)); }
+</script>
+<div id="lily"><canvas id="lcv" data-src="gvLi" data-fit="cover" data-lt=".42" data-up="1"></canvas><script>if(window.__LS) document.getElementById('lcv').dataset.src='lfr';</script>
 <svg class="stems" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
  <defs>
   <linearGradient id="chr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5a5f66"/><stop offset=".35" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#8d939a"/><stop offset=".7" stop-color="#ffffff"/><stop offset="1" stop-color="#b9bec4"/></linearGradient>
@@ -216,7 +224,7 @@ html.lock{overflow:hidden}
 </section>
 
 <section class="order" id="order">
- <div class="bg"></div><video class="ocv" id="ocvid" aria-hidden="true" muted playsinline loop preload="auto"></video><script>document.getElementById('ocvid').src=window.__MOB?'chasy-k-m.mp4':'chasy-k.mp4'</script><canvas id="owc" aria-hidden="true"></canvas><canvas id="ccv" data-src="ocvid" data-fit="cover" data-nofb="1" data-rb="1" aria-hidden="true"></canvas><div class="oshade" aria-hidden="true"></div>
+ <div class="bg"></div><video class="ocv" id="ocvid" aria-hidden="true" muted playsinline loop preload="auto"></video><script>document.getElementById('ocvid').src=window.__MOB?'chasy-k-m.mp4':'chasy-k.mp4'</script><canvas id="owc" aria-hidden="true"></canvas><canvas id="ccv" data-src="ocvid" data-fit="cover" data-nofb="1" data-rb="1" aria-hidden="true"></canvas><script>if(window.__MOB){ window.__CS=SEQ('cfr','cf/',61,854,480); document.getElementById('ccv').dataset.src='cfr'; window.__CS.first.src='cf/01.jpg'; addEventListener('load',()=>setTimeout(()=>window.__CS.load(),2500)); }</script><div class="oshade" aria-hidden="true"></div>
  <div class="in">
   <div class="m lbl"><span class="br">как работаем</span></div>
   <div class="onum m"><span class="oc">01</span> / 03</div>
@@ -279,15 +287,15 @@ html.lock{overflow:hidden}
 // UR = krug 0–2 с (вправо, потом вверх), D = vniz, BL = моргание (vpravo-1 0.30–0.52 с).
 // Голова двигается ТОЛЬКО за мышью: направление от её глаз к курсору. Мышь стоит — взгляд держится, только моргает.
 (function(){const S=window.GRID,c=document.getElementById('gcv');
- const N=window.__MOB?{L:1,BL:7}:{L:42,R:36,UL:37,U:32,D:25,BL:7}, F={};
+ const N=window.__MOB?{L:42,R:36,BL:7}:{L:42,R:36,UL:37,U:32,D:25,BL:7}, F={};
  const fc=document.createElement('canvas'); fc.id='gfr'; fc.width=600; fc.height=1067; fc.style.display='none'; document.body.appendChild(fc);
  const g=fc.getContext('2d');
- function load(k,lazy){if(F[k]){fill(k);return;}F[k]=[];for(let i=1;i<=N[k];i++){const im=new Image();im.decoding='async';const u=(window.__MOB&&(k=='L'||k=='BL')?'fr-m/':'fr/')+k+'/'+String(i).padStart(2,'0')+'.jpg';if(lazy)im.dataset.u=u;else im.src=u;F[k].push(im);}}
+ function load(k,lazy){if(F[k]){fill(k);return;}F[k]=[];for(let i=1;i<=N[k];i++){const im=new Image();im.decoding='async';const u=(window.__MOB&&k=='BL'?'fr-m/':'fr/')+k+'/'+String(i).padStart(2,'0')+'.jpg';if(lazy)im.dataset.u=u;else im.src=u;F[k].push(im);}}
  function fill(k){(F[k]||[]).forEach(im=>{if(!im.getAttribute('src')&&im.dataset.u)im.src=im.dataset.u;});}
  load('L',true); fill1(); load('BL'); window.__fr0=F.L[0];
  function fill1(){const im=F.L[0]; if(!im.getAttribute('src')) im.src=im.dataset.u;}
  // 11.12 облегчение: кадры взгляда грузим, когда сайт уже открылся и человек повёл мышкой (раньше ~18 МБ сразу при загрузке)
- let lz=0; function lazyAll(){ if(lz) return; lz=1; let q=window.__MOB?['L']:['L','R','UL','U','D'];(function n(){if(!q.length)return;load(q.shift());setTimeout(n,400);})(); }
+ let lz=0; function lazyAll(){ if(lz) return; lz=1; let q=window.__MOB?['L','R']:['L','R','UL','U','D'];(function n(){if(!q.length)return;load(q.shift());setTimeout(n,400);})(); }
  if(!window.__MOB){ addEventListener('pointermove',lazyAll,{once:true,passive:true}); addEventListener('load',()=>setTimeout(lazyAll,6000)); } else addEventListener('load',()=>setTimeout(lazyAll,3000));
  const ok=im=>im&&im.complete&&im.naturalWidth>0;
  let mx=-1,my=-1,cur='L',ct=0,cv=0,prev=null,fadeT=0,blinkT=-1,nextBlink=performance.now()+2500;
@@ -301,7 +309,9 @@ html.lock{overflow:hidden}
  (function f(){const now=performance.now(), W=innerWidth, H=innerHeight;
   // точка между глаз на экране (портрет по высоте экрана, по центру)
   const ex=W*.5, ey=H*.33, D=Math.min(W,H)*.5;
-  let x=0,y=0; if(mx>=0&&!(window.SCP>.002)){ x=(mx-ex)/(W*.36); y=my<ey?(ey-my)/(ey*.85):(ey-my)/(H*.5); }
+  let x=0,y=0; if(mx>=0&&!(window.SCP>.002)&&!window.__MOB){ x=(mx-ex)/(W*.36); y=my<ey?(ey-my)/(ey*.85):(ey-my)/(H*.5); }
+  // 11.12 телефон (мыши нет): сама плавно смотрит влево, в центр, вправо, в центр; моргает, когда смотрит прямо
+  if(window.__MOB&&!(window.SCP>.002)){ const T=(now/1000)%13; x=T<3?0:T<6?-.62:T<8?0:T<11?.62:0; }
   const d=Math.hypot(x,y), ax=Math.abs(x);
   const up=y>.25&&y>ax*.35, dn=y<-.35&&-y>ax*.9;
   const sec=d<.06?cur:up?(x<-.3?'UL':x>.3?'R':'U'):dn?'D':(x<0?'L':'R');
@@ -377,6 +387,7 @@ html.lock{overflow:hidden}
   LY.classList.toggle('on',P>.22); C.t=performance.now()/1000; C.rev=cl(0,.3,p); C.fill=cl(.08,.7,p);
   C.tl=Math.sin(p*Math.PI*1.2-.3)*.9; window.__LTL=C.tl; window.__LP=p; LC.style.opacity=cl(.27,.33,P).toFixed(3);
   LC.style.transform=`rotateY(${(C.tl*9).toFixed(2)}deg) rotateX(${(2-p*4).toFixed(2)}deg) scale(${(1.02+p*.06).toFixed(3)})`;
+  if(window.__LS) window.__LS.set(cl(.04,.85,p));
   if(vL.readyState>=1&&vL.duration){const tt=Math.min(vL.duration-.05,cl(.04,.85,p)*vL.duration); if(Math.abs(tt-lastL)>.02&&!vL.seeking){vL.currentTime=tt;lastL=tt;}}
   const SV=g.ownerSVGElement.getBoundingClientRect(), SX=1000/Math.max(1,SV.width), SY=1000/Math.max(1,SV.height);
   paths.forEach((o,i)=>{const k=cl(o.d0,o.d0+o.len,p);o.p.style.strokeDashoffset=o.L*(1-k);
@@ -678,7 +689,7 @@ window.CRYS=function(cv,sec,el,W,getK,getProg,getFall,ruby){ const eQ=t=>1-Math.
  <div class="cimg"><img id="pcimg" alt=""></div>
 </div></div>
 <script>/* часы идут за скроллом (lil 08.12) */(function(){ if(!window.__PROTO) return; const v=document.getElementById('ocvid'); if(!v) return; v.loop=false; v.pause(); let cur=-1;
-(function f(){ const od=document.getElementById('order'); if(v.duration&&od){ const top=od.getBoundingClientRect().top; const p=top>1?0:Math.max(0,Math.min(1,window.__OP||0)); const t=p*(v.duration-.08); if(!v.paused&&!v.__prb) v.pause(); /* 11.12 Safari: не мешать разовому запуску видео (иначе Safari так и не грузит кадры часов) */ if(Math.abs(t-cur)>.03&&!v.seeking){ cur+=(t-cur)*.35; if(Math.abs(t-cur)<.03) cur=t; v.currentTime=cur; } } requestAnimationFrame(f); })(); })();</script>
+(function f(){ const od=document.getElementById('order'); if(window.__CS&&od){ const tp=od.getBoundingClientRect().top>1?0:Math.max(0,Math.min(1,window.__OP||0)); f.cs=(f.cs||0)+(tp-(f.cs||0))*.35; window.__CS.set(f.cs); } if(v.duration&&od){ const top=od.getBoundingClientRect().top; const p=top>1?0:Math.max(0,Math.min(1,window.__OP||0)); const t=p*(v.duration-.08); if(!v.paused&&!v.__prb) v.pause(); /* 11.12 Safari: не мешать разовому запуску видео (иначе Safari так и не грузит кадры часов) */ if(Math.abs(t-cur)>.03&&!v.seeking){ cur+=(t-cur)*.35; if(Math.abs(t-cur)<.03) cur=t; v.currentTime=cur; } } requestAnimationFrame(f); })(); })();</script>
 <script src="pp-scene.js"></script>
 <script>/* 11.12 Safari (компьютер и iPhone): видео, которые листаются скроллом, Safari не грузит, пока их ни разу не запустили — без этого не было часов и лилий. Один раз play → pause. */(function(){ var ids=['pvC','ocvid']; /* лилии — как в утверждённой версии, без запуска */
  function prime(v){ if(!v||v.__pr||v.__prb) return; if(!v.paused){ v.__pr=1; return; } if(!v.currentSrc&&!v.getAttribute('src')) return; v.__prb=1; var t=v.currentTime||0, q; try{ q=v.play(); }catch(e){} if(q&&q.then) q.then(function(){ v.pause(); try{ v.currentTime=t; }catch(e){} v.__pv=(v.__pv||0)+1; v.__pr=1; v.__prb=0; }).catch(function(){ v.__prb=0; }); else v.__prb=0; }

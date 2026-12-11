@@ -139,6 +139,9 @@
  let car0C=null; function car0(){ if(car0C)return car0C; if(!W.every(i=>i.complete))return cardC; car0C=mk();const k=car0C.getContext('2d');
    k.fillStyle='#050506';k.fillRect(0,0,1280,720); W.map((im,i)=>[i,pose(i,0)]).filter(o=>o[1].vis).sort((a,b)=>a[1].z-b[1].z).forEach(([i,q])=>{k.globalAlpha=q.a;k.drawImage(W[i],q.x-q.w/2,q.y-q.h/2,q.w,q.h);k.strokeStyle='rgba(240,242,245,.9)';k.lineWidth=2;k.strokeRect(q.x-q.w/2,q.y-q.h/2,q.w,q.h);}); k.globalAlpha=1; return car0C; }
  function ROT(p){const g=cl(.46,.72,p)*4,i=Math.min(3,Math.floor(g)),f=g-i;return i+ease(cl(.45,1,f));}
+ // 11.12 телефон: последний кадр лилий и первый кадр часов — из картинок-кадров (iPhone видео не перематывает)
+ if(window.__LS){ const lst=window.__LS.last; const tryL=()=>{ if(movers) return; if(lst.complete&&lst.naturalWidth&&W[0].complete&&W[0].naturalWidth){ lc.drawImage(lst,0,0,1280,720); movers=buildMovers(); car0(); } else setTimeout(tryL,400); }; setTimeout(tryL,2000); }
+ if(window.__CS){ const fst=window.__CS.first; const tryC=()=>{ if(clkReady) return; if(fst.complete&&fst.naturalWidth){ qc.fillStyle='#050506';qc.fillRect(0,0,1280,720);qc.drawImage(fst,0,0,1280,720);clkReady=true; } else setTimeout(tryC,400); }; setTimeout(tryC,1000); }
  // заранее при загрузке (разбор аниматора 08.12): скрытая копия лилий → последний кадр → квадраты, снимок карусели, прогрев шейдера. На стыке только рисуем.
  { const vH=document.createElement('video'); vH.muted=true; vH.playsInline=true; vH.preload='auto'; vH.src=vL.currentSrc||vL.getAttribute('src')||'liliya-i.mp4';
    const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:400}):setTimeout(f,60);
@@ -169,7 +172,7 @@
    else if(src==='W'){ drawCarousel(ROT(p)); }
    else if(src==='X'){ if(!movers2&&clkReady&&W.every(i=>i.complete)&&(++mv2Try%20===1))movers2=buildMovers2();
      if(movers2){ const ag=[movers2,carC,clkC,cl(.72,.87,p),ts/1000,{c:clkC,a:sst(.83,.88,p)}]; if(GM) gmArgs=ag; else drawMorphGen(...ag); } else drawCarousel(4); }
-   else { if(vC.readyState>=2){m.fillStyle='#050506';m.fillRect(0,0,1280,720);m.drawImage(vC,0,0,1280,720);} }
+   else { if(vC.readyState>=2){m.fillStyle='#050506';m.fillRect(0,0,1280,720);m.drawImage(vC,0,0,1280,720);} else if(clkReady) m.drawImage(clkC,0,0); }
    cv.dataset.rb=(src==='C'||(src==='X'&&p>.82))?'1':'';
    if(src==='M'){const k=cl(.28,.36,p);if(k<.5)cv.dataset.up='1';else delete cv.dataset.up;cv.dataset.lt=(.42*(1-k)).toFixed(3);}
    else {delete cv.dataset.up;cv.dataset.lt='0';}
@@ -180,7 +183,7 @@
      S.tl=tl; }
    // телефон (вертикальный экран): сцена 16:9 не обрезается, а сжимается в полосу по ширине (карусель целиком), к лилиям и часам — снова на весь экран
    { const r0=pp.getBoundingClientRect(), port=r0.height>r0.width*1.15;
-     if(port){ const bnd=src==='M'?ease(cl(.33,.42,p)):src==='W'?1:src==='X'?1-ease(cl(.78,.88,p)):0, band=Math.min(1,(r0.width*720/1280*1.3)/r0.height), bh=1-(1-band)*bnd;
+     if(port){ const bnd=src==='M'?ease(cl(.33,.42,p)):src==='W'?1:src==='X'?1-ease(cl(.74,.84,p)):0, band=Math.min(1,(r0.width*720/1280*1.3)/r0.height), bh=1-(1-band)*bnd;
        if(bnd>0){ cv.style.top=((1-bh)/2*100).toFixed(2)+'%'; cv.style.height=(bh*100).toFixed(2)+'%'; cv.style.bottom='auto'; const fe=(bnd*16).toFixed(1), mk=`linear-gradient(180deg,transparent 0,#000 ${fe}%,#000 ${100-fe}%,transparent 100%)`; cv.style.webkitMaskImage=mk; cv.style.maskImage=mk; } else if(cv.style.top){ cv.style.top=''; cv.style.height=''; cv.style.bottom=''; cv.style.webkitMaskImage=''; cv.style.maskImage=''; } } }
    S.fill=1; S.dr=0; S.draw();
    const rot=ROT(p), ci=Math.round(rot), q=pose(ci,rot), r=cv.getBoundingClientRect();
