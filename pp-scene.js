@@ -53,6 +53,79 @@
    if(BQ.length){ m.globalCompositeOperation='lighter'; for(let i=0;i<BQ.length;i+=7){const bb=BQ[i+6];m.globalAlpha=bb;m.drawImage(B,BQ[i],BQ[i+1],BQ[i+2],BQ[i+2],BQ[i+3],BQ[i+4],BQ[i+5]+.4,BQ[i+5]+.4);} m.fillStyle='#c9d0da'; for(let i=0;i<BQ.length;i+=7){m.globalAlpha=BQ[i+6]*.35;m.fillRect(BQ[i+3],BQ[i+4],BQ[i+5],BQ[i+5]);} m.globalCompositeOperation='source-over'; BQ.length=0; }
    m.globalAlpha=1; }
  const BQ=[];
+ // 11.12 (lil «да»): та же сборка квадратов, но рисует видеокарта (как девочка на главной), а не процессор по одному квадрату.
+ // Математика полёта, хромовые блики и свечение повторяют drawMorphGen один в один; результат сразу в текстуре сетки.
+ function makeGM(gl){ if(!gl||!gl.createVertexArray) return null;
+  const VS=`#version 300 es
+  layout(location=0) in vec2 c; layout(location=1) in vec3 s0; layout(location=2) in vec3 d0; layout(location=3) in vec3 k0;
+  uniform float g,t,boost,pass; out vec2 lc,uA,uB; out float vf,va,vca,vsh,vz,vm,vbb;
+  float cl(float a,float b,float x){return clamp((x-a)/(b-a),0.,1.);}
+  void main(){ float sx=s0.x,sy=s0.y,ss=s0.z,dx=d0.x,dy=d0.y,ds=d0.z,dl=k0.x,ph=k0.y,fall=k0.z;
+   float e=cl(dl,dl+.5,g); float x,y,z,f=0.,a=1.,ca=0.,m,bb=0.;
+   if(fall>.5){ a=1.-cl(.3,1.,e); y=sy+e*e*620.; x=sx+sin(ph+e*4.)*14.*e; z=ss; ca=a; m=1.; if(a<=0.) z=0.; }
+   else if(e<=0.){ x=sx; y=sy; z=ss; m=0.; }
+   else { float u=e*e*(3.-2.*e),v=1.-u,cx=sx+(dx-sx)*.25,cy=780.+ph*12.;
+     x=v*v*sx+2.*v*u*cx+u*u*dx; y=v*v*sy+2.*v*u*cy+u*u*dy; z=ss+(ds-ss)*u; f=cl(.5,.95,e); ca=1.-cl(.9,1.,e)*.7; m=2.;
+     bb=boost*f*(1.-cl(.88,1.,e)); }
+   if(pass>.5&&bb<=0.) z=0.;
+   vec2 q=vec2(x,y)+c*z; lc=c; vz=z; vf=f; va=a; vca=ca; vm=m; vbb=bb;
+   vsh=pow(max(0.,sin(t*2.2+ph+(x+y)*.006)),6.);
+   uA=vec2((sx+c.x*ss)/1280.,1.-(sy+c.y*ss)/720.); uB=vec2((dx+c.x*ds)/1280.,1.-(dy+c.y*ds)/720.);
+   gl_Position=vec4(q.x/640.-1.,1.-q.y/360.,0.,1.); }`;
+  const FS=`#version 300 es
+  precision highp float; in vec2 lc,uA,uB; in float vf,va,vca,vsh,vz,vm,vbb; uniform sampler2D TA,TB; uniform float pass; out vec4 o;
+  void over(inout vec4 d,vec3 c,float a){ d.rgb=c*a+d.rgb*(1.-a); d.a=a+d.a*(1.-a); }
+  void main(){ vec3 A=texture(TA,uA).rgb;
+   if(pass>.5){ vec3 B=texture(TB,uB).rgb; o=vec4(B*vbb+vec3(.788,.816,.855)*vbb*.35,0.); return; }
+   vec4 d;
+   if(vm<.5) d=vec4(A,1.);
+   else if(vm<1.5) d=vec4(A*va,va);
+   else { vec3 B=texture(TB,uB).rgb; float f=vf; d=vec4(f*B+(1.-f)*(1.-f)*A,1.-f*(1.-f)); }
+   if(vm>.5&&vz>=10.){ float px=lc.x*vz,py=lc.y*vz, ca=vca, la=ca*(.06+.2*vsh);
+     if(py<max(1.,vz*.18)) over(d,vec3(.949,.965,1.),la);
+     if(px<max(1.,vz*.12)) over(d,vec3(.949,.965,1.),la);
+     if(py>=vz-max(1.,vz*.14)) over(d,vec3(0.),ca*.22);
+     if(vsh>.5) over(d,vec3(1.),ca*.12*vsh); }
+   o=d; }`;
+  const BV=`#version 300 es
+  layout(location=0) in vec2 c; out vec2 u; void main(){ u=vec2(c.x,1.-c.y); gl_Position=vec4(c.x*2.-1.,1.-c.y*2.,0.,1.); }`;
+  const BF=`#version 300 es
+  precision highp float; in vec2 u; uniform sampler2D TA; uniform float al; out vec4 o; void main(){ o=vec4(texture(TA,u).rgb*al,al); }`;
+  function prog(v,f){ const P=gl.createProgram(); [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([k,src])=>{const x=gl.createShader(k);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(x));gl.attachShader(P,x);}); gl.linkProgram(P); return gl.getProgramParameter(P,gl.LINK_STATUS)?P:null; }
+  const P=prog(VS,FS), PB=prog(BV,BF); if(!P||!PB) return null;
+  const U=(p,n)=>gl.getUniformLocation(p,n);
+  const quad=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,quad); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
+  const vao=gl.createVertexArray(), inst=gl.createBuffer(); gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER,quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,inst); for(let i=0;i<3;i++){ gl.enableVertexAttribArray(1+i); gl.vertexAttribPointer(1+i,3,gl.FLOAT,false,36,i*12); gl.vertexAttribDivisor(1+i,1); }
+  const vaoB=gl.createVertexArray(); gl.bindVertexArray(vaoB); gl.bindBuffer(gl.ARRAY_BUFFER,quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0); gl.bindVertexArray(null);
+  const mkT=()=>{ const x=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,x); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); return x; };
+  const out=mkT(); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1280,720,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  const fb=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,out,0);
+  const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE; gl.bindFramebuffer(gl.FRAMEBUFFER,null); if(!ok) return null;
+  const TX=new Map(); // холст → текстура; перезаливаем только когда сменился набор квадратов (холсты-источники неподвижны)
+  function tex(cv,key){ let r=TX.get(cv); if(r&&r.key===key) return r.t; if(!r){ r={t:mkT()}; TX.set(cv,r); } gl.bindTexture(gl.TEXTURE_2D,r.t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,cv); r.key=key; return r.t; }
+  let curList=null, n=0;
+  function load(list){ const a=new Float32Array(list.length*9); list.forEach((o,i)=>{ const j=i*9; a[j]=o.sx;a[j+1]=o.sy;a[j+2]=o.ss;a[j+3]=o.dx||0;a[j+4]=o.dy||0;a[j+5]=o.ds||0;a[j+6]=o.dl;a[j+7]=o.ph;a[j+8]=o.fall?1:0; });
+   gl.bindBuffer(gl.ARRAY_BUFFER,inst); gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW); curList=list; n=list.length; }
+  const R={tex:out,w:1280,h:720};
+  return { draw(list,A,B,g,t,under,boost){
+    if(list!==curList) load(list);
+    const tA=tex(A,list), tB=tex(B,list), tU=under&&under.a>0?tex(under.c,under.c===B?list:1):null;
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.viewport(0,0,1280,720); gl.disable(gl.DEPTH_TEST);
+    gl.clearColor(5/255,5/255,6/255,1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    if(tU){ gl.useProgram(PB); gl.bindVertexArray(vaoB); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tU); gl.uniform1i(U(PB,'TA'),0); gl.uniform1f(U(PB,'al'),under.a); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+    gl.useProgram(P); gl.bindVertexArray(vao);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tA); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,tB);
+    gl.uniform1i(U(P,'TA'),0); gl.uniform1i(U(P,'TB'),1); gl.uniform1f(U(P,'g'),g); gl.uniform1f(U(P,'t'),t); gl.uniform1f(U(P,'boost'),boost||0); gl.uniform1f(U(P,'pass'),0);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);
+    if(boost){ gl.blendFunc(gl.ONE,gl.ONE); gl.uniform1f(U(P,'pass'),1); gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n); }
+    gl.activeTexture(gl.TEXTURE0);
+    return R; } };
+ }
+ const GM=(()=>{ try{ return makeGM(S.gl); }catch(e){ return null; } })(); let gmArgs=null; S.pre=()=>{ const a=gmArgs; gmArgs=null; return a&&GM?GM.draw(...a):null; };
+ window.__GM=!!GM;
  let movers=null, movers2=null, clkReady=false, mvTry=0, mv2Try=0;
  function buildMovers(){
    cc.fillStyle='#050506';cc.fillRect(0,0,1280,720);cc.drawImage(W[0],R0.x-R0.w/2,R0.y-R0.h/2,R0.w,R0.h);
@@ -92,10 +165,10 @@
    if(p<.42){src='M'; if(!movers&&vL.readyState>=1&&vL.duration&&!vL.seeking&&Math.abs(vL.currentTime-(vL.duration-.05))>.02) vL.currentTime=vL.duration-.05;} else if(p<.72){src='W';} else if(p<.88){src='X';} else {src='C';seek(vC,cl(.88,1,p));}
    if(p<.88&&!clkReady){seek(vC,0); if(vC.readyState>=2&&!vC.seeking&&vC.currentTime<.2){qc.fillStyle='#050506';qc.fillRect(0,0,1280,720);qc.drawImage(vC,0,0,1280,720);clkReady=true;}}
    if(src==='M'){ if(!movers&&vL.readyState>=2&&!vL.seeking){lc.drawImage(vL,0,0,1280,720);if(!movers&&vL.currentTime>vL.duration-.3&&(++mvTry%20===1))movers=buildMovers();}
-     if(movers)drawMorphGen(movers,lilyC,cardC,cl(.265,.415,p),ts/1000,{c:car0(),a:sst(.37,.415,p)},.9); else if(vL.readyState>=2)m.drawImage(vL,0,0,1280,720); }
+     if(movers){ const ag=[movers,lilyC,cardC,cl(.265,.415,p),ts/1000,{c:car0(),a:sst(.37,.415,p)},.9]; if(GM) gmArgs=ag; else drawMorphGen(...ag); } else if(vL.readyState>=2)m.drawImage(vL,0,0,1280,720); }
    else if(src==='W'){ drawCarousel(ROT(p)); }
    else if(src==='X'){ if(!movers2&&clkReady&&W.every(i=>i.complete)&&(++mv2Try%20===1))movers2=buildMovers2();
-     if(movers2)drawMorphGen(movers2,carC,clkC,cl(.72,.87,p),ts/1000,{c:clkC,a:sst(.83,.88,p)}); else drawCarousel(4); }
+     if(movers2){ const ag=[movers2,carC,clkC,cl(.72,.87,p),ts/1000,{c:clkC,a:sst(.83,.88,p)}]; if(GM) gmArgs=ag; else drawMorphGen(...ag); } else drawCarousel(4); }
    else { if(vC.readyState>=2){m.fillStyle='#050506';m.fillRect(0,0,1280,720);m.drawImage(vC,0,0,1280,720);} }
    cv.dataset.rb=(src==='C'||(src==='X'&&p>.82))?'1':'';
    if(src==='M'){const k=cl(.28,.36,p);if(k<.5)cv.dataset.up='1';else delete cv.dataset.up;cv.dataset.lt=(.42*(1-k)).toFixed(3);}

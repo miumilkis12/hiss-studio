@@ -142,8 +142,11 @@ window.makeGrid = function (cv, opt) {
   function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * dpr || innerWidth * dpr; cv.height = cv.clientHeight * dpr || innerHeight * dpr; gl.viewport(0, 0, cv.width, cv.height); }
   size(); addEventListener('resize', size);
   function draw() { if (cv.clientWidth && (Math.abs(cv.clientWidth * dpr - cv.width) > 1 || Math.abs(cv.clientHeight * dpr - cv.height) > 1)) size(); // после смены ширины окна (закреплённые блоки меняют размер позже события resize)
-    const src = pick(); // пока новое видео подгружается, держим последний кадр (без мигания фото)
     let w = lastWH[0], h = lastWH[1];
+    const ext = S.pre ? S.pre() : null; // 11.12: сборка квадратов нарисована видеокартой прямо в текстуру — без копирования холста
+    if (ext) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindVertexArray(null); gl.disable(gl.BLEND); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(pr); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ext.tex); w = ext.w; h = ext.h; lastWH = [w, h]; }
+    else gl.bindTexture(gl.TEXTURE_2D, tx);
+    const src = ext ? null : pick(); // пока новое видео подгружается, держим последний кадр (без мигания фото)
     if (src) { const sw = src.videoWidth || src.naturalWidth || (src.tagName === "CANVAS" ? src.width : 0), sh = src.videoHeight || src.naturalHeight || (src.tagName === "CANVAS" ? src.height : 0);
       if (sw && (src.readyState === undefined || src.readyState >= 2)) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); w = sw; h = sh; lastWH = [w, h]; if (src.tagName === 'VIDEO') up1 = true; } }
     S.mp *= .93;
@@ -152,7 +155,7 @@ window.makeGrid = function (cv, opt) {
     gl.uniform2f(U('M'), S.mx, S.my); gl.uniform1f(U('UP'), cv.dataset.up ? 1 : 0); gl.uniform1f(U('FL'), S.fb || 0); gl.uniform1f(U('LT'), +(cv.dataset.lt || 0)); gl.uniform1f(U('TL'), S.tl || 0); gl.uniform1f(U('FIT'), cv.dataset.fit === 'cover' ? 1 : 0); gl.uniform1f(U('RB'), cv.dataset.rb ? 1 : 0); gl.uniform1f(U('MP'), S.mp); gl.uniform1f(U('FM'), S.fm || 0); gl.uniform1f(U('DR'), S.dr || 0); gl.uniform2f(U('FC'), S.fcx || .52, .694); gl.uniform1f(U('AL'), opt.alpha ? 1 : 0); gl.uniform1f(U('SK'), S.sk || 0); gl.uniform1f(U('FD'), S.fd || 0); gl.uniform1f(U('KX'), S.kx || 0); gl.uniform1f(U('SY'), S.sy || 0); const rc = S.rc || [0,0,0,0], fe = S.fe || [0,0,0,0], fk = S.fk || [0,0,0,0]; gl.uniform4f(U('RC'), rc[0], rc[1], rc[2], rc[3]); gl.uniform4f(U('FE'), fe[0], fe[1], fe[2], fe[3]); gl.uniform4f(U('FK'), fk[0], fk[1], fk[2], fk[3]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  S.draw = draw; S.size = size;
+  S.draw = draw; S.size = size; S.gl = gl;
   return S;
 };
 (function(){ const cv = document.getElementById('gcv'); if (!cv || window.__GRID_NOAUTO) return; const S = window.GRID = window.makeGrid(cv);
