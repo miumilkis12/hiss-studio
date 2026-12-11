@@ -64,7 +64,7 @@
    k.fillStyle='#050506';k.fillRect(0,0,1280,720); W.map((im,i)=>[i,pose(i,0)]).filter(o=>o[1].vis).sort((a,b)=>a[1].z-b[1].z).forEach(([i,q])=>{k.globalAlpha=q.a;k.drawImage(W[i],q.x-q.w/2,q.y-q.h/2,q.w,q.h);k.strokeStyle='rgba(240,242,245,.9)';k.lineWidth=2;k.strokeRect(q.x-q.w/2,q.y-q.h/2,q.w,q.h);}); k.globalAlpha=1; return car0C; }
  function ROT(p){const g=cl(.46,.72,p)*4,i=Math.min(3,Math.floor(g)),f=g-i;return i+ease(cl(.45,1,f));}
  // заранее при загрузке (разбор аниматора 08.12): скрытая копия лилий → последний кадр → квадраты, снимок карусели, прогрев шейдера. На стыке только рисуем.
- { const vH=document.createElement('video'); vH.muted=true; vH.playsInline=true; vH.preload='auto'; vH.src=vL.currentSrc||vL.getAttribute('src')||'liliya-i.mp4';
+ { const vH=document.createElement('video'); vH.muted=true; vH.playsInline=true; vH.preload='auto'; if(window.__lilyP) window.__lilyP.then(u=>{ if(!movers){ vH.src=u; vH.load(); } }); else vH.src=vL.currentSrc||vL.getAttribute('src')||'liliya-i.mp4';
    const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:400}):setTimeout(f,60);
    const go=()=>{ if(movers) return; if(!(W[0].complete&&W[0].naturalWidth)){ setTimeout(go,200); return; }
      idle(()=>{ lc.drawImage(vH,0,0,1280,720); movers=buildMovers(); window.__ppMv=performance.now()|0; idle(()=>{ car0(); vH.removeAttribute('src'); vH.load();
