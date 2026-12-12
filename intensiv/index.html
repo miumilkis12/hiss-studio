@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мам, я делаю сайты · Интенсив HISS Studio</title>
-<meta name="claude:search" content="Продающая страница онлайн-интенсива «Мам, я делаю сайты» студии HISS: первый экран с видео хромовых лилий под стеклянной плашкой, показ «пишешь словами — нейросеть собирает сайт» на живой визитке Лилии, плюсы, игра «Пробная смена» в стеклянном здании с рубинами, программа по вечерам на табло, что входит, бонусы, посадочные талоны с оплатой через Робокассу, оферта и реквизиты.">
-<meta name="description" content="Пробная смена в студии HISS: 3 живых вечера, и у тебя свой сайт-визитка. Без опыта и без программирования.">
+<meta name="claude:search" content="Продающая страница онлайн-интенсива «Мам, я делаю сайты» студии HISS: первый экран с видео хромовых лилий под стеклянной плашкой, показ «пишешь словами — нейросеть собирает сайт» на живой визитке Лилии, плюсы, игра ««Начало»» в стеклянном здании с рубинами, программа по вечерам на табло, что входит, бонусы, посадочные талоны с оплатой через Робокассу, оферта и реквизиты.">
+<meta name="description" content="«Начало» в студии HISS: 3 живых вечера, и у тебя свой сайт-визитка. Без опыта и без программирования.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -83,8 +83,8 @@ p{margin:0 0 12px}
 
 /* 3. плюсы */
 .plus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);margin-top:36px}
-.plus div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 14px;padding:22px 0;border-top:1px solid var(--line)}
-.plus img{width:26px;margin-top:2px;grid-row:span 2;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.plus div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;padding:22px 0;border-top:1px solid var(--line)}
+.plus img{width:30px;margin-top:0;grid-row:span 2;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .plus div:hover img{transform:rotate(-12deg) scale(1.15)}
 .plus b{font:600 clamp(18px,1.7vw,21px)/1.25 Unbounded,sans-serif}
 .plus span{color:#c4c4c8;font-size:15.5px}
@@ -158,7 +158,7 @@ p{margin:0 0 12px}
 
 /* 7. кто ведёт */
 .author h2{font-size:clamp(28px,3.4vw,44px)}
-.author{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.author{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
 .browser{border-radius:18px;overflow:hidden}
 .browser .top{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px;color:var(--fog)}
 .browser .top i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
@@ -222,25 +222,97 @@ footer .s img{width:18px}
 @media(max-width:960px){.hero .in{grid-template-columns:minmax(0,1fr)}.chips{justify-self:start;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.chip:nth-child(2){margin:0}.how,.gwrap,.author{grid-template-columns:minmax(0,1fr)}.bonus,.tickets{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:640px){.hero{min-height:0;display:block}.hero video.bg{position:relative;height:58svh;object-position:50% 70%}.hero::after{background:linear-gradient(0deg,var(--night) 38%,rgba(10,10,11,0) 58%),linear-gradient(180deg,rgba(10,10,11,.55),transparent 16%)}.hero .in{margin-top:-26svh;padding:0 14px 56px}.hcard{border-radius:24px}.chips{grid-template-columns:minmax(0,1fr)}.chip{animation:none}.steps,.plus,.cols,.inc,.evening{grid-template-columns:minmax(0,1fr)}.rules div{grid-template-columns:minmax(0,1fr);gap:4px}.tower{width:58%;justify-self:start}.fl{font-size:11px;left:66%;padding:6px 10px 6px 7px}.fl i{width:18px;height:18px}.fl i img{width:13px}.bhead span:last-child{display:none}.board{padding-left:34px}.fl small{display:none}.tk{grid-template-columns:minmax(0,1fr)}.tk .stub{border-left:0;border-top:2px dashed rgba(0,0,0,.25)}.tk.dark .stub{border-top-color:rgba(255,255,255,.18)}.tk::before,.tk::after{display:none}.req{grid-template-columns:minmax(0,1fr)}.req dt{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.chip,.msg .cur{animation:none}.flap.go i{animation:none}html{scroll-behavior:auto}.phone video{opacity:1;filter:none}}
+
+/* ===== v4 ===== */
+/* хромовая окантовка: настоящая текстура хрома в рамке */
+.glass,.chrome{position:relative}
+.glass::after,.chrome::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:url(m/chrome.jpg) 0 0/220px 100% repeat,linear-gradient(#fff,#fff);background-blend-mode:normal;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;opacity:.85}
+.glass{border-color:transparent}
+/* кнопки с бликом */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 4.5s cubic-bezier(.4,0,.2,1) infinite;z-index:-1}
+.btn.ghost::before{background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent)}
+.btn:hover::before{animation-duration:1.2s}
+@keyframes shine{0%,62%{left:-60%}100%{left:130%}}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 30px -12px rgba(94,11,31,.9)}
+/* логотип */
+.logo{position:absolute;z-index:4;left:max(5vw,18px);top:20px;display:flex;align-items:center;gap:14px}
+.logo img{width:124px;height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+/* первый экран с поездом */
+.hero.train{background:radial-gradient(900px 600px at 70% 30%,rgba(238,237,234,.07),transparent 60%),var(--night)}
+.hero.train::after{display:none}
+.hero .art{position:absolute;top:0;right:0;bottom:0;width:min(50vw,680px);overflow:hidden}
+.hero .art img{width:100%;height:100%;object-fit:cover;object-position:40% 55%;animation:drift 18s ease-in-out infinite alternate}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 0%,rgba(10,10,11,.4) 30%,transparent 55%),linear-gradient(0deg,var(--night) 0%,transparent 22%),linear-gradient(180deg,rgba(10,10,11,.5),transparent 18%)}
+@keyframes drift{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.06) translateY(-1.5%)}}
+.chip b{color:#fff}.chip span{color:#e4e3e0}
+.chip{background:linear-gradient(150deg,rgba(20,20,22,.72),rgba(20,20,22,.55))}
+/* чат: сборка по шагам */
+.build{display:grid;gap:8px;margin-top:10px}
+.build span{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#9a9ca1;transition:color .3s}
+.build span i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;flex:none;transition:background .3s,border-color .3s}
+.build span i img{width:20px;opacity:0;transform:scale(.3);transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.build span.ok{color:#eeedea}.build span.ok i{border-color:transparent}.build span.ok i img{opacity:1;transform:none}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.mini b{aspect-ratio:3/4;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);overflow:hidden;position:relative}
+.mini b::after{content:"";position:absolute;inset:0;background:var(--bg) center/cover;opacity:0;transform:scale(1.15);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.mini b.ok::after{opacity:1;transform:none}
+/* игра: маршрут */
+.route2{position:relative;margin:40px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.8fr);gap:20px;align-items:end}
+.stop{text-align:center}
+.stop img{margin:0 auto;mix-blend-mode:multiply}
+.stop b{display:block;font:600 15px Unbounded,sans-serif;margin-top:10px;color:#141416}
+.stop span{font-size:14px;color:#4a4b50}
+.rail2{grid-column:1/-1;height:8px;border-radius:4px;background:linear-gradient(180deg,#c9cacc,#8d8f93 50%,#d8d9db);position:relative;margin-top:-6px}
+.trainbox{position:relative;height:120px;overflow:visible}
+.trainbox img{position:absolute;bottom:0;left:0;width:min(560px,100%);max-width:none;mix-blend-mode:multiply;transform:translateX(var(--tx,-40%));transition:transform .1s linear}
+.passes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.pass{border-radius:18px;padding:18px 16px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.07);box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+.pass .g{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e6e6e3;margin-bottom:12px;transition:background .4s}
+.pass .g img{width:40px;filter:grayscale(1) brightness(1.3);opacity:.45;transition:filter .5s,opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pass.on .g{background:#141416}.pass.on .g img{filter:none;opacity:1;transform:scale(1.05)}
+.pass b{display:block;font:600 15px/1.25 Unbounded,sans-serif;color:#141416;margin-bottom:4px}
+.pass span{font-size:14px;color:#4a4b50}
+.pass.last{background:#141416;color:#eeedea}.pass.last b{color:#fff}.pass.last span{color:#c9c9cc}.pass.last .g{background:rgba(255,255,255,.1)}
+.why{margin-top:14px;font-size:16px;color:#2c2d31;max-width:46em}
+/* фото */
+.me{border-radius:24px;overflow:hidden;padding:8px}
+.me img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:18px}
+@media(max-width:960px){.hero .art{position:relative;width:100%;height:62svh}.hero.train{display:block}.hero .in{margin-top:-24svh}.route2{grid-template-columns:minmax(0,1fr)}.passes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.logo img{width:78px}.passes{grid-template-columns:minmax(0,1fr)}.trainbox{height:70px}.hero .in{padding-top:0}}
+@media(prefers-reduced-motion:reduce){.btn::before,.hero .art img{animation:none}}
+
+.route3{margin-top:48px}
+.track3{position:relative;height:clamp(150px,18vw,230px);overflow:hidden}
+.track3 img{position:absolute;bottom:10px;mix-blend-mode:multiply;max-width:none}
+.track3 .dv{left:0;height:78%;width:auto}
+.track3 .tw{right:0;height:100%;width:auto;bottom:6px}
+.track3 .tr{left:0;height:34%;width:auto;bottom:8px;transform:translateX(var(--tx,0px));will-change:transform}
+.track3 .rl{position:absolute;left:0;right:0;bottom:2px;height:8px;border-radius:4px;background:url(m/chrome.jpg) 0 50%/300px 100% repeat-x;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.labels b{display:block;font:600 15px Unbounded,sans-serif;color:#141416}
+.labels span{font-size:14px;color:#4a4b50}
+@media(min-width:961px){.gwrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.game h2{font-size:clamp(30px,3.8vw,48px)}
+@media(max-width:640px){.labels{grid-template-columns:minmax(0,1fr)}.labels div{text-align:left!important}.track3{height:90px}.track3 .dv,.track3 .tw{display:none}.track3 .tr{height:44%}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <video class="bg" autoplay muted playsinline preload="auto" poster="m/lilii.jpg" aria-label="Хромовые лилии вырастают из сырых рубинов в дыму">
-    <source src="m/lilii-m.mp4" media="(max-width:640px)" type="video/mp4"><source src="m/lilii.mp4" type="video/mp4"></video>
-  <div class="sign"><img src="star.png" alt="">HISS STUDIO</div>
+<header class="hero train">
+  <div class="art"><img src="m/pulya-hero.jpg" alt="Хромовый поезд-пуля с рубиновым носом выезжает из тоннеля к ночному городу"></div>
+  <div class="logo"><img src="m/logo.png" alt="HISS Studio"></div>
   <div class="in">
     <div class="hcard glass">
-      <p class="over">Онлайн-интенсив в формате игры</p>
+      <p class="over">Онлайн-интенсив в формате игры · 4 дня</p>
       <h1>Мам, я делаю сайты</h1>
-      <p class="sub">За 3 вечера ты пишешь словами, какой сайт хочешь, нейросеть его собирает, и в конце у тебя своя визитка по ссылке в телефоне. Без опыта и без программирования.</p>
+      <p class="sub">За 4 дня ты пишешь словами, какой сайт хочешь, нейросеть его собирает, и в конце у тебя своя визитка по ссылке в телефоне. Без опыта и без программирования.</p>
       <div class="acts"><a class="btn" href="#bilet">Взять пропуск</a><a class="btn ghost" href="#kak">Как это работает</a></div>
     </div>
     <div class="chips">
       <div class="chip glass"><span class="ico pic" role="img" aria-label="Поезд-пуля"></span><div><b>Отправление</b><span>после 20 января, платформа «Диван»</span></div></div>
-      <div class="chip glass"><span class="ico">3</span><div><b>живых вечера</b><span>по 60–90 минут, есть записи</span></div></div>
-      <div class="chip glass"><span class="ico"><img src="ruby.png" alt=""></span><div><b>1 сайт</b><span>твой, в интернете, к концу смены</span></div></div>
+      <div class="chip glass"><span class="ico">3</span><div><b>живых эфира</b><span>и свободный день, чтобы доделать сайт</span></div></div>
+      <div class="chip glass"><span class="ico"><img src="m/gem.png" alt=""></span><div><b>1 сайт</b><span>твой, в интернете, к концу интенсива</span></div></div>
     </div>
   </div>
 </header>
@@ -253,7 +325,9 @@ footer .s img{width:18px}
       <div class="top"><i></i><i></i><i></i><span>Чат с нейросетью · пример запроса</span></div>
       <div class="body">
         <div class="msg" id="typed" data-t="Сделай сайт-визитку дизайнера. Тёмный фон, хром. Сначала мой портрет из маленьких квадратиков, потом из рубинов вырастают хромовые лилии. Внизу работы и кнопка «Написать мне»."></div>
-        <div class="ans" id="ans">Собираю сайт: портрет, лилии, работы, кнопка связи…<div class="bar"><i></i></div></div>
+        <div class="ans" id="ans">Собираю сайт:
+          <div class="build"><span><i><img src="m/gem.png" alt=""></i>Пишу тексты о тебе и услугах</span><span><i><img src="m/gem.png" alt=""></i>Портрет из маленьких квадратиков</span><span><i><img src="m/gem.png" alt=""></i>Хромовые лилии из рубинов</span><span><i><img src="m/gem.png" alt=""></i>Работы и кнопка «Написать мне»</span></div>
+          <div class="mini"><b style="--bg:url(m/vizitka-p1.jpg)"></b><b style="--bg:url(m/vizitka-p2.jpg)"></b><b style="--bg:url(m/vizitka-p3.jpg)"></b><b style="--bg:url(m/vizitka-p4.jpg)"></b></div></div>
         <div class="ans" id="ans2">Готово. Открой ссылку на телефоне.</div>
       </div>
       <div class="input"><span>Опиши свой сайт…</span><b aria-hidden="true">↑</b></div>
@@ -270,59 +344,77 @@ footer .s img{width:18px}
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Почему это работает</h2>
   <div class="plus">
-    <div><img src="ruby.png" alt=""><b>Опыт не нужен</b><span>Не надо уметь программировать, знать Figma или быть дизайнером. Пишешь обычными словами.</span></div>
-    <div><img src="ruby.png" alt=""><b>Готовый набор</b><span>Анкета, тексты-запросы и 3 стиля Лилии. Ничего не придумываешь с нуля, только вписываешь своё.</span></div>
-    <div><img src="ruby.png" alt=""><b>Живые эфиры, не лекции</b><span>Лилия показывает на своём экране, ты повторяешь со своим сайтом, вопросы задаёшь сразу.</span></div>
-    <div><img src="ruby.png" alt=""><b>Формат игры</b><span>Этажи, рубины, гостевой пропуск. Видно, сколько осталось, и бросить на середине обидно.</span></div>
-    <div><img src="ruby.png" alt=""><b>Результат за 3 вечера</b><span>Не теория: в конце смены у тебя настоящий сайт по ссылке, его можно показать.</span></div>
-    <div><img src="ruby.png" alt=""><b>Разбор твоей работы</b><span>На финальном эфире Лилия смотрит сайты участников и говорит, что усилить.</span></div>
-    <div><img src="ruby.png" alt=""><b>Сайт остаётся твоим</b><span>Выкладка бесплатная, тексты-запросы и стили остаются у тебя для новых сайтов.</span></div>
-    <div><img src="ruby.png" alt=""><b>Пробуешь профессию</b><span>Понимаешь, твоё ли веб-дизайн, до покупки большого курса. За 3 рубина курс со скидкой.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Опыт не нужен</b><span>Не надо уметь программировать, знать Figma или быть дизайнером. Пишешь обычными словами.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Готовый набор</b><span>Анкета, тексты-запросы и 3 стиля Лилии. Ничего не придумываешь с нуля, только вписываешь своё.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Живые эфиры, не лекции</b><span>Лилия показывает на своём экране, ты повторяешь со своим сайтом, вопросы задаёшь сразу.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Формат игры</b><span>Диван, поезд, этажи студии, рубины и пропуск. Видно, сколько осталось, и бросить на середине обидно.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Результат за 4 дня</b><span>Не теория: в конце интенсива у тебя настоящий сайт по ссылке, его можно показать.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Разбор твоей работы</b><span>На финальном эфире Лилия смотрит сайты участников и говорит, что усилить.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Сайт остаётся твоим</b><span>Выкладка бесплатная, тексты-запросы и стили остаются у тебя для новых сайтов.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Пробуешь профессию</b><span>Понимаешь, твоё ли веб-дизайн, до покупки большого курса. За 3 рубина курс со скидкой.</span></div>
   </div>
 </div></section>
 
-<section class="band game" id="igra"><div class="wrap gwrap">
-  <div class="tower" id="tower">
-    <img class="b" src="m/zdanie.jpg" alt="Стеклянное здание студии HISS с хромовым лифтом и рубином на крыше">
-    <div class="fl fl1"><i><img src="ruby.png" alt=""></i><div>Этаж 1 · Переговорная<small>Вечер 1</small></div></div>
-    <div class="fl fl2"><i><img src="ruby.png" alt=""></i><div>Этаж 2 · Архив<small>Вечер 2</small></div></div>
-    <div class="fl fl3"><i><img src="ruby.png" alt=""></i><div>Этаж 3 · Зал движения<small>Вечер 3</small></div></div>
-    <div class="fl fl4"><i><img src="star.png" alt=""></i><div>Гостевой пропуск<small>3 рубина</small></div></div>
-  </div>
-  <div>
-    <h2>Пробная смена в студии HISS</h2>
-    <p class="lead">Интенсив сделан как игра. Ты стажёр в стеклянной студии: приезжаешь на поезде-пуле с платформы «Диван» и поднимаешься на лифте по этажам.</p>
-    <div class="rules">
-      <div><b>Этаж = вечер</b><span>Каждый эфир открывает новый этаж и новый кусочек твоего сайта.</span></div>
-      <div><b>Рубин за этаж</b><span>Сделала задание вечера, получаешь рубин на свою игровую страницу.</span></div>
-      <div><b>3 рубина</b><span>Гостевой пропуск: приглашение на большой курс со скидкой 20% на 48 часов.</span></div>
+<section class="band game" id="igra"><div class="wrap">
+  <div class="gwrap">
+    <div>
+      <h2>Игра «Начало»: твои первые дни в студии HISS</h2>
+      <p class="lead">Ты новенькая в стеклянной студии HISS. Берёшь задание на диване, садишься в поезд-пулю и поднимаешься по этажам. Каждый этаж — эфир и новый кусочек твоего сайта.</p>
+      <p class="why">Игра нужна, чтобы дойти до конца: видно, где ты сейчас, сколько осталось и что получишь в финале.</p>
     </div>
-    <div class="host"><img src="m/vedushaya.jpg" alt="Ведущая смены, арт-директор студии"><div><b>Ведёт арт-директор</b><span>Встречает на каждом этаже, выдаёт задание и проверяет, всё ли получилось.</span><div class="gems" id="gems" aria-label="Рубины смены"><i><img src="ruby.png" alt=""></i><i><img src="ruby.png" alt=""></i><i><img src="ruby.png" alt=""></i></div></div></div>
+    <div class="tower" id="tower">
+      <img class="b" src="m/zdanie.jpg" alt="Стеклянное здание студии HISS с хромовым лифтом и рубином на крыше">
+      <div class="fl fl1"><i><img src="m/gem.png" alt=""></i><div>Этаж 1 · Переговорная<small>Эфир 1</small></div></div>
+      <div class="fl fl2"><i><img src="m/gem.png" alt=""></i><div>Этаж 2 · Архив<small>Эфир 2</small></div></div>
+      <div class="fl fl3"><i><img src="m/gem.png" alt=""></i><div>Этаж 3 · Зал движения<small>Эфир 3, финал</small></div></div>
+      <div class="fl fl4"><i><img src="star.png" alt=""></i><div>Крыша · пропуск<small>3 рубина</small></div></div>
+    </div>
+  </div>
+  <div class="route3" id="route">
+    <div class="track3">
+      <img class="dv" src="m/divan.jpg" alt="Белый диван в змеиной коже с хромовой рамой и рубином">
+      <img class="tw" src="m/zdanie.jpg" alt="">
+      <img class="tr" id="trainimg" src="m/train-side.jpg" alt="Хромовый поезд-пуля едет от дивана к студии">
+      <i class="rl" aria-hidden="true"></i>
+    </div>
+    <div class="labels"><div><b>Платформа «Диван»</b><span>Старт из дома: берёшь задание на ноутбуке</span></div><div style="text-align:center"><b>Поезд «Пуля»</b><span>Везёт по 4 дням интенсива</span></div><div style="text-align:right"><b>Студия HISS</b><span>Лифт по этажам до крыши</span></div></div>
+  </div>
+  <div class="passes" id="passes">
+    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 1</b><span>Тексты и схема сайта готовы</span></div>
+    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 2</b><span>Сайт собран и листается</span></div>
+    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 3</b><span>Сайт оживлён и выложен в интернет</span></div>
+    <div class="pass last"><div class="g"><img src="star.png" alt=""></div><b>Гостевой пропуск</b><span>3 рубина = большой курс со скидкой 20% на 48 часов</span></div>
   </div>
 </div></section>
 
 <section class="band prog" id="programma"><video class="bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="m/chasy.mp4" type="video/mp4"></video><div class="wrap">
-  <h2>Программа по вечерам</h2>
-  <p class="lead">Каждый вечер одинаково: 10 минут Лилия показывает, 50 минут делаем вместе, 15 минут смотрим, что получилось.</p>
+  <h2>Программа: 4 дня, 3 живых эфира</h2>
+  <p class="lead">Каждый эфир одинаково: 10 минут Лилия показывает, 50 минут делаем вместе, 15 минут смотрим, что получилось. Третий день свободный, чтобы спокойно доделать.</p>
   <div class="board" id="board"><div class="trk" aria-hidden="true"><b></b></div>
     <div class="bhead"><span>Поезд <b>«Пуля»</b> · платформа «Диван»</span><span>Отправления</span></div>
     <div class="row">
-      <div class="flap" data-t="ВЕЧЕР 1"></div>
+      <div class="flap" data-t="ДЕНЬ 1"></div>
       <div><div class="rowt"><b>Переговорная · тексты и схема</b><em>живой эфир, 60–90 минут</em></div>
         <div class="cols"><div><h4>Делаешь</h4><ul><li>Заполняешь анкету из 6 строк о себе и своём деле</li><li>Отдаёшь её нейросети по готовому запросу</li><li>Выбираешь блоки: о себе, услуги, работы, связь</li></ul></div>
-        <div><h4>Получаешь</h4><ul><li>Все тексты своей визитки за 10 минут</li><li>Схему сайта: что на каком экране</li><li>Первый рубин</li></ul></div></div></div>
+        <div><h4>Получаешь</h4><ul><li>Все тексты своей визитки за 10 минут</li><li>Схему сайта: что на каком экране</li><li>Рубин 1</li></ul></div></div></div>
     </div>
     <div class="row">
-      <div class="flap" data-t="ВЕЧЕР 2"></div>
+      <div class="flap" data-t="ДЕНЬ 2"></div>
       <div><div class="rowt"><b>Архив · сайт собирается</b><em>живой эфир, 60–90 минут</em></div>
         <div class="cols"><div><h4>Делаешь</h4><ul><li>Выбираешь 3 сайта, которые нравятся, по нашей подборке</li><li>Даёшь их нейросети вместе со своими текстами</li><li>Правишь словами: «крупнее фото», «кнопку выше»</li></ul></div>
-        <div><h4>Получаешь</h4><ul><li>Черновик сайта, который уже листается и нажимается</li><li>Понимание, как просить нейросеть о правках</li><li>Второй рубин</li></ul></div></div></div>
+        <div><h4>Получаешь</h4><ul><li>Черновик сайта, который уже листается и нажимается</li><li>Понимание, как просить нейросеть о правках</li><li>Рубин 2</li></ul></div></div></div>
     </div>
     <div class="row">
-      <div class="flap" data-t="ВЕЧЕР 3"></div>
+      <div class="flap" data-t="ДЕНЬ 3"></div>
+      <div><div class="rowt"><b>Свободный день · доделываешь</b><em>без эфира, чат открыт</em></div>
+        <div class="cols"><div><h4>Делаешь</h4><ul><li>Спокойно правишь тексты и фото на своём сайте</li><li>Пробуешь разные стили по готовым запросам</li><li>Задаёшь вопросы в чате участников</li></ul></div>
+        <div><h4>Получаешь</h4><ul><li>Сайт, который тебе самой нравится</li><li>Время, чтобы не делать всё в спешке</li></ul></div></div></div>
+    </div>
+    <div class="row">
+      <div class="flap" data-t="ДЕНЬ 4"></div>
       <div><div class="rowt"><b>Зал движения · стиль, анимация, запуск</b><em>финал и разбор работ</em></div>
         <div class="cols"><div><h4>Делаешь</h4><ul><li>Берёшь один из 3 стилей Лилии</li><li>Оживляешь первый экран анимацией без кода</li><li>Выкладываешь сайт в интернет бесплатно</li></ul></div>
-        <div><h4>Получаешь</h4><ul><li>Свою визитку по ссылке в телефоне</li><li>Разбор сайта на эфире</li><li>Третий рубин и гостевой пропуск</li></ul></div></div></div>
+        <div><h4>Получаешь</h4><ul><li>Свою визитку по ссылке в телефоне</li><li>Разбор сайта на эфире</li><li>Рубин 3 и гостевой пропуск</li></ul></div></div></div>
     </div>
   </div>
 </div></section>
@@ -333,13 +425,13 @@ footer .s img{width:18px}
     <ul>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>3 живых эфира</b> с Лилией</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Записи эфиров</b> на 14 дней</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Игровая страница смены</b>: этажи, задания, твои рубины</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Игровая страница</b>: этажи, задания, твои рубины</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Анкета из 6 строк</b>, с которой начинается сайт</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>6 готовых текстов-запросов</b> для нейросети</span></li>
     </ul>
     <ul>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Подборка сайтов</b>, откуда брать идеи</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Чат участников</b> на время смены</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Чат участников</b> на все 4 дня</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Бесплатная выкладка</b> сайта в интернет, шаг за шагом</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Разбор работ</b> на финальном эфире</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>3 бонуса</b> при оплате до 31 декабря</span></li>
@@ -348,8 +440,7 @@ footer .s img{width:18px}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap author">
-  <div><div class="browser glass"><div class="top"><i></i><i></i><i></i><span>Сайт бренда одежды</span></div><img src="m/velour.jpg" alt="Сайт бренда одежды: модель в корсете на бордовом шёлке и крупное слово" loading="lazy"></div>
-  <p class="cap">Работа Лилии: сайт бренда одежды. Другой стиль, тот же способ.</p></div>
+  <figure class="me glass" style="margin:0"><img src="m/lilia.jpg" alt="Лилия Александрова в кресле, на стене её визитка" loading="lazy"></figure>
   <div>
     <h2>Ведёт Лилия Александрова</h2>
     <p class="lead">Веб-дизайнер, основательница студии HISS. Делает сайты с нейросетями и показывает этот путь новичкам: обычными словами, без программирования. Каждый сайт под своего человека, а не под один шаблон.</p>
@@ -368,23 +459,23 @@ footer .s img{width:18px}
 </div></section>
 
 <section class="band" id="bilet"><div class="wrap">
-  <h2>Твой пропуск на смену</h2>
+  <h2>Твой билет на поезд «Пуля»</h2>
   <div class="tickets">
     <div class="tk">
       <div class="main">
-        <small>Пробная смена · поезд «Пуля»</small>
+        <small>Интенсив «Начало» · поезд «Пуля»</small>
         <h3>Участие</h3>
         <div class="route">Диван<i></i>Зал движения</div>
-        <ul><li>3 живых вечера с Лилией</li><li>Чат участников</li><li>Записи эфиров на 14 дней</li><li>Разбор работ на финальном эфире</li><li>Бонусы при оплате до 31.12</li></ul>
+        <ul><li>4 дня: 3 живых эфира с Лилией</li><li>Чат участников</li><li>Записи эфиров на 14 дней</li><li>Разбор работ на финальном эфире</li><li>Бонусы при оплате до 31.12</li></ul>
       </div>
       <div class="stub"><span class="seat">Место<br>Стажёр</span><div><div class="price">[цена] ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
     </div>
     <div class="tk dark">
       <div class="main">
-        <small>Пробная смена · поезд «Пуля»</small>
+        <small>Интенсив «Начало» · поезд «Пуля»</small>
         <h3>Расширенный</h3>
         <div class="route">Диван<i></i>Зал движения</div>
-        <ul><li>Всё из «Участия»</li><li>Личный видеоразбор сайта от Лилии, 10 минут</li><li>Записи эфиров на 3 месяца</li><li>Чат с вопросами ещё 2 недели</li></ul>
+        <ul><li>Всё из «Участия»</li><li>Личный видеоразбор сайта от Лилии, 10 минут</li><li>Записи эфиров на 3 месяца</li><li>Чат с вопросами ещё 1 неделю</li></ul>
       </div>
       <div class="stub"><span class="seat">Место<br>Первый ряд</span><div><div class="price">5 990 ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
     </div>
@@ -397,6 +488,8 @@ footer .s img{width:18px}
   <div class="faq">
     <details><summary>Я вообще ничего не умею. Справлюсь?</summary><p>Да, интенсив сделан для новичков. Ты пишешь обычными словами, а мы даём готовые тексты-запросы, где нужно вписать только своё.</p></details>
     <details><summary>Что нужно, чтобы участвовать?</summary><p>Компьютер или ноутбук, интернет и 1,5 часа в каждый из трёх вечеров. Какими нейросетями пользоваться, покажем на первом эфире.</p></details>
+    <details><summary>Есть ли дополнительные расходы?</summary><p>Да, честно предупреждаем: для работы нужен доступ к нейросети. Какие сервисы берём и что из них можно бесплатно, покажем на первом эфире. Если захочешь платную подписку для удобства, она оплачивается отдельно и в цену интенсива не входит. Выкладка сайта в интернет бесплатная.</p></details>
+    <details><summary>Как я получу доступ после оплаты?</summary><p>После оплаты на почту приходят чек и письмо со ссылкой на чат участников. Там же ссылки на эфиры, игровую страницу и материалы.</p></details>
     <details><summary>А если пропущу эфир?</summary><p>Будет запись. В «Участии» записи доступны 14 дней, в «Расширенном» 3 месяца.</p></details>
     <details><summary>Чем интенсив отличается от большого курса?</summary><p>На интенсиве ты делаешь одну визитку для себя по готовому набору. На курсе учишься делать сайты для любых заказчиков, собираешь портфолио и разбираешься, где найти клиентов и сколько брать.</p></details>
     <details><summary>Можно вернуть деньги?</summary><p>До первого эфира возвращаем 100%. После начала — за встречи, которые ещё не прошли. Подробно в <a href="#vozvrat" style="color:inherit">оферте</a>.</p></details>
@@ -412,6 +505,8 @@ footer .s img{width:18px}
     <dt>Почта</dt><dd>[почта]</dd>
     <dt>Telegram</dt><dd>[@ник]</dd>
     <dt>Услуга</dt><dd>Информационно-консультационные услуги: онлайн-интенсив «Мам, я делаю сайты», цена [цена] ₽ / 5 990 ₽</dd>
+    <dt>Формат</dt><dd>Онлайн, 4 дня: 3 живых эфира и свободный день. Доступ к чату, эфирам и материалам приходит на почту после оплаты.</dd>
+    <dt>Доп. расходы</dt><dd>Подписки на нейросети при желании оплачиваются отдельно, в цену не входят.</dd>
     <dt>Портфолио</dt><dd><a href="https://lilia.hisscreative.com/" style="color:inherit">lilia.hisscreative.com</a></dd>
   </dl>
   <div class="docs">
@@ -499,26 +594,36 @@ const openHash=()=>{const h=location.hash.slice(1);if(!h)return;const el=documen
 addEventListener('hashchange',openHash);openHash();
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(openHash,0)));
 
-/* чат печатает запрос, потом в телефоне оживает визитка */
+/* чат печатает запрос, сайт собирается по шагам, потом в телефоне оживает визитка */
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const typed=document.getElementById('typed'),ans=document.getElementById('ans'),ans2=document.getElementById('ans2'),ph=document.getElementById('ph'),vid=ph.querySelector('video');
+const steps=[...ans.querySelectorAll('.build span')],tiles=[...ans.querySelectorAll('.mini b')];
 const full=typed.dataset.t;
-const done=()=>{typed.textContent=full;ans.classList.add('on');setTimeout(()=>{ans2.classList.add('on');ph.classList.add('on');vid.play().catch(()=>{})},rm?0:2300)};
+const finish=()=>{ans2.classList.add('on');ph.classList.add('on');vid.play().catch(()=>{})};
+const done=()=>{typed.textContent=full;ans.classList.add('on');
+  if(rm){steps.forEach(x=>x.classList.add('ok'));tiles.forEach(x=>x.classList.add('ok'));finish();return}
+  steps.forEach((x,k)=>setTimeout(()=>{x.classList.add('ok');tiles[k]&&tiles[k].classList.add('ok')},500+k*650));
+  setTimeout(finish,500+steps.length*650+300)};
 const io2=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io2.disconnect();
   if(rm){done();return}
   let i=0;const cur='<span class="cur"></span>';
-  const step=()=>{i+=2;typed.innerHTML=full.slice(0,i).replace(/</g,'&lt;')+cur;if(i<full.length)setTimeout(step,28);else setTimeout(done,350)};step();
+  const step=()=>{i+=2;typed.innerHTML=full.slice(0,i).replace(/</g,'&lt;')+cur;if(i<full.length)setTimeout(step,26);else setTimeout(done,300)};step();
 },{threshold:.45});
 io2.observe(document.getElementById('chat'));
 
-/* рубины по этажам */
-const fls=[...document.querySelectorAll('.fl')],gems=[...document.querySelectorAll('#gems i')],tw=document.getElementById('tower');
-/* поезд по табло */
+const fls=[...document.querySelectorAll('.fl')],tw=document.getElementById('tower');
+const passes=[...document.querySelectorAll('#passes .pass')],ps=document.getElementById('passes');
+const route=document.getElementById('route'),tr=document.getElementById('trainimg');
 const b=document.getElementById('board'),t=b.querySelector('.trk');
+const clamp=v=>Math.max(0,Math.min(1,v));
 const u=()=>{const h=innerHeight;
   const r=tw.getBoundingClientRect();const p=(h*.85-r.top)/(r.height+h*.2);
-  fls.forEach((f,k)=>f.classList.toggle('on',p>(k+1)*.2));gems.forEach((g,k)=>g.classList.toggle('on',p>(k+1)*.2));
-  const r2=b.getBoundingClientRect();let q=(h*.62-r2.top)/r2.height;q=Math.max(0,Math.min(1,q));t.style.setProperty('--p',(q*100).toFixed(1)+'%')};
+  fls.forEach((f,k)=>f.classList.toggle('on',p>(k+1)*.2));
+  const rp=ps.getBoundingClientRect();const pp=clamp((h*.95-rp.top)/(h*.6));
+  passes.forEach((x,k)=>x.classList.toggle('on',pp>(k+1)/5));
+  const rr=route.getBoundingClientRect();const q1=clamp((h*.9-rr.top)/(h*.7));
+  {const tw3=route.querySelector('.tw'),dv=route.querySelector('.dv');const W=route.clientWidth,x0=dv.offsetWidth?dv.offsetWidth*.55:-tr.offsetWidth*.6,x1=W-(tw3.offsetWidth?tw3.offsetWidth*.35+tr.offsetWidth:tr.offsetWidth*.4);tr.style.setProperty('--tx',(x0+(x1-x0)*q1).toFixed(0)+'px')}
+  const r2=b.getBoundingClientRect();const q=clamp((h*.62-r2.top)/r2.height);t.style.setProperty('--p',(q*100).toFixed(1)+'%')};
 addEventListener('scroll',u,{passive:true});u();
 }
 </script>
