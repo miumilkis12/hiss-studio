@@ -90,7 +90,7 @@ p{margin:0 0 12px}
 .plus span{color:#c4c4c8;font-size:15.5px}
 
 /* 4. игра */
-.game{background:linear-gradient(180deg,#0A0A0B 0,#2b2c2f 90px,#8e8f92 210px,#dcdcda 330px,#F2F2F0 430px,#F2F2F0 calc(100% - 430px),#dcdcda calc(100% - 330px),#8e8f92 calc(100% - 210px),#2b2c2f calc(100% - 90px),#0A0A0B 100%);color:#141416;position:relative;overflow:hidden;padding-top:clamp(200px,22vw,300px)!important;padding-bottom:clamp(200px,22vw,300px)!important}
+.game{background:linear-gradient(180deg,#0A0A0B 0,#3a3b3e 45px,#9a9b9e 100px,#dcdcda 150px,#F2F2F0 190px,#F2F2F0 calc(100% - 190px),#dcdcda calc(100% - 150px),#9a9b9e calc(100% - 100px),#3a3b3e calc(100% - 45px),#0A0A0B 100%);color:#141416;position:relative;overflow:hidden;padding-top:clamp(130px,12vw,170px)!important;padding-bottom:clamp(130px,12vw,170px)!important}
 .game h2{color:#0c0c0e}
 .game .lead{color:#3c3d42}
 .gwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center}
@@ -292,7 +292,8 @@ footer .s img{width:18px}
 .labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
 .labels b{display:block;font:600 15px Unbounded,sans-serif;color:#141416}
 .labels span{font-size:14px;color:#4a4b50}
-@media(min-width:961px){.gwrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+@media(min-width:961px){.gwrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}.gwrap>div:first-child{padding-top:40px}}
+.band:has(+ .game){padding-bottom:40px}
 .game h2{font-size:clamp(30px,3.8vw,48px)}
 @media(max-width:640px){.labels{grid-template-columns:minmax(0,1fr)}.labels div{text-align:left!important}.track3{height:90px}.track3 .dv,.track3 .tw{display:none}.track3 .tr{height:44%}}
 
