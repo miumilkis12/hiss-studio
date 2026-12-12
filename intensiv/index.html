@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мам, я делаю сайты · Интенсив HISS Studio</title>
-<meta name="claude:search" content="Продающая страница онлайн-интенсива «Мам, я делаю сайты» студии HISS: три вечера, после которых у новичка свой сайт-визитка в телефоне. Хромовый поезд-пуля на ночном мосту, программа как табло отправлений, посадочный талон с ценой и кнопкой оплаты, бонусы до 31 декабря, реквизиты и оферта для Робокассы.">
+<meta name="claude:search" content="Продающая страница онлайн-интенсива «Мам, я делаю сайты» студии HISS: три вечера, после которых у новичка свой сайт-визитка в телефоне. Первый экран — хромовые лилии растут из рубинов (видео) под стеклянной плашкой, живые записи работ Лилии, программа как табло отправлений, посадочный талон с ценой и кнопкой оплаты, бонусы до 31 декабря, реквизиты и оферта для Робокассы.">
 <meta name="description" content="Пробная смена в студии HISS: 3 живых вечера, и у тебя свой сайт-визитка. Без опыта и без программирования.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +48,7 @@ p{margin:0 0 12px}
 .who b{display:block;font:600 17px/1.25 Unbounded,sans-serif;margin-bottom:8px}
 .who span{color:#c9c9cc;font-size:15.5px}
 .not{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--fog);font-size:15.5px}
-.not s{text-decoration-color:var(--ruby2);text-decoration-thickness:2px;color:#b9b9bd}
+.not s{text-decoration-color:#6b6e74;text-decoration-thickness:2px;color:#c4c4c8}
 
 /* ---------- табло отправлений ---------- */
 .board{background:#060607;border:1px solid #26282d;border-radius:18px;padding:clamp(14px,2.4vw,26px);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 70px -30px #000}
@@ -150,23 +150,134 @@ footer .s img{width:18px}
 @media(max-width:960px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}.bonus,.tickets,.fin2{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:10px}.stat{text-align:left}}
 @media(max-width:640px){.hero{display:block;min-height:0}.hero .pic{position:relative;height:56svh;background-position:86% 52%}.hero .pic::after{background:linear-gradient(0deg,var(--night) 2%,rgba(10,10,11,0) 40%),linear-gradient(180deg,rgba(10,10,11,.55),transparent 22%)}.hero .in{margin-top:-70px;padding-top:0}.who{grid-template-columns:minmax(0,1fr)}.evening{grid-template-columns:minmax(0,1fr)}.tk{grid-template-columns:minmax(0,1fr)}.tk .stub{border-left:0;border-top:2px dashed rgba(0,0,0,.25)}.tk.dark .stub{border-top-color:rgba(255,255,255,.18)}.tk::before,.tk::after{display:none}.req{grid-template-columns:minmax(0,1fr)}.req dt{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.flap.go i{animation:none}html{scroll-behavior:auto}}
+
+/* ===== v2: стекло, мгла, живые работы ===== */
+body{background:radial-gradient(1200px 700px at 85% 8%,rgba(238,237,234,.06),transparent 60%),radial-gradient(900px 600px at 0% 55%,rgba(238,237,234,.04),transparent 60%),var(--night)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 30px 80px -30px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 12.5px Unbounded,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#cfcfd2;margin-bottom:16px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#b0213f;box-shadow:0 0 12px #b0213f}
+
+.hero2{position:relative;min-height:min(100svh,940px);overflow:hidden;display:grid;align-items:center;border-bottom:1px solid var(--line)}
+.hero2 video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.9) 0%,rgba(10,10,11,.55) 38%,rgba(10,10,11,0) 65%),linear-gradient(0deg,var(--night) 0%,transparent 26%),linear-gradient(180deg,rgba(10,10,11,.6),transparent 18%)}
+.hero2 .in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:110px max(5vw,18px) 90px;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:30px;align-items:center}
+.hcard{border-radius:30px;padding:clamp(26px,3.4vw,44px)}
+.hcard h1{font-size:clamp(40px,6vw,78px);max-width:9em}
+.hcard .sub{font-size:clamp(17px,1.8vw,20px);margin:20px 0 28px;color:#e2e1de;max-width:30em}
+.hcard .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hcard .btn.ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
+.chips{position:relative;justify-self:end;align-self:end;display:grid;gap:12px;width:min(300px,100%)}
+.chip{border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;animation:float 7s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:-2.3s;margin-right:34px}.chip:nth-child(3){animation-delay:-4.6s}
+.chip b{display:block;font:600 14px/1.25 Unbounded,sans-serif}
+.chip span{font-size:13px;color:#c9c9cc}
+.chip .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(0,0,0,.35);font:800 18px Unbounded,sans-serif;overflow:hidden}
+.chip .ico img{width:30px}
+.chip .ico.pic{background:url(pulya.jpg) 50% 52%/150px auto}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* работы */
+.works{position:relative}
+.showcase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:22px;align-items:end;margin-top:30px}
+.browser{border-radius:18px;overflow:hidden;padding:0}
+.browser .top{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--fog)}
+.browser .top i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.browser .top span{margin-left:12px;padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.35)}
+.browser video,.browser img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.mob{border-radius:34px;padding:9px;width:100%}
+.mob video,.mob img{width:100%;aspect-ratio:9/19;object-fit:cover;border-radius:26px;display:block}
+.cap{margin-top:12px;font-size:13.5px;color:var(--fog)}
+.cap b{color:var(--veil);font-weight:600}
+.rail{margin-top:26px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:slide 40s linear infinite}
+.rail:hover .track{animation-play-state:paused}
+.wk2{width:360px;border-radius:16px;overflow:hidden;padding:0;flex:none}
+.wk2 img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s}
+.wk2:hover img{transform:scale(1.04)}
+.wk2 div{padding:12px 14px;font-size:13.5px;color:#cfcfd2}.wk2 b{display:block;font:600 14px Unbounded,sans-serif;color:var(--veil);margin-bottom:2px}
+@keyframes slide{to{transform:translateX(calc(-50% - 8px))}}
+.note{margin-top:22px;padding:16px 20px;border-radius:16px;color:#dcdbd8;font-size:15.5px;max-width:52em}
+
+/* программа поверх часов */
+.prog{position:relative;overflow:hidden}
+.prog video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;filter:blur(2px) saturate(.6)}
+.prog::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),rgba(10,10,11,.4) 30%,rgba(10,10,11,.5) 70%,var(--night))}
+.prog .wrap{position:relative}
+.prog .board{background:rgba(6,6,7,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:rgba(255,255,255,.12);position:relative;padding-left:clamp(34px,4vw,52px)}
+.trk{position:absolute;left:clamp(14px,1.8vw,24px);top:62px;bottom:26px;width:2px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.25) 0 6px,transparent 6px 12px)}
+.trk b{position:absolute;left:50%;top:var(--p,0%);width:14px;height:30px;margin:-15px 0 0 -7px;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#6c6f75,#f2f2f0 45%,#8a8d92);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 6px 18px rgba(176,33,63,.6)}
+.trk b::after{content:"";position:absolute;left:3px;right:3px;bottom:-2px;height:7px;border-radius:0 0 4px 4px;background:#8a1a33}
+.evening div{border-top-color:rgba(255,255,255,.18)}
+
+/* в конце */
+.mob.small{width:min(280px,72vw);justify-self:center}
+
+/* кто ведёт */
+.author{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.author .vid{border-radius:24px;overflow:hidden;padding:8px}
+.author video{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;border-radius:18px;display:block}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.facts div{border-radius:16px;padding:14px}
+.facts b{display:block;font:800 22px Unbounded,sans-serif}
+.facts span{font-size:13.5px;color:#c9c9cc}
+
+.bonus div{background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border-color:rgba(255,255,255,.12)}
+.who div{background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.015));border-color:rgba(255,255,255,.1)}
+
+@media(max-width:960px){.hero2 .in{grid-template-columns:minmax(0,1fr)}.chips{justify-self:start;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.chip:nth-child(2){margin:0}.showcase,.author{grid-template-columns:minmax(0,1fr)}.showcase .mob{width:min(250px,64vw);justify-self:center}}
+@media(max-width:640px){.hero2{min-height:0;display:block}.hero2 video.bg{position:relative;height:58svh;object-position:50% 70%}.hero2::after{background:linear-gradient(0deg,var(--night) 38%,rgba(10,10,11,0) 58%),linear-gradient(180deg,rgba(10,10,11,.55),transparent 16%)}.hero2 .in{margin-top:-26svh;padding:0 14px 56px}.hcard{border-radius:24px}.chips{grid-template-columns:minmax(0,1fr)}.chip{animation:none}.wk2{width:270px}.facts{grid-template-columns:minmax(0,1fr)}.facts div{display:flex;gap:12px;align-items:baseline}}
+@media(prefers-reduced-motion:reduce){.chip,.track{animation:none}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="pic" role="img" aria-label="Хромовый поезд-пуля с рубиновым носом на ночном мосту"></div>
-  <div class="sign"><img src="star.png" alt="">HISS STUDIO</div>
+<header class="hero2">
+  <video class="bg" autoplay muted playsinline preload="auto" poster="m/lilii.jpg" aria-label="Хромовые лилии вырастают из сырых рубинов в дыму">
+    <source src="m/lilii-m.mp4" media="(max-width:640px)" type="video/mp4"><source src="m/lilii.mp4" type="video/mp4"></video>
+  <div class="sign" style="z-index:3"><img src="star.png" alt="">HISS STUDIO</div>
   <div class="in">
-    <div class="tag"><span>Онлайн-интенсив</span><span>3 живых вечера</span><span>Старт после 20 января</span></div>
-    <h1>Мам, я делаю сайты</h1>
-    <p class="sub">Пробная смена в студии HISS. За 3 вечера ты пишешь словами, какой сайт хочешь, нейросеть его собирает, и в конце у тебя своя визитка по ссылке в телефоне.</p>
-    <div class="acts">
-      <a class="btn" href="#bilet">Взять пропуск</a>
-      <a class="btn ghost" href="#programma">Смотреть программу</a>
+    <div class="hcard glass">
+      <span class="kicker">Онлайн-интенсив · пробная смена</span>
+      <h1>Мам, я делаю сайты</h1>
+      <p class="sub">За 3 вечера ты пишешь словами, какой сайт хочешь, нейросеть его собирает, и в конце у тебя своя визитка по ссылке в телефоне. Без опыта и без программирования.</p>
+      <div class="acts"><a class="btn" href="#bilet">Взять пропуск</a><a class="btn ghost" href="#raboty">Смотреть, что получается</a></div>
+    </div>
+    <div class="chips">
+      <div class="chip glass"><span class="ico pic" role="img" aria-label="Поезд-пуля"></span><div><b>Отправление</b><span>после 20 января, платформа «Диван»</span></div></div>
+      <div class="chip glass"><span class="ico">3</span><div><b>живых вечера</b><span>по 60–90 минут, есть записи</span></div></div>
+      <div class="chip glass"><span class="ico"><img src="ruby.png" alt=""></span><div><b>1 сайт</b><span>твой, в интернете, к концу смены</span></div></div>
     </div>
   </div>
 </header>
+
+<section class="band works" id="raboty"><div class="wrap">
+  <span class="kicker">Работы Лилии</span>
+  <h2>Такие сайты собирают словами и нейросетью</h2>
+  <p class="fog" style="max-width:42em">Всё ниже Лилия сделала тем же способом, которому учит: описала словами, нейросеть собрала, дальше довела глазами дизайнера. Анимации живые, это записи экрана.</p>
+  <div class="showcase">
+    <div>
+      <div class="browser glass"><div class="top"><i></i><i></i><i></i><span>nocta · сайт приложения</span></div>
+        <video autoplay muted loop playsinline preload="metadata" poster="m/nocta.jpg" aria-label="Запись экрана: анимированный сайт приложения Nocta"><source src="m/nocta.mp4" type="video/mp4"></video></div>
+      <p class="cap"><b>Сайт приложения.</b> Буквы собираются из частиц, блоки выезжают при прокрутке.</p>
+    </div>
+    <div>
+      <div class="mob glass"><video autoplay muted loop playsinline preload="metadata" poster="m/nocta-m.jpg" aria-label="Тот же сайт в телефоне"><source src="m/nocta-m.mp4" type="video/mp4"></video></div>
+      <p class="cap"><b>Он же в телефоне.</b> Сайт сам подстраивается под экран.</p>
+    </div>
+  </div>
+  <div class="rail" aria-label="Ещё работы Лилии"><div class="track">
+    <figure class="wk2 glass" style="margin:0"><img src="m/vizitka.jpg" alt="Сайт-визитка Лилии: портрет и надпись «Сайты, которые запоминают»" loading="lazy"><div><b>Визитка дизайнера</b>Лилии растут из рубинов, часы, карточки работ</div></figure>
+    <figure class="wk2 glass" style="margin:0"><img src="m/velour.jpg" alt="Сайт бренда одежды Velour" loading="lazy"><div><b>Бренд одежды</b>Коллекция, крупная типографика, магазин</div></figure>
+    <figure class="wk2 glass" style="margin:0"><img src="m/ohota.jpg" alt="Сайт для охотников: ночной лес и патроны" loading="lazy"><div><b>Клуб охотников</b>3D-сцена, лес меняется при прокрутке</div></figure>
+    <figure class="wk2 glass" style="margin:0"><img src="m/pavlova.jpg" alt="Сайт косметолога на ноутбуке и телефоне" loading="lazy"><div><b>Косметолог</b>Анимированный первый экран, запись онлайн</div></figure>
+    <figure class="wk2 glass" style="margin:0" aria-hidden="true"><img src="m/vizitka.jpg" alt="" loading="lazy"><div><b>Визитка дизайнера</b>Лилии растут из рубинов, часы, карточки работ</div></figure>
+    <figure class="wk2 glass" style="margin:0" aria-hidden="true"><img src="m/velour.jpg" alt="" loading="lazy"><div><b>Бренд одежды</b>Коллекция, крупная типографика, магазин</div></figure>
+    <figure class="wk2 glass" style="margin:0" aria-hidden="true"><img src="m/ohota.jpg" alt="" loading="lazy"><div><b>Клуб охотников</b>3D-сцена, лес меняется при прокрутке</div></figure>
+    <figure class="wk2 glass" style="margin:0" aria-hidden="true"><img src="m/pavlova.jpg" alt="" loading="lazy"><div><b>Косметолог</b>Анимированный первый экран, запись онлайн</div></figure>
+  </div></div>
+  <p class="note glass">На интенсиве ты делаешь первый шаг: свою визитку с живым первым экраном. Сложные сайты как эти разбираем в большом курсе.</p>
+</div></section>
 
 <section class="band" id="dlya-kogo"><div class="wrap">
   <h2>Для тех, кто никогда не делал сайты</h2>
@@ -179,10 +290,10 @@ footer .s img{width:18px}
   <div class="not"><s>Уметь программировать</s><s>Знать Figma</s><s>Быть дизайнером</s><span>— не нужно</span></div>
 </div></section>
 
-<section class="band" id="programma" style="background:linear-gradient(180deg,var(--night),#0e0f11)"><div class="wrap">
+<section class="band prog" id="programma"><video class="bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="m/chasy.mp4" type="video/mp4"></video><div class="wrap">
   <h2>Программа: 3 вечера = 3 этажа студии</h2>
   <p class="fog" style="max-width:40em;margin-bottom:26px">Ты едешь на хромовой пуле по короткой ветке студии HISS. Каждый вечер — новый этаж и новый кусочек твоего сайта.</p>
-  <div class="board" id="board">
+  <div class="board" id="board"><div class="trk" aria-hidden="true"><b></b></div>
     <div class="bhead"><span>Поезд <b>«Пуля»</b> · платформа «Диван»</span><span>Отправления</span></div>
     <div class="row">
       <div class="flap" data-t="ВЕЧЕР 1"></div>
@@ -218,14 +329,24 @@ footer .s img{width:18px}
     </ul>
     <p class="honest">Честно: за 3 вечера профессию не освоить, и заработок мы не обещаем. Ты делаешь первый настоящий сайт и понимаешь, хочешь ли идти в веб-дизайн дальше. Как брать заказы и сколько за них просить — это уже большой курс.</p>
   </div>
-  <div class="phone" aria-label="Пример: сайт-визитка участника в телефоне">
-    <div class="scr"><div class="bar">anna-design.site</div>
-      <div class="site"><small>Фотограф · Казань</small><strong>Анна<br>Светлова</strong><p>Снимаю семьи и маленький бизнес. Тёплые кадры без постановки.</p><div class="ph"><img src="star.png" alt=""></div><span class="cta">Написать</span><div class="sv"><b>Услуги</b><span>Семейная съёмка <em>от 8 000 ₽</em></span><span>Съёмка для бизнеса <em>от 12 000 ₽</em></span></div><div class="wk"><i></i><i></i><i></i></div></div>
-    </div>
-  </div>
+  <figure class="mob glass small" style="margin:0"><img src="m/vizitka-m.jpg" alt="Визитка Лилии в телефоне: хромовая звезда и кнопка «Обсудить проект»"><figcaption class="cap" style="text-align:center">Так визитка Лилии выглядит в телефоне</figcaption></figure>
 </div>
-<p class="wrap fog" style="font-size:13px;margin-top:14px">Сайт в телефоне — пример для понимания, имя и город выдуманы.</p>
 </section>
+
+<section class="band"><div class="wrap author">
+  <div class="vid glass"><video autoplay muted loop playsinline preload="metadata" poster="m/lil.jpg" aria-label="Лилия в хромовом образе с кинжалами"><source src="m/lil.mp4" type="video/mp4"></video></div>
+  <div>
+    <span class="kicker">Кто ведёт смену</span>
+    <h2>Лилия Александрова</h2>
+    <p style="color:#dcdbd8">Веб-дизайнер, основательница студии HISS. Делает сайты, приложения и игры с нейросетями и показывает этот путь новичкам: без программирования, обычными словами.</p>
+    <div class="facts">
+      <div class="glass"><b>Сайты</b><span>визитки, бренды, сервисы</span></div>
+      <div class="glass"><b>Анимации</b><span>живые первые экраны</span></div>
+      <div class="glass"><b>Игры</b><span>и веб-приложения</span></div>
+    </div>
+    <a class="btn ghost" href="https://lilia.hisscreative.com/" target="_blank" rel="noopener" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)">Открыть визитку Лилии</a>
+  </div>
+</div></section>
 
 <section class="band" style="background:#0e0f11;border-block:1px solid var(--line)"><div class="wrap">
   <span class="dl">Бонусы при оплате до 31 декабря</span>
@@ -369,6 +490,8 @@ const openHash=()=>{const h=location.hash.slice(1);if(!h)return;const el=documen
 addEventListener('hashchange',openHash);openHash();
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(openHash,0)));
 }
+
+(function(){var b=document.getElementById('board');if(!b)return;var t=b.querySelector('.trk');function u(){var r=b.getBoundingClientRect(),h=innerHeight;var p=(h*.62-r.top)/r.height;p=Math.max(0,Math.min(1,p));t.style.setProperty('--p',(p*100).toFixed(1)+'%')}addEventListener('scroll',u,{passive:true});u()})();
 </script>
 </body>
 </html>
