@@ -287,6 +287,17 @@ footer .s img{width:18px}
 @media(prefers-reduced-motion:reduce){.btn::before,.hero .art img{animation:none}}
 
 .route3{margin-top:48px}
+.gwrap .passes{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.prize{margin-top:14px;border-radius:20px;padding:22px 20px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 18px 40px -22px rgba(0,0,0,.4)}
+.prize h3{font:700 clamp(19px,1.8vw,24px)/1.2 Unbounded,sans-serif;color:#141416;margin:0 0 14px}
+.pz{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:14px;background:#f2f2f0}
+.pz+.pz{margin-top:10px}
+.pz img{width:44px;height:44px;object-fit:contain}
+.pz small{display:block;font:600 12px Manrope,sans-serif;letter-spacing:.04em;color:#5E0B1F;margin-bottom:3px}
+.pz b{display:block;font:600 16px/1.3 Unbounded,sans-serif;color:#141416;margin-bottom:4px}
+.pz span{font-size:14px;color:#4a4b50}
+.pz.dk{background:#141416}.pz.dk small{color:#a9adb3}.pz.dk b{color:#fff}.pz.dk span{color:#c9c9cc}
+@media(max-width:640px){.gwrap .passes{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:960px){.gwrap .passes{grid-template-columns:repeat(2,minmax(0,1fr));margin:26px 0 30px}}
 @media(min-width:961px){.gwrap .passes{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}}
 .track3{position:relative;height:clamp(150px,18vw,230px);overflow:hidden}
@@ -365,11 +376,11 @@ footer .s img{width:18px}
     <div><img src="m/gem.png" alt=""><b>Опыт не нужен</b><span>Не надо уметь программировать, знать Figma или быть дизайнером. Пишешь обычными словами.</span></div>
     <div><img src="m/gem.png" alt=""><b>Готовый набор</b><span>Анкета, тексты-запросы и 3 стиля Лилии. Ничего не придумываешь с нуля, только вписываешь своё.</span></div>
     <div><img src="m/gem.png" alt=""><b>Живые эфиры, не лекции</b><span>Лилия показывает на своём экране, ты повторяешь со своим сайтом, вопросы задаёшь сразу.</span></div>
-    <div><img src="m/gem.png" alt=""><b>Формат игры</b><span>Диван, поезд, этажи студии, рубины и пропуск. Видно, сколько осталось, и бросить на середине обидно.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Формат игры</b><span>Диван, поезд, этажи студии, рубины и бонусы в финале. Видно, сколько осталось, и бросить на середине обидно.</span></div>
     <div><img src="m/gem.png" alt=""><b>Результат за 4 дня</b><span>Не теория: в конце интенсива у тебя настоящий сайт по ссылке, его можно показать.</span></div>
     <div><img src="m/gem.png" alt=""><b>Разбор твоей работы</b><span>На финальном эфире Лилия смотрит сайты участников и говорит, что усилить.</span></div>
     <div><img src="m/gem.png" alt=""><b>Сайт остаётся твоим</b><span>Выкладка бесплатная, тексты-запросы и стили остаются у тебя для новых сайтов.</span></div>
-    <div><img src="m/gem.png" alt=""><b>Пробуешь профессию</b><span>Понимаешь, твоё ли веб-дизайн, до покупки большого курса. За 3 рубина подарок, а с «Расширенным» ещё и курс со скидкой.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Пробуешь профессию</b><span>Понимаешь, твоё ли веб-дизайн, до покупки большого курса. В финале бонусный урок, а с «Расширенным» ещё и скидка на курс.</span></div>
   </div>
 </div></section>
 
@@ -380,18 +391,22 @@ footer .s img{width:18px}
       <p class="lead">Ты новенькая в стеклянной студии HISS. Берёшь задание на диване, садишься в поезд-пулю и поднимаешься по этажам. Каждый этаж — эфир и новый кусочек твоего сайта.</p>
       <p class="why">Игра нужна, чтобы дойти до конца: видно, где ты сейчас, сколько осталось и что получишь в финале.</p>
       <div class="passes" id="passes">
-    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 1</b><span>Тексты и схема сайта готовы</span></div>
-    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 2</b><span>Сайт собран и листается</span></div>
-    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 3</b><span>Сайт оживлён и выложен в интернет</span></div>
-    <div class="pass last"><div class="g"><img src="star.png" alt=""></div><b>Гостевой пропуск</b><span>3 рубина = мини-урок монтажа «Рилс с твоим сайтом». С «Расширенным» ещё большой курс −20% на 48 часов</span></div>
-  </div>
+        <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 1</b><span>Тексты и схема сайта готовы</span></div>
+        <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 2</b><span>Сайт собран и листается</span></div>
+        <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 3</b><span>Сайт оживлён и выложен</span></div>
+      </div>
+      <div class="prize">
+        <h3>Что получишь в финале</h3>
+        <div class="pz"><img src="star.png" alt=""><div><small>Всем участникам</small><b>Бонусный мини-урок «Рилс со своим сайтом»</b><span>Монтируешь короткий ролик с помощью нейросетей и показываешь свой сайт в соцсетях.</span></div></div>
+        <div class="pz dk"><img src="m/gem.png" alt=""><div><small>С пакетом «Расширенный»</small><b>Скидка 20% на большой курс</b><span>Действует 48 часов после финального эфира.</span></div></div>
+      </div>
     </div>
     <div class="tower" id="tower">
       <img class="b" src="m/zdanie.jpg" alt="Стеклянное здание студии HISS с хромовым лифтом и рубином на крыше">
       <div class="fl fl1"><i><img src="m/gem.png" alt=""></i><div>Этаж 1 · Переговорная<small>Эфир 1</small></div></div>
       <div class="fl fl2"><i><img src="m/gem.png" alt=""></i><div>Этаж 2 · Архив<small>Эфир 2</small></div></div>
       <div class="fl fl3"><i><img src="m/gem.png" alt=""></i><div>Этаж 3 · Зал движения<small>Эфир 3, финал</small></div></div>
-      <div class="fl fl4"><i><img src="star.png" alt=""></i><div>Крыша · пропуск<small>3 рубина</small></div></div>
+      <div class="fl fl4"><i><img src="star.png" alt=""></i><div>Крыша · бонусы<small>3 рубина</small></div></div>
     </div>
   </div>
   <div class="route3" id="route">
@@ -432,7 +447,7 @@ footer .s img{width:18px}
       <div class="flap" data-t="ДЕНЬ 4"></div>
       <div><div class="rowt"><b>Зал движения · стиль, анимация, запуск</b><em>финал и разбор работ</em></div>
         <div class="cols"><div><h4>Делаешь</h4><ul><li>Берёшь один из 3 стилей Лилии</li><li>Оживляешь первый экран анимацией без кода</li><li>Выкладываешь сайт в интернет бесплатно</li></ul></div>
-        <div><h4>Получаешь</h4><ul><li>Свою визитку по ссылке в телефоне</li><li>Разбор сайта на эфире</li><li>Рубин 3 и гостевой пропуск</li></ul></div></div></div>
+        <div><h4>Получаешь</h4><ul><li>Свою визитку по ссылке в телефоне</li><li>Разбор сайта на эфире</li><li>Рубин 3 и бонусы финала</li></ul></div></div></div>
     </div>
   </div>
 </div></section>
@@ -484,7 +499,7 @@ footer .s img{width:18px}
         <small>Интенсив «Начало» · поезд «Пуля»</small>
         <h3>Участие</h3>
         <div class="route">Диван<i></i>Зал движения</div>
-        <ul><li>4 дня: 3 живых эфира с Лилией</li><li>Чат участников</li><li>Записи эфиров на 14 дней</li><li>Разбор работ на финальном эфире</li><li>Бонусы при оплате до 31.12</li><li>За 3 рубина мини-урок «Рилс с твоим сайтом»</li></ul>
+        <ul><li>4 дня: 3 живых эфира с Лилией</li><li>Чат участников</li><li>Записи эфиров на 14 дней</li><li>Разбор работ на финальном эфире</li><li>Бонусы при оплате до 31.12</li><li>Бонус: мини-урок монтажа «Рилс со своим сайтом»</li></ul>
       </div>
       <div class="stub"><span class="seat">Место<br>Стажёр</span><div><div class="price">1 490 ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
     </div>
@@ -493,7 +508,7 @@ footer .s img{width:18px}
         <small>Интенсив «Начало» · поезд «Пуля»</small>
         <h3>Расширенный</h3>
         <div class="route">Диван<i></i>Зал движения</div>
-        <ul><li>Всё из «Участия»</li><li>Личный видеоразбор сайта от Лилии, 10 минут</li><li>Записи эфиров на 3 месяца</li><li>Чат с вопросами ещё 1 неделю</li><li>Гостевой пропуск: большой курс −20% в течение 48 часов</li></ul>
+        <ul><li>Всё из «Участия»</li><li>Личный видеоразбор сайта от Лилии, 10 минут</li><li>Записи эфиров на 3 месяца</li><li>Чат с вопросами ещё 1 неделю</li><li>Скидка 20% на большой курс, 48 часов после финала</li></ul>
       </div>
       <div class="stub"><span class="seat">Место<br>Первый ряд</span><div><div class="price">4 990 ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
     </div>
@@ -638,7 +653,7 @@ const u=()=>{const h=innerHeight;
   const r=tw.getBoundingClientRect();const p=(h*.85-r.top)/(r.height+h*.2);
   fls.forEach((f,k)=>f.classList.toggle('on',p>(k+1)*.2));
   const rp=ps.getBoundingClientRect();const pp=clamp((h*.95-rp.top)/(h*.6));
-  passes.forEach((x,k)=>x.classList.toggle('on',pp>(k+1)/5));
+  passes.forEach((x,k)=>x.classList.toggle('on',pp>(k+1)/4));
   const rr=route.getBoundingClientRect();const q1=clamp((h*.9-rr.top)/(h*.7));
   {const tw3=route.querySelector('.tw'),dv=route.querySelector('.dv');const W=route.clientWidth,x0=dv.offsetWidth?dv.offsetWidth*.55:-tr.offsetWidth*.6,x1=W-(tw3.offsetWidth?tw3.offsetWidth*.35+tr.offsetWidth:tr.offsetWidth*.4);tr.style.setProperty('--tx',(x0+(x1-x0)*q1).toFixed(0)+'px')}
   const r2=b.getBoundingClientRect();const q=clamp((h*.62-r2.top)/r2.height);t.style.setProperty('--p',(q*100).toFixed(1)+'%')};
