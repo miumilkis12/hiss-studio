@@ -148,7 +148,9 @@ window.makeGrid = function (cv, opt) {
     else gl.bindTexture(gl.TEXTURE_2D, tx);
     const src = ext ? null : pick(); // пока новое видео подгружается, держим последний кадр (без мигания фото)
     if (src) { const sw = src.videoWidth || src.naturalWidth || (src.tagName === "CANVAS" ? src.width : 0), sh = src.videoHeight || src.naturalHeight || (src.tagName === "CANVAS" ? src.height : 0);
-      if (sw && (src.readyState === undefined || src.readyState >= 2)) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); w = sw; h = sh; lastWH = [w, h]; if (src.tagName === 'VIDEO') up1 = true; } }
+      // 11.12 телефон: неподвижную картинку и кадр-картинку, который не сменился, заново в видеокарту не гоним (звезда, меч, часы, лилии)
+      const key = !window.__MOB ? null : src.tagName === 'IMG' ? (src.currentSrc || src.src) : (src.__v != null ? src.__v : null);
+      if (sw && (src.readyState === undefined || src.readyState >= 2)) { if (!(key != null && src === S.lsrc && key === S.lkey)) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); S.lsrc = src; S.lkey = key; w = sw; h = sh; lastWH = [w, h]; if (src.tagName === 'VIDEO') up1 = true; } }
     S.mp *= .93;
     gl.uniform2f(U('R'), cv.width, cv.height); gl.uniform2f(U('VA'), w || 9, h || 16);
     gl.uniform1f(U('t'), S.t); gl.uniform1f(U('rev'), S.rev); gl.uniform1f(U('fill'), S.fill);
