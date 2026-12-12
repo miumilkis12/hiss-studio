@@ -287,6 +287,8 @@ footer .s img{width:18px}
 @media(prefers-reduced-motion:reduce){.btn::before,.hero .art img{animation:none}}
 
 .route3{margin-top:48px}
+@media(max-width:960px){.gwrap .passes{grid-template-columns:repeat(2,minmax(0,1fr));margin:26px 0 30px}}
+@media(min-width:961px){.gwrap .passes{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}}
 .track3{position:relative;height:clamp(150px,18vw,230px);overflow:hidden}
 .track3 img{position:absolute;bottom:10px;mix-blend-mode:multiply;max-width:none}
 .track3 .dv{left:0;height:78%;width:auto}
@@ -377,6 +379,12 @@ footer .s img{width:18px}
       <h2>Игра «Начало»: твои первые дни в студии HISS</h2>
       <p class="lead">Ты новенькая в стеклянной студии HISS. Берёшь задание на диване, садишься в поезд-пулю и поднимаешься по этажам. Каждый этаж — эфир и новый кусочек твоего сайта.</p>
       <p class="why">Игра нужна, чтобы дойти до конца: видно, где ты сейчас, сколько осталось и что получишь в финале.</p>
+      <div class="passes" id="passes">
+    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 1</b><span>Тексты и схема сайта готовы</span></div>
+    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 2</b><span>Сайт собран и листается</span></div>
+    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 3</b><span>Сайт оживлён и выложен в интернет</span></div>
+    <div class="pass last"><div class="g"><img src="star.png" alt=""></div><b>Гостевой пропуск</b><span>3 рубина = большой курс со скидкой 20% на 48 часов</span></div>
+  </div>
     </div>
     <div class="tower" id="tower">
       <img class="b" src="m/zdanie.jpg" alt="Стеклянное здание студии HISS с хромовым лифтом и рубином на крыше">
@@ -394,12 +402,6 @@ footer .s img{width:18px}
       <i class="rl" aria-hidden="true"></i>
     </div>
     <div class="labels"><div><b>Платформа «Диван»</b><span>Старт из дома: берёшь задание на ноутбуке</span></div><div style="text-align:center"><b>Поезд «Пуля»</b><span>Везёт по 4 дням интенсива</span></div><div style="text-align:right"><b>Студия HISS</b><span>Лифт по этажам до крыши</span></div></div>
-  </div>
-  <div class="passes" id="passes">
-    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 1</b><span>Тексты и схема сайта готовы</span></div>
-    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 2</b><span>Сайт собран и листается</span></div>
-    <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 3</b><span>Сайт оживлён и выложен в интернет</span></div>
-    <div class="pass last"><div class="g"><img src="star.png" alt=""></div><b>Гостевой пропуск</b><span>3 рубина = большой курс со скидкой 20% на 48 часов</span></div>
   </div>
 </div></section>
 
