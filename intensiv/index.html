@@ -74,7 +74,7 @@ p{margin:0 0 12px}
 .input{margin:0 20px 20px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);color:var(--fog);font-size:14px;display:flex;justify-content:space-between;align-items:center}
 .input b{width:30px;height:30px;border-radius:9px;background:var(--ruby);display:grid;place-items:center;color:#fff;font-size:15px}
 .phone{justify-self:center;width:min(300px,74vw);border-radius:40px;padding:10px;position:relative}
-.phone video{width:100%;aspect-ratio:390/664;object-fit:cover;border-radius:31px;background:#000;opacity:.25;filter:blur(6px);transition:opacity 1s,filter 1s}
+.phone video{width:100%;aspect-ratio:390/664;object-fit:cover;border-radius:31px;background:#000}
 .phone.on video{opacity:1;filter:none}
 .phone figcaption{text-align:center;font-size:13.5px;color:var(--fog);margin-top:12px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;border-top:1px solid var(--line);padding-top:26px}
@@ -226,7 +226,7 @@ footer .s img{width:18px}
 /* ===== v4 ===== */
 /* хромовая окантовка: настоящая текстура хрома в рамке */
 .glass,.chrome{position:relative}
-.glass::after,.chrome::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:url(m/chrome.jpg) 0 0/220px 100% repeat,linear-gradient(#fff,#fff);background-blend-mode:normal;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;opacity:.85}
+.glass::after,.chrome::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:url(m/chrome.jpg) 0 0/220px 100% repeat,linear-gradient(#fff,#fff);background-blend-mode:normal;-webkit-mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);-webkit-mask-clip:content-box,border-box;-webkit-mask-origin:content-box,border-box;-webkit-mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);mask-clip:content-box,border-box;mask-origin:content-box,border-box;mask-repeat:no-repeat;mask-composite:exclude;box-sizing:border-box;pointer-events:none;opacity:.85}
 .glass{border-color:transparent}
 /* кнопки с бликом */
 .btn{position:relative;overflow:hidden;isolation:isolate}
@@ -286,6 +286,11 @@ footer .s img{width:18px}
 @media(prefers-reduced-motion:reduce){.btn.glow{animation:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px -8px rgba(200,35,70,.85)}}
 @media(prefers-reduced-motion:reduce){.btn::before,.hero .art img{animation:none}}
 
+.rowd{margin:0;color:#d6d5d2;font-size:16.5px;max-width:60ch}
+.cta-line{margin:-6px 0 22px;font-size:16px;color:#eeedea}.cta-line b{color:#fff;background:linear-gradient(transparent 62%,rgba(160,25,55,.75) 62%)}
+.tbon{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#5E0B1F,#2a0610);color:#fff;box-shadow:0 12px 30px -14px rgba(160,20,50,.8)}
+.tbon img{width:38px;height:38px;object-fit:contain;flex:none}
+.tbon span{font-size:14.5px;line-height:1.35;color:#f1e9eb}.tbon b{display:block;font:600 13px Unbounded,sans-serif;letter-spacing:.02em;color:#fff;margin-bottom:2px}
 .route3{margin-top:48px}
 .gwrap .passes{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .prize{margin-top:14px;border-radius:20px;padding:22px 20px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 18px 40px -22px rgba(0,0,0,.4)}
@@ -335,7 +340,8 @@ footer .s img{width:18px}
     <div class="hcard glass">
       <p class="over">Онлайн-интенсив в формате игры · 4 дня</p>
       <h1>Мам, я делаю сайты</h1>
-      <p class="sub">За 4 дня ты пишешь словами, какой сайт хочешь, нейросеть его собирает, и в конце у тебя своя визитка по ссылке в телефоне. Без опыта и без программирования.</p>
+      <p class="sub">За 4 дня ты научишься делать продающий сайт: пишешь словами, какой сайт хочешь, а нейросеть его собирает. Это новый навык, на котором можно заработать первые деньги. Без опыта и без программирования.</p>
+      <p class="cta-line">Займи место в первом потоке: при оплате до 31 декабря <b>3 бонуса в подарок</b>.</p>
       <div class="acts"><a class="btn glow" href="#bilet">Взять пропуск</a><a class="btn ghost" href="#kak">Как это работает</a></div>
     </div>
     <div class="chips">
@@ -348,7 +354,7 @@ footer .s img{width:18px}
 
 <section class="band" id="kak"><div class="wrap">
   <h2>Пишешь словами. Нейросеть собирает сайт</h2>
-  <p class="lead">Ни строчки кода. Ты описываешь, что хочешь, как подруге, а нейросеть собирает страницу. Так Лилия сделала свою визитку, справа запись с телефона.</p>
+  <p class="lead">Ни строчки кода. Ты описываешь, что хочешь, как живому человеку, а нейросеть собирает страницу. Так Лилия сделала свою визитку, рядом запись с её телефона.</p>
   <div class="how">
     <div class="chat glass" id="chat">
       <div class="top"><i></i><i></i><i></i><span>Чат с нейросетью · пример запроса</span></div>
@@ -361,7 +367,7 @@ footer .s img{width:18px}
       </div>
       <div class="input"><span>Опиши свой сайт…</span><b aria-hidden="true">↑</b></div>
     </div>
-    <figure class="phone glass" id="ph" style="margin:0"><video muted loop playsinline preload="none" poster="m/vizitka-live.jpg" aria-label="Запись экрана: визитка Лилии в телефоне, портрет из квадратов и лилии"><source src="m/vizitka-live.mp4" type="video/mp4"></video><figcaption>Визитка Лилии, запись экрана с телефона</figcaption></figure>
+    <figure class="phone glass" id="ph" style="margin:0"><video muted loop playsinline autoplay preload="auto" poster="m/vizitka-live.jpg" aria-label="Запись экрана: визитка Лилии в телефоне, портрет из квадратов и лилии"><source src="m/vizitka-live.mp4" type="video/mp4"></video><figcaption>Визитка Лилии, запись экрана с телефона</figcaption></figure>
   </div>
   <div class="steps">
     <div><b>Описываешь</b><span>Заполняешь анкету из 6 строк: кто ты, чем занимаешься, что нравится.</span></div>
@@ -388,7 +394,7 @@ footer .s img{width:18px}
   <div class="gwrap">
     <div>
       <h2>Игра «Начало»: твои первые дни в студии HISS</h2>
-      <p class="lead">Ты новенькая в стеклянной студии HISS. Берёшь задание на диване, садишься в поезд-пулю и поднимаешься по этажам. Каждый этаж — эфир и новый кусочек твоего сайта.</p>
+      <p class="lead">Ты стажёр стеклянной студии HISS. Берёшь задание на диване, садишься в поезд-пулю и поднимаешься по этажам. Каждый этаж — эфир и новый кусочек твоего сайта.</p>
       <p class="why">Игра нужна, чтобы дойти до конца: видно, где ты сейчас, сколько осталось и что получишь в финале.</p>
       <div class="passes" id="passes">
         <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 1</b><span>Тексты и схема сайта готовы</span></div>
@@ -422,32 +428,28 @@ footer .s img{width:18px}
 
 <section class="band prog" id="programma"><video class="bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="m/chasy.mp4" type="video/mp4"></video><div class="wrap">
   <h2>Программа: 4 дня, 3 живых эфира</h2>
-  <p class="lead">Каждый эфир одинаково: 10 минут Лилия показывает, 50 минут делаем вместе, 15 минут смотрим, что получилось. Третий день свободный, чтобы спокойно доделать.</p>
+  <p class="lead">Каждый день один шаг к готовому сайту.</p>
   <div class="board" id="board"><div class="trk" aria-hidden="true"><b></b></div>
     <div class="bhead"><span>Поезд <b>«Пуля»</b> · платформа «Диван»</span><span>Отправления</span></div>
     <div class="row">
       <div class="flap" data-t="ДЕНЬ 1"></div>
       <div><div class="rowt"><b>Переговорная · тексты и схема</b><em>живой эфир, 60–90 минут</em></div>
-        <div class="cols"><div><h4>Делаешь</h4><ul><li>Заполняешь анкету из 6 строк о себе и своём деле</li><li>Отдаёшь её нейросети по готовому запросу</li><li>Выбираешь блоки: о себе, услуги, работы, связь</li></ul></div>
-        <div><h4>Получаешь</h4><ul><li>Все тексты своей визитки за 10 минут</li><li>Схему сайта: что на каком экране</li><li>Рубин 1</li></ul></div></div></div>
+        <p class="rowd">Разбираемся, о чём твой сайт, и пишем для него тексты.</p></div>
     </div>
     <div class="row">
       <div class="flap" data-t="ДЕНЬ 2"></div>
       <div><div class="rowt"><b>Архив · сайт собирается</b><em>живой эфир, 60–90 минут</em></div>
-        <div class="cols"><div><h4>Делаешь</h4><ul><li>Выбираешь 3 сайта, которые нравятся, по нашей подборке</li><li>Даёшь их нейросети вместе со своими текстами</li><li>Правишь словами: «крупнее фото», «кнопку выше»</li></ul></div>
-        <div><h4>Получаешь</h4><ul><li>Черновик сайта, который уже листается и нажимается</li><li>Понимание, как просить нейросеть о правках</li><li>Рубин 2</li></ul></div></div></div>
+        <p class="rowd">Собираем сайт: к концу эфира он уже листается и нажимается.</p></div>
     </div>
     <div class="row">
       <div class="flap" data-t="ДЕНЬ 3"></div>
       <div><div class="rowt"><b>Свободный день · доделываешь</b><em>без эфира, чат открыт</em></div>
-        <div class="cols"><div><h4>Делаешь</h4><ul><li>Спокойно правишь тексты и фото на своём сайте</li><li>Пробуешь разные стили по готовым запросам</li><li>Задаёшь вопросы в чате участников</li></ul></div>
-        <div><h4>Получаешь</h4><ul><li>Сайт, который тебе самой нравится</li><li>Время, чтобы не делать всё в спешке</li></ul></div></div></div>
+        <p class="rowd">Доделываешь сайт в своём темпе, вопросы можно задать в чате.</p></div>
     </div>
     <div class="row">
       <div class="flap" data-t="ДЕНЬ 4"></div>
       <div><div class="rowt"><b>Зал движения · стиль, анимация, запуск</b><em>финал и разбор работ</em></div>
-        <div class="cols"><div><h4>Делаешь</h4><ul><li>Берёшь один из 3 стилей Лилии</li><li>Оживляешь первый экран анимацией без кода</li><li>Выкладываешь сайт в интернет бесплатно</li></ul></div>
-        <div><h4>Получаешь</h4><ul><li>Свою визитку по ссылке в телефоне</li><li>Разбор сайта на эфире</li><li>Рубин 3 и бонусы финала</li></ul></div></div></div>
+        <p class="rowd">Добавляем стиль и анимацию, выкладываем сайт в интернет и разбираем работы.</p></div>
     </div>
   </div>
 </div></section>
@@ -457,7 +459,7 @@ footer .s img{width:18px}
   <div class="inc glass">
     <ul>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>3 живых эфира</b> с Лилией</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Записи эфиров</b> на 14 дней</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Записи эфиров</b>: неделя, в «Расширенном» месяц</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Игровая страница</b>: этажи, задания, твои рубины</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Анкета из 6 строк</b>, с которой начинается сайт</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>6 готовых текстов-запросов</b> для нейросети</span></li>
@@ -499,7 +501,8 @@ footer .s img{width:18px}
         <small>Интенсив «Начало» · поезд «Пуля»</small>
         <h3>Участие</h3>
         <div class="route">Диван<i></i>Зал движения</div>
-        <ul><li>4 дня: 3 живых эфира с Лилией</li><li>Чат участников</li><li>Записи эфиров на 14 дней</li><li>Разбор работ на финальном эфире</li><li>Бонусы при оплате до 31.12</li><li>Бонус: мини-урок монтажа «Рилс со своим сайтом»</li></ul>
+        <ul><li>4 дня: 3 живых эфира с Лилией</li><li>Чат участников, Лилия отвечает на вопросы</li><li>Записи эфиров на 1 неделю</li><li>Разбор работ на финальном эфире</li><li>3 бонуса при оплате до 31.12</li></ul>
+        <div class="tbon"><img src="star.png" alt=""><span><b>Бонус в финале</b>Мини-урок монтажа с нейросетями «Рилс со своим сайтом»</span></div>
       </div>
       <div class="stub"><span class="seat">Место<br>Стажёр</span><div><div class="price">1 490 ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
     </div>
@@ -508,7 +511,8 @@ footer .s img{width:18px}
         <small>Интенсив «Начало» · поезд «Пуля»</small>
         <h3>Расширенный</h3>
         <div class="route">Диван<i></i>Зал движения</div>
-        <ul><li>Всё из «Участия»</li><li>Личный видеоразбор сайта от Лилии, 10 минут</li><li>Записи эфиров на 3 месяца</li><li>Чат с вопросами ещё 1 неделю</li><li>Скидка 20% на большой курс, 48 часов после финала</li></ul>
+        <ul><li>Всё из «Участия», включая бонус монтажа</li><li>Больше внимания: Лилия отвечает тебе в первую очередь</li><li>Личный видеоразбор сайта от Лилии, 10 минут</li><li>Записи эфиров на 1 месяц</li><li>Чат с вопросами ещё 1 неделю после финала</li></ul>
+        <div class="tbon"><img src="m/gem.png" alt=""><span><b>Бонус только здесь</b>Скидка 20% на большой курс, 48 часов после финала</span></div>
       </div>
       <div class="stub"><span class="seat">Место<br>Первый ряд</span><div><div class="price">4 990 ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
     </div>
@@ -523,7 +527,7 @@ footer .s img{width:18px}
     <details><summary>Что нужно, чтобы участвовать?</summary><p>Компьютер или ноутбук, интернет и 1,5 часа в каждый из трёх вечеров. Какими нейросетями пользоваться, покажем на первом эфире.</p></details>
     <details><summary>Есть ли дополнительные расходы?</summary><p>Да, честно предупреждаем: для работы нужен доступ к нейросети. Какие сервисы берём и что из них можно бесплатно, покажем на первом эфире. Если захочешь платную подписку для удобства, она оплачивается отдельно и в цену интенсива не входит. Выкладка сайта в интернет бесплатная.</p></details>
     <details><summary>Как я получу доступ после оплаты?</summary><p>После оплаты на почту приходят чек и письмо со ссылкой на чат участников. Там же ссылки на эфиры, игровую страницу и материалы.</p></details>
-    <details><summary>А если пропущу эфир?</summary><p>Будет запись. В «Участии» записи доступны 14 дней, в «Расширенном» 3 месяца.</p></details>
+    <details><summary>А если пропущу эфир?</summary><p>Будет запись. В «Участии» записи доступны 1 неделю, в «Расширенном» 1 месяц.</p></details>
     <details><summary>Чем интенсив отличается от большого курса?</summary><p>На интенсиве ты делаешь одну визитку для себя по готовому набору. На курсе учишься делать сайты для любых заказчиков, собираешь портфолио и разбираешься, где найти клиентов и сколько брать.</p></details>
     <details><summary>Можно вернуть деньги?</summary><p>До первого эфира возвращаем 100%. После начала — за встречи, которые ещё не прошли. Подробно в <a href="#vozvrat" style="color:inherit">оферте</a>.</p></details>
   </div>
@@ -632,7 +636,8 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const typed=document.getElementById('typed'),ans=document.getElementById('ans'),ans2=document.getElementById('ans2'),ph=document.getElementById('ph'),vid=ph.querySelector('video');
 const steps=[...ans.querySelectorAll('.build span')],tiles=[...ans.querySelectorAll('.mini b')];
 const full=typed.dataset.t;
-const finish=()=>{ans2.classList.add('on');ph.classList.add('on');vid.play().catch(()=>{})};
+const finish=()=>{ans2.classList.add('on');ph.classList.add('on')};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vid.play().catch(()=>{})}else vid.pause()}),{threshold:.15}).observe(ph);
 const done=()=>{typed.textContent=full;ans.classList.add('on');
   if(rm){steps.forEach(x=>x.classList.add('ok'));tiles.forEach(x=>x.classList.add('ok'));finish();return}
   steps.forEach((x,k)=>setTimeout(()=>{x.classList.add('ok');tiles[k]&&tiles[k].classList.add('ok')},500+k*650));
