@@ -187,7 +187,7 @@ html.lock{overflow:hidden}
 <script>/* 11.12 iPhone: видео, которые листаются скроллом, iPhone не перематывает (вместо цветов было фото, часы стояли). На телефоне те же кадры картинками — как взгляд девочки. */
 window.SEQ=function(id,dir,n,w,h){ const c=document.createElement('canvas'); c.id=id; c.width=w; c.height=h; c.style.display='none'; document.body.appendChild(c); const g=c.getContext('2d'), I=[]; let cur=-1, want=0;
  const ok=im=>im&&im.complete&&im.naturalWidth>0;
- function show(){ const k=Math.round(want*(n-1)); let j=-1; for(let d=0;d<n&&j<0;d++){ if(ok(I[k-d])) j=k-d; else if(ok(I[k+d])) j=k+d; } if(j<0||j===cur) return; g.drawImage(I[j],0,0,w,h); cur=j; }
+ function show(){ const k=Math.round(want*(n-1)); let j=-1; for(let d=0;d<n&&j<0;d++){ if(ok(I[k-d])) j=k-d; else if(ok(I[k+d])) j=k+d; } if(j<0||j===cur) return; g.drawImage(I[j],0,0,w,h); cur=j; c.__v=(c.__v||0)+1; }
  for(let i=1;i<=n;i++){ const im=new Image(); im.decoding='async'; im.onload=show; I.push(im); }
  return { c, first:I[0], last:I[n-1], load(){ I.forEach((im,i)=>{ if(!im.getAttribute('src')) im.src=dir+String(i+1).padStart(2,'0')+'.jpg'; }); }, set(p){ want=Math.max(0,Math.min(1,p)); show(); } }; };
 if(window.__MOB){ window.__LS=SEQ('lfr','lf/',61,960,540); addEventListener('load',()=>setTimeout(()=>window.__LS.load(),1500)); }

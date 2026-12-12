@@ -167,9 +167,10 @@
    let src;
    if(p<.42){src='M'; if(!movers&&vL.readyState>=1&&vL.duration&&!vL.seeking&&Math.abs(vL.currentTime-(vL.duration-.05))>.02) vL.currentTime=vL.duration-.05;} else if(p<.72){src='W';} else if(p<.88){src='X';} else {src='C';seek(vC,cl(.88,1,p));}
    if(p<.88&&!clkReady){seek(vC,0); if(vC.readyState>=2&&!vC.seeking&&vC.currentTime<.2){qc.fillStyle='#050506';qc.fillRect(0,0,1280,720);qc.drawImage(vC,0,0,1280,720);clkReady=true;}}
+   if(window.__MOB&&src!=='W'){ mix.__v=(mix.__v||0)+1; frame.lr=null; }
    if(src==='M'){ if(!movers&&vL.readyState>=2&&!vL.seeking){lc.drawImage(vL,0,0,1280,720);if(!movers&&vL.currentTime>vL.duration-.3&&(++mvTry%20===1))movers=buildMovers();}
      if(movers){ const ag=[movers,lilyC,cardC,cl(.265,.415,p),ts/1000,{c:car0(),a:sst(.37,.415,p)},.9]; if(GM) gmArgs=ag; else drawMorphGen(...ag); } else if(vL.readyState>=2)m.drawImage(vL,0,0,1280,720); }
-   else if(src==='W'){ drawCarousel(ROT(p)); }
+   else if(src==='W'){ const rr=ROT(p), wc=W.every(i=>i.complete); if(!window.__MOB||rr!==frame.lr||!wc||!frame.wc){ drawCarousel(rr); frame.lr=rr; frame.wc=wc; mix.__v=(mix.__v||0)+1; } } // 11.12 телефон: карусель стоит — кадр не перерисовываем
    else if(src==='X'){ if(!movers2&&clkReady&&W.every(i=>i.complete)&&(++mv2Try%20===1))movers2=buildMovers2();
      if(movers2){ const ag=[movers2,carC,clkC,cl(.72,.87,p),ts/1000,{c:clkC,a:sst(.83,.88,p)}]; if(GM) gmArgs=ag; else drawMorphGen(...ag); } else drawCarousel(4); }
    else { if(vC.readyState>=2){m.fillStyle='#050506';m.fillRect(0,0,1280,720);m.drawImage(vC,0,0,1280,720);} else if(clkReady) m.drawImage(clkC,0,0); }
