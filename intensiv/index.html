@@ -90,7 +90,7 @@ p{margin:0 0 12px}
 .plus span{color:#c4c4c8;font-size:15.5px}
 
 /* 4. игра */
-.game{background:#F2F2F0;color:#141416;position:relative;overflow:hidden}
+.game{background:linear-gradient(180deg,#0A0A0B 0,#2b2c2f 90px,#8e8f92 210px,#dcdcda 330px,#F2F2F0 430px,#F2F2F0 calc(100% - 430px),#dcdcda calc(100% - 330px),#8e8f92 calc(100% - 210px),#2b2c2f calc(100% - 90px),#0A0A0B 100%);color:#141416;position:relative;overflow:hidden;padding-top:clamp(200px,22vw,300px)!important;padding-bottom:clamp(200px,22vw,300px)!important}
 .game h2{color:#0c0c0e}
 .game .lead{color:#3c3d42}
 .gwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center}
@@ -295,6 +295,17 @@ footer .s img{width:18px}
 @media(min-width:961px){.gwrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 .game h2{font-size:clamp(30px,3.8vw,48px)}
 @media(max-width:640px){.labels{grid-template-columns:minmax(0,1fr)}.labels div{text-align:left!important}.track3{height:90px}.track3 .dv,.track3 .tw{display:none}.track3 .tr{height:44%}}
+
+.tk .price s{display:block;font:600 15px Manrope,sans-serif;opacity:.5;margin-bottom:4px;text-decoration-thickness:2px}
+.seats{display:inline-block;margin-top:8px;font:600 11.5px Unbounded,sans-serif;padding:5px 9px;border-radius:999px;background:#5E0B1F;color:#fff}
+.sale{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px;border-radius:20px;padding:18px 22px;margin:0 0 22px}
+.sale b{display:block;font:600 17px Unbounded,sans-serif}
+.sale span{color:#c9c9cc;font-size:15px}
+.cd{display:flex;gap:8px}
+.cd i{font-style:normal;display:grid;justify-items:center;min-width:62px;padding:8px 6px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);font-size:12px;color:var(--fog)}
+.cd i b{font:800 24px/1.1 Unbounded,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.cd i{min-width:0;flex:1}.cd{width:100%}}
+.later{display:block;margin-top:6px;font-size:12.5px;opacity:.65}
 </style>
 </head>
 <body>
@@ -468,7 +479,7 @@ footer .s img{width:18px}
         <div class="route">Диван<i></i>Зал движения</div>
         <ul><li>4 дня: 3 живых эфира с Лилией</li><li>Чат участников</li><li>Записи эфиров на 14 дней</li><li>Разбор работ на финальном эфире</li><li>Бонусы при оплате до 31.12</li></ul>
       </div>
-      <div class="stub"><span class="seat">Место<br>Стажёр</span><div><div class="price">[цена] ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
+      <div class="stub"><span class="seat">Место<br>Стажёр</span><div><div class="price"><s>2 990 ₽</s>1 490 ₽</div><span class="later">2 990 ₽ — за неделю до старта</span><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
     </div>
     <div class="tk dark">
       <div class="main">
@@ -477,7 +488,7 @@ footer .s img{width:18px}
         <div class="route">Диван<i></i>Зал движения</div>
         <ul><li>Всё из «Участия»</li><li>Личный видеоразбор сайта от Лилии, 10 минут</li><li>Записи эфиров на 3 месяца</li><li>Чат с вопросами ещё 1 неделю</li></ul>
       </div>
-      <div class="stub"><span class="seat">Место<br>Первый ряд</span><div><div class="price">5 990 ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
+      <div class="stub"><span class="seat">Место<br>Первый ряд</span><div><div class="price"><s>8 990 ₽</s>5 990 ₽</div><span class="later">8 990 ₽ — за неделю до старта</span><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
     </div>
   </div>
   <p class="pay">Оплата картой или через СБП в сервисе Robokassa. Чек приходит на почту. До первого эфира можно вернуть 100% оплаты. Нажимая «Оплатить», ты принимаешь <a href="#oferta" style="color:inherit">оферту</a> и даёшь <a href="#soglasie" style="color:inherit">согласие на обработку данных</a>.</p>
@@ -504,7 +515,7 @@ footer .s img{width:18px}
     <dt>ИНН</dt><dd>650403578868</dd>
     <dt>Почта</dt><dd>[почта]</dd>
     <dt>Telegram</dt><dd>[@ник]</dd>
-    <dt>Услуга</dt><dd>Информационно-консультационные услуги: онлайн-интенсив «Мам, я делаю сайты», цена [цена] ₽ / 5 990 ₽</dd>
+    <dt>Услуга</dt><dd>Информационно-консультационные услуги: онлайн-интенсив «Мам, я делаю сайты», цена 1 490 ₽ (за неделю до старта 2 990 ₽) / 5 990 ₽ (за неделю до старта 8 990 ₽)</dd>
     <dt>Формат</dt><dd>Онлайн, 4 дня: 3 живых эфира и свободный день. Доступ к чату, эфирам и материалам приходит на почту после оплаты.</dd>
     <dt>Доп. расходы</dt><dd>Подписки на нейросети при желании оплачиваются отдельно, в цену не входят.</dd>
     <dt>Портфолио</dt><dd><a href="https://lilia.hisscreative.com/" style="color:inherit">lilia.hisscreative.com</a></dd>
@@ -626,6 +637,9 @@ const u=()=>{const h=innerHeight;
   const r2=b.getBoundingClientRect();const q=clamp((h*.62-r2.top)/r2.height);t.style.setProperty('--p',(q*100).toFixed(1)+'%')};
 addEventListener('scroll',u,{passive:true});u();
 }
+
+{const el=document.getElementById('cd');if(el){const end=new Date('2026-12-31T23:59:59+03:00').getTime();const bs=el.querySelectorAll('b');
+const tick=()=>{let d=Math.max(0,end-Date.now())/1000;const v=[Math.floor(d/86400),Math.floor(d%86400/3600),Math.floor(d%3600/60),Math.floor(d%60)];bs.forEach((b,i)=>b.textContent=String(v[i]).padStart(2,'0'))};tick();setInterval(tick,1000)}}
 </script>
 </body>
 </html>
