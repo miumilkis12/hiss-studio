@@ -378,12 +378,12 @@ if(window.__MOB){ window.__LS=SEQ('lfr','lf/',61,960,540); addEventListener('loa
  let P=0,LPs=0,lastL=-1;
  function f(){
   const SCE=document.querySelector('.scroll'), mx=SCE.offsetHeight-innerHeight; const tgt=window.__fixP!=null?window.__fixP:(mx>0?Math.min(1,scrollY/mx):0);
-  { const nw=performance.now(), dt=Math.min(.1,(nw-(f.lt||nw))/1000); f.lt=nw; P+=(tgt-P)*(window.__fixP!=null?1:1-Math.pow(.92,dt*60)); if(!window.__PROTO&&window.__fixP==null&&(P>.86||f.pp>.86)&&scrollY<mx+innerHeight*1.6&&f.pp!=null){ const cap=.11*dt; P=Math.max(f.pp-cap,Math.min(f.pp+cap,P)); } f.pp=P; window.__dt=dt; } window.SCP=P; document.body.classList.toggle('gone',P>.01);
+  { const nw=performance.now(), dt=Math.min(.1,(nw-(f.lt||nw))/1000); f.lt=nw; P+=(tgt-P)*(window.__fixP!=null?1:1-Math.pow(window.__MOB?.8:.92,dt*60)); /* 11.12 телефон: меньше отставания, стык с карточками ровный */ if(!window.__PROTO&&window.__fixP==null&&(P>.86||f.pp>.86)&&scrollY<mx+innerHeight*1.6&&f.pp!=null){ const cap=.11*dt; P=Math.max(f.pp-cap,Math.min(f.pp+cap,P)); } f.pp=P; window.__dt=dt; } window.SCP=P; document.body.classList.toggle('gone',P>.01);
   // 1) стекание квадратов
   A.dr=0; // стекание теперь отдельными квадратами (скрипт ниже)
   document.getElementById('gcv').style.opacity=(1-cl(.02,.05,P)).toFixed(3);
   // 2) лилии — как в утверждённой версии
-  const Pt=window.__PROTO?cl(.27,.99,P):cl(.27,.92,P); LPs+=(Pt-LPs)*(window.__fixP!=null?1:1-Math.pow(.88,(window.__dt||.016)*60)); if(P>.9&&!window.__PROTO) LPs=Pt; if(window.__PROTO&&P>.985) LPs=Pt; const p=LPs; window.__LPs=LPs;
+  const Pt=window.__PROTO?cl(.27,.99,P):cl(.27,.92,P); LPs+=(Pt-LPs)*(window.__fixP!=null?1:1-Math.pow(window.__MOB?.75:.88,(window.__dt||.016)*60)); if(P>.9&&!window.__PROTO) LPs=Pt; if(window.__PROTO&&P>.985) LPs=Pt; const p=LPs; window.__LPs=LPs;
   LY.classList.toggle('on',P>.22); C.t=performance.now()/1000; C.rev=cl(0,.3,p); C.fill=cl(.08,.7,p);
   C.tl=Math.sin(p*Math.PI*1.2-.3)*.9; window.__LTL=C.tl; window.__LP=p; LC.style.opacity=cl(.27,.33,P).toFixed(3);
   LC.style.transform=`rotateY(${(C.tl*9).toFixed(2)}deg) rotateX(${(2-p*4).toFixed(2)}deg) scale(${(1.02+p*.06).toFixed(3)})`;
@@ -550,7 +550,8 @@ window.CRYS=function(cv,sec,el,W,getK,getProg,getFall,ruby){ const eQ=t=>1-Math.
 // ЧАСЫ → ФИНАЛ одной сценой (lil 07.12 «переход не плавный»): часы стоят на месте, их квадраты осыпаются, финал проявляется поверх без границы
 (function(){ const fin=document.getElementById('final'), sec=document.getElementById('order'); if(!fin||!sec) return; const cl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
  (function f(){ const ft=fin.getBoundingClientRect().top, ih=innerHeight, sp=sec.parentElement, el=sp.classList.contains('pin-spacer')?sp:sec;
-  const on=ft>0&&ft<ih; el.style.transform=on?`translateY(${(ih-ft).toFixed(1)}px)`:''; const d=on?cl(1,.05,ft/ih):(ft<=0?1:0);
+  const on=ft>0&&ft<ih; if(on&&window.__MOB){ const cur=parseFloat((el.style.transform.match(/-?[\d.]+/)||[0])[0])||0, base=sec.getBoundingClientRect().top-cur; el.style.transform=`translateY(${(-base).toFixed(1)}px)`; } /* 11.12 iPhone: после прятания панели Safari блок часов съезжал вниз, и сайт его прятал (чёрный экран) — ставим верх блока ровно в 0 */
+  else el.style.transform=on?`translateY(${(ih-ft).toFixed(1)}px)`:''; const d=on?cl(1,.05,ft/ih):(ft<=0?1:0);
   window.__ODR=d; const inn=sec.querySelector('.in'); if(inn) inn.style.opacity=(1-cl(0,.45,d)).toFixed(3);
   requestAnimationFrame(f); })(); })();
 </script>

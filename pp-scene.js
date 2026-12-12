@@ -162,7 +162,7 @@
      // заранее, пока лилии сайта ещё на экране: снимок последнего кадра и раскладка квадратов (иначе на стыке подвисало)
      if(!movers&&W[0].complete&&W[0].naturalWidth&&(window.SCP||0)>.9&&vL.readyState>=2&&!vL.seeking&&vL.duration&&vL.currentTime>vL.duration-.3&&(++mvTry%10===1)){ lc.drawImage(vL,0,0,1280,720); movers=buildMovers(); }
      requestAnimationFrame(frame); return; }
-   let d=(target-P)*(1-Math.pow(.91,dt*60)); const mxs=.36*dt; d=Math.max(-mxs,Math.min(mxs,d)); P+=d;
+   let d=(target-P)*(1-Math.pow(.91,dt*60)); const mxs=(window.__MOB?1.6:.36)*dt; /* 11.12 телефон: сцена идёт за пальцем, без отставания на стыках */ d=Math.max(-mxs,Math.min(mxs,d)); P+=d;
    const p=P; S.t=ts/1000; S.rev=1; S.tl=0;
    let src;
    if(p<.42){src='M'; if(!movers&&vL.readyState>=1&&vL.duration&&!vL.seeking&&Math.abs(vL.currentTime-(vL.duration-.05))>.02) vL.currentTime=vL.duration-.05;} else if(p<.72){src='W';} else if(p<.88){src='X';} else {src='C';seek(vC,cl(.88,1,p));}
