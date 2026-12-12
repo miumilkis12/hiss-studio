@@ -280,6 +280,10 @@ footer .s img{width:18px}
 .me img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:18px}
 @media(max-width:960px){.hero .art{position:relative;width:100%;height:62svh}.hero.train{display:block}.hero .in{margin-top:-24svh}.route2{grid-template-columns:minmax(0,1fr)}.passes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.logo img{width:78px}.passes{grid-template-columns:minmax(0,1fr)}.trainbox{height:70px}.hero .in{padding-top:0}}
+.btn.glow{background:linear-gradient(180deg,#9a1834 0,#6e0f26 55%,#5E0B1F 100%);border-color:#b8304e;font-size:17px;padding:0 32px;min-height:56px;animation:glow 2.6s ease-in-out infinite}
+.btn.glow:hover{background:linear-gradient(180deg,#ad1f3d 0,#7a1129 60%,#5E0B1F 100%)}
+@keyframes glow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -8px rgba(190,30,60,.75),0 26px 60px -14px rgba(160,20,50,.6)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px -6px rgba(220,45,80,.95),0 34px 80px -10px rgba(180,25,60,.85)}}
+@media(prefers-reduced-motion:reduce){.btn.glow{animation:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px -8px rgba(200,35,70,.85)}}
 @media(prefers-reduced-motion:reduce){.btn::before,.hero .art img{animation:none}}
 
 .route3{margin-top:48px}
@@ -319,7 +323,7 @@ footer .s img{width:18px}
       <p class="over">Онлайн-интенсив в формате игры · 4 дня</p>
       <h1>Мам, я делаю сайты</h1>
       <p class="sub">За 4 дня ты пишешь словами, какой сайт хочешь, нейросеть его собирает, и в конце у тебя своя визитка по ссылке в телефоне. Без опыта и без программирования.</p>
-      <div class="acts"><a class="btn" href="#bilet">Взять пропуск</a><a class="btn ghost" href="#kak">Как это работает</a></div>
+      <div class="acts"><a class="btn glow" href="#bilet">Взять пропуск</a><a class="btn ghost" href="#kak">Как это работает</a></div>
     </div>
     <div class="chips">
       <div class="chip glass"><span class="ico pic" role="img" aria-label="Поезд-пуля"></span><div><b>Отправление</b><span>после 20 января, платформа «Диван»</span></div></div>
