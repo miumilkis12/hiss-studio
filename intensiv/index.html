@@ -46,9 +46,9 @@ p{margin:0 0 12px}
 .hcard h1{font-size:clamp(40px,6vw,78px);max-width:9em}
 .hcard .sub{font-size:clamp(17px,1.8vw,20px);margin:20px 0 28px;color:#e2e1de;max-width:30em}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.chips{justify-self:end;align-self:end;display:grid;gap:12px;width:min(300px,100%)}
-.chip{border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;animation:float 7s ease-in-out infinite}
-.chip:nth-child(2){animation-delay:-2.3s;margin-right:34px}.chip:nth-child(3){animation-delay:-4.6s}
+.chips{justify-self:start;margin-left:24px;align-self:end;display:grid;gap:12px;width:min(300px,100%)}
+.chip{border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;min-height:96px}
+
 .chip b{display:block;font:600 14px/1.25 Unbounded,sans-serif}
 .chip span{font-size:13px;color:#c9c9cc}
 .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(0,0,0,.35);font:800 18px Unbounded,sans-serif;overflow:hidden}
@@ -221,7 +221,7 @@ footer a{color:var(--fog)}
 footer .s{display:flex;align-items:center;gap:8px;font:600 12px Unbounded,sans-serif;color:var(--veil)}
 footer .s img{width:18px}
 
-@media(max-width:960px){.hero .in{grid-template-columns:minmax(0,1fr)}.chips{justify-self:start;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.chip:nth-child(2){margin:0}.how,.gwrap,.author{grid-template-columns:minmax(0,1fr)}.bonus,.tickets{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:960px){.hero .in{grid-template-columns:minmax(0,1fr)}.chips{justify-self:start;margin-left:0;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.chip:nth-child(2){margin:0}.how,.gwrap,.author{grid-template-columns:minmax(0,1fr)}.bonus,.tickets{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:640px){.hero{min-height:0;display:block}.hero video.bg{position:relative;height:58svh;object-position:50% 70%}.hero::after{background:linear-gradient(0deg,var(--night) 38%,rgba(10,10,11,0) 58%),linear-gradient(180deg,rgba(10,10,11,.55),transparent 16%)}.hero .in{margin-top:-26svh;padding:0 14px 56px}.hcard{border-radius:24px}.chips{grid-template-columns:minmax(0,1fr)}.chip{animation:none}.steps,.plus,.cols,.inc,.evening{grid-template-columns:minmax(0,1fr)}.rules div{grid-template-columns:minmax(0,1fr);gap:4px}.tower{width:58%;justify-self:start}.fl{font-size:11px;left:66%;padding:6px 10px 6px 7px}.fl i{width:18px;height:18px}.fl i img{width:13px}.bhead span:last-child{display:none}.board{padding-left:34px}.fl small{display:none}.tk{grid-template-columns:minmax(0,1fr)}.tk .stub{border-left:0;border-top:2px dashed rgba(0,0,0,.25)}.tk.dark .stub{border-top-color:rgba(255,255,255,.18)}.tk::before,.tk::after{display:none}.req{grid-template-columns:minmax(0,1fr)}.req dt{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.chip,.msg .cur{animation:none}.flap.go i{animation:none}html{scroll-behavior:auto}.phone video{opacity:1;filter:none}}
 
@@ -297,7 +297,7 @@ footer .s img{width:18px}
 .seal{position:absolute;top:-62px;right:-62px;width:156px;height:156px;border-radius:50%;display:grid;place-items:center;text-decoration:none;z-index:5;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.55),rgba(255,255,255,0) 38%),url(m/chrome.jpg) 50% 50%/cover;box-shadow:0 24px 50px -18px rgba(0,0,0,.9),0 2px 0 rgba(255,255,255,.35) inset,0 -6px 14px rgba(0,0,0,.35) inset;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .seal:hover{transform:scale(1.04)}
 .seal .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 32s linear infinite}
-.seal .ring text{font:700 10.5px Manrope,sans-serif;letter-spacing:.3em;fill:#141416}
+.seal .ring text{font:700 11px Manrope,sans-serif;letter-spacing:.3em;fill:#f1f0ec}
 .seal .core{position:relative;display:grid;place-items:center;align-content:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#232428,#0a0a0b 70%);box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 0 0 4px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -10px 18px rgba(94,11,31,.45);line-height:1}
 .seal .core b{font:800 36px/1 Unbounded,sans-serif;color:#f4f3f0;letter-spacing:-.02em}
 .seal .core small{font:600 8.5px Manrope,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#bdbec2;margin-top:4px;padding-left:.32em}
@@ -345,6 +345,11 @@ footer .s img{width:18px}
 .cd i b{font:800 24px/1.1 Unbounded,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.cd i{min-width:0;flex:1}.cd{width:100%}}
 .later{display:block;margin-top:6px;font-size:12.5px;opacity:.65}
+.miniph{position:absolute;z-index:3;top:118px;right:max(5vw,18px);width:150px;margin:0;padding:6px;border-radius:26px;background:#121315;isolation:isolate;transform:rotate(4deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);text-decoration:none;display:block}
+.miniph video{display:block;width:100%;aspect-ratio:390/664;object-fit:cover;border-radius:20px;background:#000}
+@media(min-width:961px) and (max-width:1180px){.miniph{width:104px;top:78px}}
+@media(max-width:960px){.miniph{top:86px;right:18px;width:112px;padding:5px;border-radius:21px}.miniph video{border-radius:16px}}
+@media(max-width:640px){.miniph{top:58px;right:16px;width:82px;border-radius:18px}.miniph video{border-radius:13px}}
 </style>
 </head>
 <body>
@@ -352,13 +357,14 @@ footer .s img{width:18px}
 <header class="hero train">
   <div class="art"><img src="m/pulya-hero.jpg" alt="Хромовый поезд-пуля с рубиновым носом выезжает из тоннеля к ночному городу"></div>
   <div class="logo"><img src="m/logo.png" alt="HISS Studio"></div>
+  <a class="miniph glass" href="#kak" aria-label="Визитка Лилии в телефоне, смотреть, как она сделана"><video muted loop playsinline autoplay preload="auto" poster="m/vizitka-live.jpg" aria-hidden="true"><source src="m/vizitka-live.mp4" type="video/mp4"></video></a>
   <div class="in">
     <div class="hcard glass">
       <p class="over">Онлайн-интенсив в формате игры · 4 дня</p>
       <h1>Мам, я делаю сайты</h1>
       <p class="sub">За 4 дня ты научишься делать продающий сайт: пишешь словами, какой сайт хочешь, а нейросеть его собирает. Это новый навык, на котором можно заработать первые деньги. Без опыта и без программирования.</p>
       <a class="seal" href="#bonusy" aria-label="3 бонуса в подарок при оплате до 31 декабря">
-        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#sc" textLength="486" lengthAdjust="spacing">В ПОДАРОК — ПРИ ОПЛАТЕ ДО 31 ДЕКАБРЯ — </textPath></text></svg>
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><circle cx="100" cy="100" r="77" fill="none" stroke="#0c0c0e" stroke-width="24" opacity=".88"/><text><textPath href="#sc" textLength="486" lengthAdjust="spacing">В ПОДАРОК — ПРИ ОПЛАТЕ ДО 31 ДЕКАБРЯ — </textPath></text></svg>
         <span class="core"><b>3</b><small>бонуса</small></span>
         <img class="gem" src="m/gem.png" alt="">
       </a>
@@ -546,7 +552,7 @@ footer .s img{width:18px}
     <details><summary>Я вообще ничего не умею. Справлюсь?</summary><p>Да, интенсив сделан для новичков. Ты пишешь обычными словами, а мы даём готовые тексты-запросы, где нужно вписать только своё.</p></details>
     <details><summary>Что нужно, чтобы участвовать?</summary><p>Компьютер или ноутбук, интернет и 1,5 часа в каждый из трёх вечеров. Какими нейросетями пользоваться, покажем на первом эфире.</p></details>
     <details><summary>Есть ли дополнительные расходы?</summary><p>Да, честно предупреждаем: для работы нужен доступ к нейросети. Какие сервисы берём и что из них можно бесплатно, покажем на первом эфире. Если захочешь платную подписку для удобства, она оплачивается отдельно и в цену интенсива не входит. Выкладка сайта в интернет бесплатная.</p></details>
-    <details><summary>Как я получу доступ после оплаты?</summary><p>После оплаты на почту приходят чек и письмо со ссылкой на чат участников. Там же ссылки на эфиры, игровую страницу и материалы.</p></details>
+    <details><summary>Как я получу доступ после оплаты?</summary><p>После оплаты на почту приходит чек, а в Telegram-боте @yad_style_bot — ссылки на чат участников, эфиры, игровую страницу и материалы.</p></details>
     <details><summary>А если пропущу эфир?</summary><p>Будет запись. В «Базовом» записи доступны 1 неделю, в «Расширенном» 1 месяц.</p></details>
     <details><summary>Чем интенсив отличается от большого курса?</summary><p>На интенсиве ты делаешь одну визитку для себя по готовому набору. На курсе учишься делать сайты для любых заказчиков, собираешь портфолио и разбираешься, где найти клиентов и сколько брать.</p></details>
     <details><summary>Можно вернуть деньги?</summary><p>До первого эфира возвращаем 100%. После начала — за встречи, которые ещё не прошли. Подробно в <a href="#vozvrat" style="color:inherit">оферте</a>.</p></details>
@@ -562,7 +568,7 @@ footer .s img{width:18px}
     <dt>Почта</dt><dd><a href="mailto:hello.hisscreative@gmail.com" style="color:inherit">hello.hisscreative@gmail.com</a></dd>
     <dt>Telegram</dt><dd><a href="https://t.me/yad_style_bot" style="color:inherit">бот @yad_style_bot</a></dd>
     <dt>Услуга</dt><dd>Информационно-консультационные услуги: онлайн-интенсив «Мам, я делаю сайты», цена 1 490 ₽ / 4 990 ₽</dd>
-    <dt>Формат</dt><dd>Онлайн, 4 дня: 3 живых эфира и свободный день. Доступ к чату, эфирам и материалам приходит на почту после оплаты.</dd>
+    <dt>Формат</dt><dd>Онлайн, 4 дня: 3 живых эфира и свободный день. Чек приходит на почту, ссылки на чат, эфиры и материалы — в Telegram-боте @yad_style_bot.</dd>
     <dt>Доп. расходы</dt><dd>Подписки на нейросети при желании оплачиваются отдельно, в цену не входят.</dd>
     <dt>Портфолио</dt><dd><a href="https://lilia.hisscreative.com/" style="color:inherit">lilia.hisscreative.com</a></dd>
   </dl>
@@ -576,7 +582,7 @@ footer .s img{width:18px}
 <p>1.2. Оферта размещена на странице https://lilia.hisscreative.com/intensiv/. Оплата участия означает полное и безоговорочное согласие с офертой (ст. 438 ГК РФ). Договор считается заключённым с момента поступления оплаты.</p>
 <h3>2. Услуга</h3>
 <p>2.1. Исполнитель проводит онлайн-интенсив «Мам, я делаю сайты»: 3 живые онлайн-встречи по дизайну сайтов с использованием нейросетей, а также доступ к чату участников и материалам интенсива.</p>
-<p>2.2. Даты встреч указаны на этой странице и сообщаются в Telegram-боте @yad_style_bot не позднее чем за 7 дней до старта. Встречи проходят онлайн-трансляцией. Ссылки на встречи и чат Заказчик получает в Telegram-боте @yad_style_bot после оплаты.</p>
+<p>2.2. Даты встреч указаны на этой странице и сообщаются в Telegram-боте @yad_style_bot не позднее чем за 7 дней до старта. Встречи проходят онлайн-трансляцией. После оплаты Заказчик получает чек на почту, а в Telegram-боте @yad_style_bot — ссылки на чат участников, эфиры, игровую страницу и материалы.</p>
 <p>2.3. Услуга не является образовательной программой. По итогам документ об образовании не выдаётся. Исполнитель может выдать сертификат об участии, который не является документом об образовании.</p>
 <p>2.4. Исполнитель делится своим опытом и не гарантирует конкретный финансовый или иной результат: он зависит от действий самого Заказчика.</p>
 <h3>3. Цена и оплата</h3>
@@ -590,14 +596,14 @@ footer .s img{width:18px}
 <h3>5. Материалы</h3>
 <p>5.1. Записи встреч, файлы, шаблоны и тексты интенсива принадлежат Исполнителю. Заказчик может использовать их только для себя. Пересылать, продавать, публиковать и выкладывать их в открытый доступ запрещено.</p>
 <p>5.2. Сайты и работы, которые Заказчик сделал сам во время интенсива, принадлежат Заказчику.</p>
-<p>5.3. Каждый Заказчик получает личный номер. Он виден и скрыт на видео и в файлах, чтобы найти источник утечки. Заказчик не может передавать свой доступ другим людям, а вход одновременно возможен не больше чем с двух устройств.</p>
-<p>5.4. Если Заказчик передал, продал или выложил материалы или свой доступ, Исполнитель отключает доступ без возврата денег. Заказчик платит штраф в размере, в 10 (десять) раз превышающем стоимость оплаченного им тарифа, за каждый такой случай в течение 10 дней после претензии. Штраф не отменяет права Исполнителя требовать компенсацию по статье 1301 ГК РФ.</p>
+<p>5.3. Доступ к чату, эфирам и материалам личный: Заказчик не передаёт его другим людям.</p>
+<p>5.4. Если Заказчик передал, продал или выложил материалы или свой доступ, Исполнитель отключает доступ без возврата денег. Исполнитель вправе требовать компенсацию за нарушение исключительного права по статье 1301 ГК РФ — от 10 000 до 5 000 000 рублей по решению суда.</p>
 <h3 id="vozvrat">6. Возврат денег</h3>
 <p>6.1. До начала первой встречи Заказчик может отказаться от участия и получить 100% оплаты.</p>
 <p>6.2. После начала интенсива Заказчик может отказаться от участия. Исполнитель возвращает оплату за встречи, которые ещё не прошли, за вычетом фактически понесённых расходов (ст. 32 Закона «О защите прав потребителей», ст. 782 ГК РФ).</p>
 <p>6.3. Для возврата нужно написать на hello.hisscreative@gmail.com с указанием имени, даты оплаты и причины. Деньги возвращаются тем же способом, которым они были оплачены, в течение 10 дней. Чек на сумму возврата аннулируется в «Мой налог».</p>
 <h3>7. Ответственность и споры</h3>
-<p>7.1. Исполнитель не отвечает за сбои связи и работу Telegram, Zoom и сервисов оплаты. Встречу, сорванную по вине Исполнителя, он проводит в другой день.</p>
+<p>7.1. Исполнитель не отвечает за сбои связи и работу Telegram, сервисов трансляций и сервисов оплаты. Встречу, сорванную по вине Исполнителя, он проводит в другой день.</p>
 <p>7.2. Споры стороны сначала решают перепиской. Срок ответа на претензию — 10 дней. Если договориться не удалось, спор решается в суде по законодательству РФ.</p>
 <h3>8. Реквизиты Исполнителя</h3>
 <p>Александрова Лилия Сергеевна, самозанятая, ИНН 650403578868. Почта: hello.hisscreative@gmail.com. Telegram: @yad_style_bot.</p>
@@ -609,8 +615,8 @@ footer .s img{width:18px}
 <div class="doc">
 <p>Редакция от 12.12.2026</p>
 <p><b>1. Кто обрабатывает данные.</b> Оператор — Александрова Лилия Сергеевна, самозанятая, ИНН 650403578868 (далее — Оператор). Политика действует по Федеральному закону № 152-ФЗ «О персональных данных».</p>
-<p><b>2. Какие данные.</b> Имя, ник в Telegram и Instagram, адрес почты, телефон (если указан), сведения об оплате: сумма, дата, способ. Для защиты материалов курса от незаконного распространения: личный номер ученика, город по IP-адресу, тип устройства и время входа на площадку. Номер и данные карты Оператор не получает: их обрабатывает платёжный сервис Robokassa.</p>
-<p><b>3. Зачем.</b> Чтобы заключить и выполнить договор по оферте: принять оплату, выдать чек, дать доступ к встречам и чату, ответить на вопросы и вернуть деньги. Рассылки с предложениями — только с отдельного согласия, от них можно отписаться в любой момент.</p>
+<p><b>2. Какие данные.</b> Имя, ник в Telegram и Instagram, адрес почты, телефон (если указан), сведения об оплате: сумма, дата, способ. Номер и данные карты Оператор не получает: их обрабатывает платёжный сервис Robokassa.</p>
+<p><b>3. Зачем.</b> Чтобы заключить и выполнить договор по оферте: принять оплату, выдать чек, дать доступ к встречам и чату, ответить на вопросы и вернуть деньги, а также защитить материалы интенсива от незаконного распространения (пункт 5 оферты). Рассылки с предложениями — только с отдельного согласия, от них можно отписаться в любой момент.</p>
 <p><b>4. Кому передаются.</b> Платёжному сервису Robokassa — для приёма оплаты. ФНС через приложение «Мой налог» — для чека. Другим лицам данные не передаются, кроме случаев, предусмотренных законом.</p>
 <p><b>5. Где и сколько хранятся.</b> Данные граждан РФ, полученные при оплате (имя, почта, телефон, сведения об оплате), записываются и хранятся в базах на территории России: в кабинете платёжного сервиса Robokassa и у Оператора. Telegram используется только как канал связи: через него Заказчик получает ссылки на встречи и чат. Данные хранятся до окончания интенсива и расчётов, затем 3 года для ответа на претензии, после чего удаляются.</p>
 <p><b>6. Права человека.</b> Узнать, какие данные о нём хранятся, исправить их, отозвать согласие и потребовать удаления. Для этого нужно написать на hello.hisscreative@gmail.com. Ответ — в течение 10 рабочих дней.</p>
@@ -624,7 +630,7 @@ footer .s img{width:18px}
 <div class="doc">
 <p>Редакция от 12.12.2026</p>
 <p>Я, отмечая галочку на странице оплаты, свободно, своей волей и в своём интересе даю согласие Александровой Лилии Сергеевне, самозанятой, ИНН 650403578868, почта hello.hisscreative@gmail.com (далее — Оператор), на обработку моих персональных данных на следующих условиях.</p>
-<p>1. <b>Цель:</b> заключение и исполнение договора по публичной оферте на участие в онлайн-интенсиве: приём оплаты, выдача чека, доступ к встречам и чату, ответы на обращения, возврат денег.</p>
+<p>1. <b>Цель:</b> заключение и исполнение договора по публичной оферте на участие в онлайн-интенсиве: приём оплаты, выдача чека, доступ к встречам и чату, ответы на обращения, возврат денег, защита материалов интенсива от незаконного распространения (пункт 5 оферты).</p>
 <p>2. <b>Данные:</b> имя, ник в Telegram и Instagram, адрес почты, телефон (если указан), сведения об оплате (сумма, дата, способ).</p>
 <p>3. <b>Действия:</b> сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (предоставление), удаление, уничтожение. Обработка смешанная: вручную и с помощью компьютера, с передачей по интернету.</p>
 <p>4. <b>Кому передаются:</b> платёжному сервису Robokassa — для приёма оплаты; ФНС России через приложение «Мой налог» — для чека.</p>
