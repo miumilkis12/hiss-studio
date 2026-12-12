@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мам, я делаю сайты · Интенсив HISS Studio</title>
+<meta name="claude:search" content="Продающая страница онлайн-интенсива «Мам, я делаю сайты» студии HISS: три вечера, после которых у новичка свой сайт-визитка в телефоне. Хромовый поезд-пуля на ночном мосту, программа как табло отправлений, посадочный талон с ценой и кнопкой оплаты, бонусы до 31 декабря, реквизиты и оферта для Робокассы.">
+<meta name="description" content="Пробная смена в студии HISS: 3 живых вечера, и у тебя свой сайт-визитка. Без опыта и без программирования.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0A0A0B;--graph:#1E2024;--fog:#8E949B;--veil:#EEEDEA;--ruby:#5E0B1F;--ruby2:#8a1a33;--line:#2a2c31}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--night);color:var(--veil);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,46px);margin-bottom:22px}
+h3{font-size:18px;font-weight:600;line-height:1.25}
+p{margin:0 0 12px}
+.band{padding:clamp(56px,8vw,110px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.fog{color:var(--fog)}
+.gem{width:20px;height:auto;display:inline-block;vertical-align:-3px;margin-right:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;background:var(--ruby);border:1px solid var(--ruby2);color:#fff;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#6e0f26}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;border-color:#3a3c42}
+.btn[aria-disabled=true]{cursor:default}
+
+/* ---------- первый экран ---------- */
+.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .pic{position:absolute;inset:0;background:url(pulya.jpg) 72% 46%/cover no-repeat}
+.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.96) 0%,rgba(10,10,11,.82) 34%,rgba(10,10,11,.15) 62%,rgba(10,10,11,0) 100%),linear-gradient(0deg,var(--night) 0%,transparent 30%)}
+.hero .in{position:relative;padding:clamp(40px,6vw,90px) max(5vw,18px) clamp(48px,7vw,96px);max-width:1180px;margin:0 auto;width:100%}
+.tag{display:inline-flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tag span{font-size:13.5px;padding:6px 12px;border-radius:999px;background:rgba(30,32,36,.75);border:1px solid #34363c;backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(40px,7vw,86px);max-width:9.5em}
+.hero .sub{font-size:clamp(18px,2vw,21px);max-width:31em;margin:22px 0 30px;color:#dcdbd8}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sign{position:absolute;left:max(5vw,18px);top:26px;display:flex;align-items:center;gap:10px;font:600 13px Unbounded,sans-serif;letter-spacing:.02em}
+.sign img{width:26px}
+
+/* ---------- для кого ---------- */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.who div{background:var(--graph);border-radius:16px;padding:22px 20px;border:1px solid var(--line)}
+.who b{display:block;font:600 17px/1.25 Unbounded,sans-serif;margin-bottom:8px}
+.who span{color:#c9c9cc;font-size:15.5px}
+.not{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--fog);font-size:15.5px}
+.not s{text-decoration-color:var(--ruby2);text-decoration-thickness:2px;color:#b9b9bd}
+
+/* ---------- табло отправлений ---------- */
+.board{background:#060607;border:1px solid #26282d;border-radius:18px;padding:clamp(14px,2.4vw,26px);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 70px -30px #000}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px 14px;border-bottom:1px solid #1d1f23;font:600 13px Unbounded,sans-serif;color:var(--fog)}
+.bhead b{color:var(--veil)}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,150px);gap:18px;align-items:center;padding:18px 4px;border-bottom:1px solid #1d1f23}
+.row:last-child{border-bottom:0}
+.flap{display:flex;gap:3px;flex-wrap:wrap}
+.flap i{font:800 clamp(15px,1.8vw,20px)/1 Unbounded,sans-serif;font-style:normal;color:#f1f0ec;background:linear-gradient(180deg,#25272c 0 49%,#141518 51% 100%);border-radius:4px;width:1.35em;height:1.75em;display:grid;place-items:center;position:relative;box-shadow:0 1px 0 #000}
+.flap i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#050506}
+.flap i.sp{background:none;box-shadow:none;width:.5em}
+.flap i.sp::after{display:none}
+.flap.go i{animation:flip .5s cubic-bezier(.3,.7,.4,1) both}
+@keyframes flip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:none;opacity:1}}
+.dest b{display:block;font:600 clamp(17px,1.8vw,21px)/1.2 Unbounded,sans-serif;margin-bottom:6px}
+.dest span{color:#c4c4c8;font-size:15.5px}
+.dest .wow{display:block;margin-top:8px;color:var(--veil);font-size:15px}
+.dest .wow img{width:22px;display:inline;vertical-align:-1px;margin-right:6px}
+.stat{text-align:right;font:600 13px Unbounded,sans-serif;color:#d8d7d3}
+.stat em{display:block;font-style:normal;color:var(--fog);font:400 13px Manrope,sans-serif;margin-top:4px}
+.stat.fin{color:#fff}
+.stat.fin::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#b0213f;box-shadow:0 0 10px #b0213f;margin-right:8px;vertical-align:1px}
+.evening{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.evening div{border-top:2px solid #34363c;padding-top:12px}
+.evening b{font:800 30px Unbounded,sans-serif;display:block}
+.evening span{color:#c4c4c8;font-size:15.5px}
+
+/* ---------- финал ---------- */
+.fin2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/18.5;border-radius:38px;padding:12px;background:linear-gradient(160deg,#4a4c52,#16171a 40%,#3a3c41 70%,#0f1012);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 40px 80px -30px #000}
+.phone .scr{height:100%;border-radius:28px;overflow:hidden;background:#0d0d0f;position:relative}
+.phone .bar{height:34px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--fog);border-bottom:1px solid #1d1f23}
+.phone .site{padding:22px 18px}
+.phone .site small{color:var(--fog);font-size:11px}
+.phone .site strong{display:block;font:800 26px/1.05 Unbounded,sans-serif;margin:8px 0 10px}
+.phone .site p{font-size:12px;color:#bdbdc1}
+.phone .ph{height:150px;border-radius:12px;margin:14px 0;background:radial-gradient(90% 70% at 70% 30%,#3a3c42,#111214 70%)}
+.phone .ph{display:grid;place-items:center}.phone .ph img{width:64px;opacity:.9}
+.phone .sv{margin-top:18px;font-size:11.5px}.phone .sv b{display:block;font:600 12px Unbounded,sans-serif;margin-bottom:6px}.phone .sv span{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #1d1f23;color:#cfcfd2}.phone .sv em{font-style:normal;color:var(--fog)}
+.phone .wk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}.phone .wk i{aspect-ratio:3/4;border-radius:6px;background:linear-gradient(160deg,#2c2e33,#121316)}
+.phone .cta{display:inline-block;background:var(--veil);color:#111;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.list img{width:30px;margin-top:0}
+.honest{margin-top:22px;padding:16px 18px;border-left:2px solid var(--ruby2);background:linear-gradient(90deg,rgba(94,11,31,.22),transparent);border-radius:0 12px 12px 0;color:#dcdbd8}
+
+/* ---------- бонусы ---------- */
+.bonus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bonus div{position:relative;background:var(--graph);border:1px solid var(--line);border-radius:16px;padding:24px 20px 22px;overflow:hidden}
+.bonus div img{width:34px;margin-bottom:14px}
+.bonus b{display:block;font:600 18px/1.25 Unbounded,sans-serif;margin-bottom:8px}
+.bonus span{color:#c9c9cc;font-size:15.5px}
+.dl{display:inline-block;margin-bottom:18px;font:600 13px Unbounded,sans-serif;padding:7px 12px;border-radius:8px;background:var(--ruby);color:#fff}
+
+/* ---------- посадочный талон ---------- */
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px;background:#eeedea;color:#141416;border-radius:18px;overflow:hidden}
+.tk.dark{background:#1b1c20;color:var(--veil);border:1px solid #34363c}
+.tk .main{padding:24px 22px}
+.tk .stub{border-left:2px dashed rgba(0,0,0,.25);padding:24px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.tk.dark .stub{border-left-color:rgba(255,255,255,.18)}
+.tk::before,.tk::after{content:"";position:absolute;right:179px;width:22px;height:22px;border-radius:50%;background:var(--night)}
+.tk::before{top:-11px}.tk::after{bottom:-11px}
+.tk small{display:block;font-size:12px;text-transform:none;opacity:.6;margin-bottom:2px}
+.tk h3{font-size:20px;margin-bottom:14px}
+.tk .route{display:flex;align-items:center;gap:10px;font:600 14px Unbounded,sans-serif;margin-bottom:16px}
+.tk .route i{flex:1;height:2px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 11px);opacity:.4}
+.tk ul{margin:0;padding-left:18px;font-size:15px}
+.tk li{margin-bottom:4px}
+.tk .price{font:800 28px/1 Unbounded,sans-serif;white-space:nowrap}
+.tk .price s{display:block;font:400 13px Manrope,sans-serif;opacity:.55;margin-bottom:4px}
+.tk .btn{min-height:46px;padding:0 18px;font-size:15px;margin-top:14px}
+.tk .seat{font:600 12px Unbounded,sans-serif;opacity:.7}
+.pay{margin-top:16px;color:var(--fog);font-size:14.5px}
+
+/* ---------- вопросы ---------- */
+.faq{display:grid;gap:10px}
+details{background:var(--graph);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--fog);flex:none}
+details[open] summary::after{content:"–"}
+details>div,details>p{padding:0 0 18px;color:#d0d0d3;font-size:15.5px}
+
+/* ---------- реквизиты (для Робокассы) ---------- */
+.legal{background:#0e0e10;border-top:1px solid var(--line)}
+.legal h2{font-size:clamp(22px,2.6vw,28px)}
+.req{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 16px;font-size:15.5px;margin-bottom:22px}
+.req dt{color:var(--fog)}.req dd{margin:0}
+.docs{display:grid;gap:10px}
+.docs .doc{font-size:14.5px;color:#cfcfd2}
+.docs .doc p{margin:0 0 9px}
+.docs .doc h3{font-size:15px;margin:16px 0 6px}
+footer{padding:26px max(5vw,18px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--fog);font-size:13.5px;border-top:1px solid var(--line)}
+footer a{color:var(--fog)}
+footer .s{display:flex;align-items:center;gap:8px;font:600 12px Unbounded,sans-serif;color:var(--veil)}
+footer .s img{width:18px}
+
+@media(max-width:960px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}.bonus,.tickets,.fin2{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:10px}.stat{text-align:left}}
+@media(max-width:640px){.hero{display:block;min-height:0}.hero .pic{position:relative;height:56svh;background-position:86% 52%}.hero .pic::after{background:linear-gradient(0deg,var(--night) 2%,rgba(10,10,11,0) 40%),linear-gradient(180deg,rgba(10,10,11,.55),transparent 22%)}.hero .in{margin-top:-70px;padding-top:0}.who{grid-template-columns:minmax(0,1fr)}.evening{grid-template-columns:minmax(0,1fr)}.tk{grid-template-columns:minmax(0,1fr)}.tk .stub{border-left:0;border-top:2px dashed rgba(0,0,0,.25)}.tk.dark .stub{border-top-color:rgba(255,255,255,.18)}.tk::before,.tk::after{display:none}.req{grid-template-columns:minmax(0,1fr)}.req dt{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.flap.go i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="pic" role="img" aria-label="Хромовый поезд-пуля с рубиновым носом на ночном мосту"></div>
+  <div class="sign"><img src="star.png" alt="">HISS STUDIO</div>
+  <div class="in">
+    <div class="tag"><span>Онлайн-интенсив</span><span>3 живых вечера</span><span>Старт после 20 января</span></div>
+    <h1>Мам, я делаю сайты</h1>
+    <p class="sub">Пробная смена в студии HISS. За 3 вечера ты пишешь словами, какой сайт хочешь, нейросеть его собирает, и в конце у тебя своя визитка по ссылке в телефоне.</p>
+    <div class="acts">
+      <a class="btn" href="#bilet">Взять пропуск</a>
+      <a class="btn ghost" href="#programma">Смотреть программу</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="dlya-kogo"><div class="wrap">
+  <h2>Для тех, кто никогда не делал сайты</h2>
+  <div class="who">
+    <div><b>Хочешь новую профессию</b><span>Попробуешь веб-дизайн руками и поймёшь, твоё ли это, до покупки большого курса.</span></div>
+    <div><b>В декрете или дома</b><span>Всё онлайн, по вечерам. Нужен только компьютер и интернет.</span></div>
+    <div><b>Своё дело или услуги</b><span>Соберёшь красивую визитку для себя и перестанешь ждать дизайнера.</span></div>
+    <div><b>Творческий человек</b><span>Монтируешь, рисуешь, фотографируешь? Сайт станет твоей витриной.</span></div>
+  </div>
+  <div class="not"><s>Уметь программировать</s><s>Знать Figma</s><s>Быть дизайнером</s><span>— не нужно</span></div>
+</div></section>
+
+<section class="band" id="programma" style="background:linear-gradient(180deg,var(--night),#0e0f11)"><div class="wrap">
+  <h2>Программа: 3 вечера = 3 этажа студии</h2>
+  <p class="fog" style="max-width:40em;margin-bottom:26px">Ты едешь на хромовой пуле по короткой ветке студии HISS. Каждый вечер — новый этаж и новый кусочек твоего сайта.</p>
+  <div class="board" id="board">
+    <div class="bhead"><span>Поезд <b>«Пуля»</b> · платформа «Диван»</span><span>Отправления</span></div>
+    <div class="row">
+      <div class="flap" data-t="ВЕЧЕР 1"></div>
+      <div class="dest"><b>Переговорная · тексты и схема</b><span>Заполняешь анкету из 6 строк: кто ты, что делаешь, для кого. Нейросеть пишет все тексты сайта и расставляет блоки.</span><span class="wow"><img src="ruby.png" alt="">За 10 минут готовы все тексты твоей визитки</span></div>
+      <div class="stat">По расписанию<em>60–90 минут, живой эфир</em></div>
+    </div>
+    <div class="row">
+      <div class="flap" data-t="ВЕЧЕР 2"></div>
+      <div class="dest"><b>Архив · черновой сайт</b><span>Выбираешь 3 сайта, которые нравятся. Даёшь их нейросети, и она собирает черновик сайта с твоими текстами: его уже можно листать и нажимать.</span><span class="wow"><img src="ruby.png" alt="">Твой сайт уже открывается и листается</span></div>
+      <div class="stat">По расписанию<em>60–90 минут, живой эфир</em></div>
+    </div>
+    <div class="row">
+      <div class="flap" data-t="ВЕЧЕР 3"></div>
+      <div class="dest"><b>Зал движения · стиль и анимация</b><span>Берёшь один из 3 готовых стилей Лилии, оживляешь первый экран и выкладываешь сайт в интернет. Бесплатно.</span><span class="wow"><img src="ruby.png" alt="">Ссылка на твой сайт в телефоне. Её не стыдно отправить</span></div>
+      <div class="stat fin">Конечная<em>разбор работ на эфире</em></div>
+    </div>
+  </div>
+  <div class="evening">
+    <div><b>10 мин</b><span>Лилия показывает на своём экране, что делаем сегодня</span></div>
+    <div><b>50 мин</b><span>Делаем вместе: ты повторяешь шаг за шагом со своим сайтом</span></div>
+    <div><b>15 мин</b><span>Смотрим, что получилось у участников, отвечаем на вопросы</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap fin2">
+  <div>
+    <h2>Что у тебя будет в конце</h2>
+    <ul class="list">
+      <li><img src="ruby.png" alt=""><span><b>Свой сайт-визитка</b> в интернете: о тебе, услуги, работы и кнопка «Написать»</span></li>
+      <li><img src="ruby.png" alt=""><span><b>Готовые тексты-запросы для нейросети</b>, по которым ты собрала сайт. Остаются у тебя</span></li>
+      <li><img src="ruby.png" alt=""><span><b>Разбор твоей работы</b> на последнем эфире</span></li>
+      <li><img src="ruby.png" alt=""><span><b>3 рубина = гостевой пропуск</b> в студию: приглашение на большой курс со скидкой на 48 часов</span></li>
+    </ul>
+    <p class="honest">Честно: за 3 вечера профессию не освоить, и заработок мы не обещаем. Ты делаешь первый настоящий сайт и понимаешь, хочешь ли идти в веб-дизайн дальше. Как брать заказы и сколько за них просить — это уже большой курс.</p>
+  </div>
+  <div class="phone" aria-label="Пример: сайт-визитка участника в телефоне">
+    <div class="scr"><div class="bar">anna-design.site</div>
+      <div class="site"><small>Фотограф · Казань</small><strong>Анна<br>Светлова</strong><p>Снимаю семьи и маленький бизнес. Тёплые кадры без постановки.</p><div class="ph"><img src="star.png" alt=""></div><span class="cta">Написать</span><div class="sv"><b>Услуги</b><span>Семейная съёмка <em>от 8 000 ₽</em></span><span>Съёмка для бизнеса <em>от 12 000 ₽</em></span></div><div class="wk"><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</div>
+<p class="wrap fog" style="font-size:13px;margin-top:14px">Сайт в телефоне — пример для понимания, имя и город выдуманы.</p>
+</section>
+
+<section class="band" style="background:#0e0f11;border-block:1px solid var(--line)"><div class="wrap">
+  <span class="dl">Бонусы при оплате до 31 декабря</span>
+  <h2>Три подарка от Лилии</h2>
+  <div class="bonus">
+    <div><img src="star.png" alt=""><b>3 стиля сайта Лилии</b><span>Готовые стили с образцами и запросами. Остаются у тебя навсегда, можно делать в них новые сайты.</span></div>
+    <div><img src="star.png" alt=""><b>Анимации без кода</b><span>Готовые запросы, чтобы сайт двигался: появление, плавный скролл, живой первый экран.</span></div>
+    <div><img src="star.png" alt=""><b>Чек-лист «Сайт готов»</b><span>Что проверить перед тем, как отправить ссылку: телефон, кнопки, тексты, скорость.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="bilet"><div class="wrap">
+  <h2>Твой пропуск на смену</h2>
+  <div class="tickets">
+    <div class="tk">
+      <div class="main">
+        <small>Пробная смена · поезд «Пуля»</small>
+        <h3>Участие</h3>
+        <div class="route">Диван<i></i>Зал движения</div>
+        <ul><li>3 живых вечера с Лилией</li><li>Чат участников</li><li>Записи эфиров на 14 дней</li><li>Разбор работ на финальном эфире</li><li>Бонусы при оплате до 31.12</li></ul>
+      </div>
+      <div class="stub"><span class="seat">Место<br>Стажёр</span><div><div class="price">[цена] ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
+    </div>
+    <div class="tk dark">
+      <div class="main">
+        <small>Пробная смена · поезд «Пуля»</small>
+        <h3>Расширенный</h3>
+        <div class="route">Диван<i></i>Зал движения</div>
+        <ul><li>Всё из «Участия»</li><li>Личный видеоразбор сайта от Лилии, 10 минут</li><li>Записи эфиров на 3 месяца</li><li>Чат с вопросами ещё 2 недели</li></ul>
+      </div>
+      <div class="stub"><span class="seat">Место<br>Первый ряд</span><div><div class="price">5 990 ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
+    </div>
+  </div>
+  <p class="pay">Оплата картой или через СБП в сервисе Robokassa. Чек приходит на почту. До первого эфира можно вернуть 100% оплаты. Нажимая «Оплатить», ты принимаешь <a href="#oferta" style="color:inherit">оферту</a> и даёшь <a href="#soglasie" style="color:inherit">согласие на обработку данных</a>.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Вопросы</h2>
+  <div class="faq">
+    <details><summary>Я вообще ничего не умею. Справлюсь?</summary><p>Да, интенсив сделан для новичков. Ты пишешь обычными словами, а мы даём готовые тексты-запросы, где нужно вписать только своё.</p></details>
+    <details><summary>Что нужно, чтобы участвовать?</summary><p>Компьютер или ноутбук, интернет и 1,5 часа в каждый из трёх вечеров. Какими нейросетями пользоваться, покажем на первом эфире.</p></details>
+    <details><summary>А если пропущу эфир?</summary><p>Будет запись. В «Участии» записи доступны 14 дней, в «Расширенном» 3 месяца.</p></details>
+    <details><summary>Чем интенсив отличается от большого курса?</summary><p>На интенсиве ты делаешь одну визитку для себя по готовому набору. На курсе учишься делать сайты для любых заказчиков, собираешь портфолио и разбираешься, где найти клиентов и сколько брать.</p></details>
+    <details><summary>Можно вернуть деньги?</summary><p>До первого эфира возвращаем 100%. После начала — за встречи, которые ещё не прошли. Подробно в <a href="#vozvrat" style="color:inherit">оферте</a>.</p></details>
+  </div>
+</div></section>
+
+<section class="band legal" id="rekvizity"><div class="wrap">
+  <h2>Исполнитель и документы</h2>
+  <dl class="req">
+    <dt>Исполнитель</dt><dd>Александрова Лилия Сергеевна</dd>
+    <dt>Статус</dt><dd>Плательщик налога на профессиональный доход (самозанятая)</dd>
+    <dt>ИНН</dt><dd>650403578868</dd>
+    <dt>Почта</dt><dd>[почта]</dd>
+    <dt>Telegram</dt><dd>[@ник]</dd>
+    <dt>Услуга</dt><dd>Информационно-консультационные услуги: онлайн-интенсив «Мам, я делаю сайты», цена [цена] ₽ / 5 990 ₽</dd>
+    <dt>Портфолио</dt><dd><a href="https://lilia.hisscreative.com/" style="color:inherit">lilia.hisscreative.com</a></dd>
+  </dl>
+  <div class="docs">
+<details id="oferta">
+<summary>Публичная оферта на участие в онлайн-интенсиве</summary>
+<div class="doc">
+<p>г. [город], редакция от [дата]</p>
+<h3>1. Кто и что предлагает</h3>
+<p>1.1. Александрова Лилия Сергеевна, плательщик налога на профессиональный доход (самозанятая), ИНН 650403578868 (далее — Исполнитель), предлагает любому дееспособному лицу (далее — Заказчик) заключить договор об оказании информационно-консультационных услуг на условиях этой оферты.</p>
+<p>1.2. Оферта размещена на странице https://lilia.hisscreative.com/intensiv/. Оплата участия означает полное и безоговорочное согласие с офертой (ст. 438 ГК РФ). Договор считается заключённым с момента поступления оплаты.</p>
+<h3>2. Услуга</h3>
+<p>2.1. Исполнитель проводит онлайн-интенсив «Мам, я делаю сайты»: 3 живые онлайн-встречи по дизайну сайтов с использованием нейросетей, а также доступ к чату участников и материалам интенсива.</p>
+<p>2.2. Даты встреч: [даты]. Площадка: [Telegram / Zoom]. Ссылки на встречи и чат Заказчик получает в Telegram после оплаты.</p>
+<p>2.3. Услуга не является образовательной программой. По итогам документ об образовании не выдаётся. Исполнитель может выдать сертификат об участии, который не является документом об образовании.</p>
+<p>2.4. Исполнитель делится своим опытом и не гарантирует конкретный финансовый или иной результат: он зависит от действий самого Заказчика.</p>
+<h3>3. Цена и оплата</h3>
+<p>3.1. Цена участия указана на этой странице на дату оплаты. Цена может меняться по датам. Изменение не касается уже оплативших.</p>
+<p>3.2. Оплата производится через сервис Robokassa банковской картой или через СБП. Данные карты Исполнитель не получает и не хранит.</p>
+<p>3.3. После оплаты Исполнитель формирует электронный чек в приложении «Мой налог» и направляет его Заказчику.</p>
+<h3>4. Права и обязанности</h3>
+<p>4.1. Исполнитель обязуется провести встречи в объявленные даты, а при переносе встречи сообщить об этом не позднее чем за 24 часа.</p>
+<p>4.2. Заказчик обязуется не передавать ссылки на встречи и чат третьим лицам и соблюдать правила общения в чате.</p>
+<p>4.3. Исполнитель вправе удалить из чата Заказчика за оскорбления, спам и распространение материалов. Деньги в этом случае не возвращаются.</p>
+<h3>5. Материалы</h3>
+<p>5.1. Записи встреч, файлы, шаблоны и тексты интенсива принадлежат Исполнителю. Заказчик может использовать их только для себя. Пересылать, продавать, публиковать и выкладывать их в открытый доступ запрещено.</p>
+<p>5.2. Сайты и работы, которые Заказчик сделал сам во время интенсива, принадлежат Заказчику.</p>
+<p>5.3. Каждый Заказчик получает личный номер. Он виден и скрыт на видео и в файлах, чтобы найти источник утечки. Заказчик не может передавать свой доступ другим людям, а вход одновременно возможен не больше чем с двух устройств.</p>
+<p>5.4. Если Заказчик передал, продал или выложил материалы или свой доступ, Исполнитель отключает доступ без возврата денег. Заказчик платит штраф в размере, в 10 (десять) раз превышающем стоимость оплаченного им тарифа, за каждый такой случай в течение 10 дней после претензии. Штраф не отменяет права Исполнителя требовать компенсацию по статье 1301 ГК РФ.</p>
+<h3 id="vozvrat">6. Возврат денег</h3>
+<p>6.1. До начала первой встречи Заказчик может отказаться от участия и получить 100% оплаты.</p>
+<p>6.2. После начала интенсива Заказчик может отказаться от участия. Исполнитель возвращает оплату за встречи, которые ещё не прошли, за вычетом фактически понесённых расходов (ст. 32 Закона «О защите прав потребителей», ст. 782 ГК РФ).</p>
+<p>6.3. Для возврата нужно написать на [почта] с указанием имени, даты оплаты и причины. Деньги возвращаются тем же способом, которым они были оплачены, в течение 10 дней. Чек на сумму возврата аннулируется в «Мой налог».</p>
+<h3>7. Ответственность и споры</h3>
+<p>7.1. Исполнитель не отвечает за сбои связи и работу Telegram, Zoom и сервисов оплаты. Встречу, сорванную по вине Исполнителя, он проводит в другой день.</p>
+<p>7.2. Споры стороны сначала решают перепиской. Срок ответа на претензию — 10 дней. Если договориться не удалось, спор решается в суде по законодательству РФ.</p>
+<h3>8. Реквизиты Исполнителя</h3>
+<p>Александрова Лилия Сергеевна, самозанятая, ИНН 650403578868. Почта: [почта]. Telegram: [@ник].</p>
+</div>
+</details>
+
+<details id="politika">
+<summary>Политика обработки персональных данных</summary>
+<div class="doc">
+<p>редакция от [дата]</p>
+<p><b>1. Кто обрабатывает данные.</b> Оператор — Александрова Лилия Сергеевна, самозанятая, ИНН 650403578868 (далее — Оператор). Политика действует по Федеральному закону № 152-ФЗ «О персональных данных».</p>
+<p><b>2. Какие данные.</b> Имя, ник в Telegram и Instagram, адрес почты, телефон (если указан), сведения об оплате: сумма, дата, способ. Для защиты материалов курса от незаконного распространения: личный номер ученика, город по IP-адресу, тип устройства и время входа на площадку. Номер и данные карты Оператор не получает: их обрабатывает платёжный сервис Robokassa.</p>
+<p><b>3. Зачем.</b> Чтобы заключить и выполнить договор по оферте: принять оплату, выдать чек, дать доступ к встречам и чату, ответить на вопросы и вернуть деньги. Рассылки с предложениями — только с отдельного согласия, от них можно отписаться в любой момент.</p>
+<p><b>4. Кому передаются.</b> Платёжному сервису Robokassa — для приёма оплаты. ФНС через приложение «Мой налог» — для чека. Другим лицам данные не передаются, кроме случаев, предусмотренных законом.</p>
+<p><b>5. Где и сколько хранятся.</b> Данные граждан РФ, полученные при оплате (имя, почта, телефон, сведения об оплате), записываются и хранятся в базах на территории России: в кабинете платёжного сервиса Robokassa и у Оператора. Telegram используется только как канал связи: через него Заказчик получает ссылки на встречи и чат. Данные хранятся до окончания интенсива и расчётов, затем 3 года для ответа на претензии, после чего удаляются.</p>
+<p><b>6. Права человека.</b> Узнать, какие данные о нём хранятся, исправить их, отозвать согласие и потребовать удаления. Для этого нужно написать на [почта]. Ответ — в течение 10 рабочих дней.</p>
+<p><b>7. Защита.</b> Доступ к данным есть только у Оператора. Аккаунты защищены паролями и двухфакторной проверкой.</p>
+<p><b>8. Изменения.</b> Новая редакция действует с момента публикации на https://lilia.hisscreative.com/intensiv/.</p>
+</div>
+</details>
+
+<details id="soglasie">
+<summary>Согласие на обработку персональных данных</summary>
+<div class="doc">
+<p>редакция от [дата]</p>
+<p>Я, отмечая галочку на странице оплаты, свободно, своей волей и в своём интересе даю согласие Александровой Лилии Сергеевне, самозанятой, ИНН 650403578868, почта [почта] (далее — Оператор), на обработку моих персональных данных на следующих условиях.</p>
+<p>1. <b>Цель:</b> заключение и исполнение договора по публичной оферте на участие в онлайн-интенсиве: приём оплаты, выдача чека, доступ к встречам и чату, ответы на обращения, возврат денег.</p>
+<p>2. <b>Данные:</b> имя, ник в Telegram и Instagram, адрес почты, телефон (если указан), сведения об оплате (сумма, дата, способ).</p>
+<p>3. <b>Действия:</b> сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (предоставление), удаление, уничтожение. Обработка смешанная: вручную и с помощью компьютера, с передачей по интернету.</p>
+<p>4. <b>Кому передаются:</b> платёжному сервису Robokassa — для приёма оплаты; ФНС России через приложение «Мой налог» — для чека.</p>
+<p>5. <b>Срок:</b> до окончания интенсива и расчётов, затем 3 года для ответа на претензии.</p>
+<p>6. <b>Отзыв:</b> я могу отозвать согласие письмом на [почта]. Оператор прекращает обработку и удаляет данные в течение 10 рабочих дней, кроме данных, которые нужно хранить по закону.</p>
+<p>Порядок обработки описан в <a href="#politika" style="color:inherit">Политике обработки персональных данных</a>.</p>
+</div>
+</details>
+  </div>
+</div></section>
+
+<footer>
+  <span class="s"><img src="star.png" alt="">HISS STUDIO</span>
+  <span>Александрова Лилия Сергеевна · самозанятая · ИНН 650403578868 · [почта] · <a href="#oferta">Оферта</a> · <a href="#politika">Политика данных</a> · <a href="#soglasie">Согласие</a></span>
+</footer>
+
+<script>
+{
+const pad=(t)=>t.split('').map(c=>c===' '?'<i class="sp"></i>':`<i>${c}</i>`).join('');
+document.querySelectorAll('.flap').forEach(f=>{f.innerHTML=pad(f.dataset.t)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const f=e.target;[...f.children].forEach((c,i)=>c.style.animationDelay=(i*60)+'ms');f.classList.add('go');io.unobserve(f)}),{threshold:.6});
+document.querySelectorAll('.flap').forEach(f=>io.observe(f));
+const openHash=()=>{const h=location.hash.slice(1);if(!h)return;const el=document.getElementById(h);if(!el)return;const d=el.tagName==='DETAILS'?el:el.closest('details');if(d){d.open=true;el.scrollIntoView()}};
+addEventListener('hashchange',openHash);openHash();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(openHash,0)));
+}
+</script>
+</body>
+</html>
