@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мам, я делаю сайты · Интенсив HISS Studio</title>
+<meta name="claude:search" content="Продающая страница онлайн-интенсива «Мам, я делаю сайты» студии HISS: первый экран с видео хромовых лилий под стеклянной плашкой, показ «пишешь словами — нейросеть собирает сайт» на живой визитке Лилии, плюсы, игра ««Начало»» в стеклянном здании с рубинами, программа по вечерам на табло, что входит, бонусы, посадочные талоны с оплатой через Робокассу, оферта и реквизиты.">
+<meta name="description" content="«Начало» в студии HISS: 3 живых вечера, и у тебя свой сайт-визитка. Без опыта и без программирования.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0A0A0B;--graph:#1E2024;--fog:#8E949B;--veil:#EEEDEA;--ruby:#5E0B1F;--ruby2:#8a1a33;--line:#2a2c31}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--veil);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;background:radial-gradient(1200px 700px at 85% 8%,rgba(238,237,234,.06),transparent 60%),var(--night)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:#5E0B1F;color:#fff}
+img,video{max-width:100%;display:block}
+a{text-underline-offset:3px}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,54px);margin-bottom:20px}
+h3{font-size:18px;font-weight:600;line-height:1.25;letter-spacing:0}
+p{margin:0 0 12px}
+.band{padding:clamp(64px,9vw,128px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#cfcfd2;max-width:40em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;background:var(--ruby);border:1px solid var(--ruby2);color:#fff;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#6e0f26;transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.22)}
+.btn[aria-disabled=true]{cursor:default}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 80px -30px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+.gem{width:22px;height:auto;display:inline-block;vertical-align:-4px}
+
+/* 1. первый экран */
+.hero{position:relative;min-height:min(100svh,940px);overflow:hidden;display:grid;align-items:center;border-bottom:1px solid var(--line)}
+.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.9) 0%,rgba(10,10,11,.55) 38%,rgba(10,10,11,0) 65%),linear-gradient(0deg,var(--night) 0%,transparent 26%),linear-gradient(180deg,rgba(10,10,11,.6),transparent 18%)}
+.sign{position:absolute;z-index:3;left:max(5vw,18px);top:26px;display:flex;align-items:center;gap:10px;font:600 13px Unbounded,sans-serif;letter-spacing:.02em}
+.sign img{width:26px}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:110px max(5vw,18px) 90px;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:30px;align-items:center}
+.hcard{border-radius:30px;padding:clamp(26px,3.4vw,44px)}
+.hcard .over{font:500 14px Unbounded,sans-serif;color:#d6d5d2;margin-bottom:14px}
+.hcard h1{font-size:clamp(40px,6vw,78px);max-width:9em}
+.hcard .sub{font-size:clamp(17px,1.8vw,20px);margin:20px 0 28px;color:#e2e1de;max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.chips{justify-self:end;align-self:end;display:grid;gap:12px;width:min(300px,100%)}
+.chip{border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;animation:float 7s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:-2.3s;margin-right:34px}.chip:nth-child(3){animation-delay:-4.6s}
+.chip b{display:block;font:600 14px/1.25 Unbounded,sans-serif}
+.chip span{font-size:13px;color:#c9c9cc}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(0,0,0,.35);font:800 18px Unbounded,sans-serif;overflow:hidden}
+.ico img{width:30px}
+.ico.pic{background:url(pulya.jpg) 50% 52%/150px auto}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* 2. как это работает */
+.how{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:40px}
+.chat{border-radius:22px;padding:0;overflow:hidden;background:#151618!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;isolation:isolate}
+.phone{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#121315!important;isolation:isolate}
+.phone video{transform:translateZ(0)}
+.chat .top{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--fog)}
+.chat .top i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.chat .top span{margin-left:10px}
+.chat .body{padding:22px 20px 20px;display:grid;gap:14px;min-height:300px;align-content:start}
+.msg{max-width:92%;padding:14px 16px;border-radius:16px 16px 4px 16px;background:rgba(238,237,234,.92);color:#151517;justify-self:end;font-size:16px;line-height:1.5;min-height:1.5em}
+.msg .cur{display:inline-block;width:2px;height:1.05em;background:#151517;vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ans{justify-self:start;max-width:86%;padding:14px 16px;border-radius:16px 16px 16px 4px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);font-size:15.5px;color:#d9d8d5;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.ans.on{opacity:1;transform:none}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a1a33,#eeedea);transition:width 2.2s cubic-bezier(.4,0,.2,1)}
+.ans.on .bar i{width:100%}
+.input{margin:0 20px 20px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);color:var(--fog);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.input b{width:30px;height:30px;border-radius:9px;background:var(--ruby);display:grid;place-items:center;color:#fff;font-size:15px}
+.phone{justify-self:center;width:min(300px,74vw);border-radius:40px;padding:10px;position:relative}
+.phone video{width:100%;aspect-ratio:390/664;object-fit:cover;border-radius:31px;background:#000}
+.phone.on video{opacity:1;filter:none}
+.phone figcaption{text-align:center;font-size:13.5px;color:var(--fog);margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;border-top:1px solid var(--line);padding-top:26px}
+.steps b{display:block;font:600 19px/1.25 Unbounded,sans-serif;margin-bottom:6px}
+.steps span{color:#c4c4c8;font-size:15.5px}
+
+/* 3. плюсы */
+.plus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);margin-top:36px}
+.plus div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;padding:22px 0;border-top:1px solid var(--line)}
+.plus img{width:30px;margin-top:0;grid-row:span 2;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.plus div:hover img{transform:rotate(-12deg) scale(1.15)}
+.plus b{font:600 clamp(18px,1.7vw,21px)/1.25 Unbounded,sans-serif}
+.plus span{color:#c4c4c8;font-size:15.5px}
+
+/* 4. игра */
+.game{background:linear-gradient(180deg,#0A0A0B 0,#3a3b3e 45px,#9a9b9e 100px,#dcdcda 150px,#F2F2F0 190px,#F2F2F0 calc(100% - 190px),#dcdcda calc(100% - 150px),#9a9b9e calc(100% - 100px),#3a3b3e calc(100% - 45px),#0A0A0B 100%);color:#141416;position:relative;overflow:hidden;padding-top:clamp(130px,12vw,170px)!important;padding-bottom:clamp(130px,12vw,170px)!important}
+.game h2{color:#0c0c0e}
+.game .lead{color:#3c3d42}
+.gwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.tower{position:relative;max-width:440px;justify-self:center;width:100%}
+.tower img.b{mix-blend-mode:multiply;width:100%}
+.fl{position:absolute;left:58%;display:flex;align-items:center;gap:10px;white-space:nowrap;padding:9px 14px 9px 10px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(0,0,0,.08);box-shadow:0 12px 30px -12px rgba(0,0,0,.35),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 13px Unbounded,sans-serif;color:#141416;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.fl i{width:22px;height:22px;border-radius:50%;background:#d9d9d6;display:grid;place-items:center;transition:background .4s}
+.fl i img{width:16px;opacity:0;transform:scale(.4);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.fl.on{transform:translateX(-6px)}
+.fl.on i{background:#141416}.fl.on i img{opacity:1;transform:none}
+.fl small{display:block;font:400 12px Manrope,sans-serif;color:#55565b}
+.fl1{top:76%}.fl2{top:52%}.fl3{top:28%}.fl4{top:3%;left:62%}
+.rules{display:grid;gap:0;margin:26px 0}
+.rules div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid rgba(0,0,0,.1)}
+.rules b{font:600 15px/1.3 Unbounded,sans-serif}
+.rules span{color:#3c3d42;font-size:15.5px}
+.host{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.07)}
+.host>img{width:96px;height:120px;object-fit:cover;object-position:50% 12%;border-radius:12px}
+.host span{font-size:15px;color:#3c3d42}
+.host b{display:block;font:600 15px Unbounded,sans-serif;color:#141416;margin-bottom:4px}
+.gems{display:flex;gap:8px;margin-top:6px}
+.gems i{width:34px;height:34px;border-radius:10px;background:#e2e2df;display:grid;place-items:center}
+.gems i img{width:24px;opacity:.15;filter:grayscale(1);transition:opacity .5s,filter .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.gems i.on img{opacity:1;filter:none;transform:scale(1.1)}
+
+/* 5. программа */
+.prog{position:relative;overflow:hidden}
+.prog video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;filter:blur(2px) saturate(.6)}
+.prog::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),rgba(10,10,11,.45) 30%,rgba(10,10,11,.55) 70%,var(--night))}
+.prog .wrap{position:relative}
+.board{background:rgba(6,6,7,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:clamp(14px,2.4vw,26px) clamp(14px,2.4vw,26px) clamp(14px,2.4vw,26px) clamp(38px,4.4vw,56px);position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 70px -30px #000;margin-top:30px}
+.bhead{display:flex;justify-content:space-between;gap:12px;padding:0 4px 14px;border-bottom:1px solid rgba(255,255,255,.08);font:600 13px Unbounded,sans-serif;color:var(--fog)}
+.bhead b{color:var(--veil)}
+.row{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:22px;padding:24px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.row:last-child{border-bottom:0}
+.flap{display:flex;gap:3px;flex-wrap:nowrap;align-self:start}
+.flap i{font:800 clamp(15px,1.8vw,20px)/1 Unbounded,sans-serif;font-style:normal;color:#f1f0ec;background:linear-gradient(180deg,#25272c 0 49%,#141518 51% 100%);border-radius:4px;width:1.35em;height:1.75em;display:grid;place-items:center;position:relative;box-shadow:0 1px 0 #000}
+.flap i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#050506}
+.flap i.sp{background:none;box-shadow:none;width:.5em}.flap i.sp::after{display:none}
+.flap.go i{animation:flip .5s cubic-bezier(.3,.7,.4,1) both}
+@keyframes flip{0%{transform:rotateX(90deg);opacity:.2}100%{transform:none;opacity:1}}
+.rowt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:12px}
+.rowt b{font:600 clamp(18px,2vw,23px)/1.2 Unbounded,sans-serif}
+.rowt em{font-style:normal;font-size:14px;color:var(--fog)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cols h4{margin:0 0 8px;font:600 12.5px Unbounded,sans-serif;color:var(--fog);letter-spacing:.03em}
+.cols ul{margin:0;padding-left:18px;color:#d6d5d2;font-size:15.5px}
+.cols li{margin-bottom:5px}
+.cols li::marker{color:#8a1a33}
+.trk{position:absolute;left:clamp(14px,1.8vw,24px);top:62px;bottom:26px;width:2px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.25) 0 6px,transparent 6px 12px)}
+.trk b{position:absolute;left:50%;top:var(--p,0%);width:14px;height:30px;margin:-15px 0 0 -7px;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#6c6f75,#f2f2f0 45%,#8a8d92);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 6px 18px rgba(176,33,63,.55)}
+.trk b::after{content:"";position:absolute;left:3px;right:3px;bottom:-2px;height:7px;border-radius:0 0 4px 4px;background:#8a1a33}
+.evening{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.evening div{border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
+.evening b{font:800 28px Unbounded,sans-serif;display:block}
+.evening span{color:#c4c4c8;font-size:15.5px}
+
+/* 6. что входит */
+.inc{border-radius:26px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:30px}
+.inc li{list-style:none;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px}
+.inc ul{margin:0;padding:0}
+.inc li svg{width:22px;height:22px;margin-top:2px}
+.inc li b{font-weight:700}
+.inc li span{color:#c4c4c8}
+
+/* 7. кто ведёт */
+.author h2{font-size:clamp(28px,3.4vw,44px)}
+.author{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.browser{border-radius:18px;overflow:hidden}
+.browser .top{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px;color:var(--fog)}
+.browser .top i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.browser .top span{margin-left:10px}
+.browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.browser:hover img{transform:scale(1.025)}
+.cap{margin-top:12px;font-size:13.5px;color:var(--fog)}
+
+/* бонусы */
+.bonus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bonus div{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:24px 20px 22px;overflow:hidden}
+.bonus div img{width:34px;margin-bottom:14px}
+.bonus b{display:block;font:600 18px/1.25 Unbounded,sans-serif;margin-bottom:8px}
+.bonus span{color:#c9c9cc;font-size:15.5px}
+.dl{display:inline-block;margin-bottom:18px;font:600 13px Unbounded,sans-serif;padding:7px 12px;border-radius:8px;background:var(--ruby);color:#fff}
+
+/* талоны */
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px;background:#eeedea;color:#141416;border-radius:18px;overflow:hidden}
+.tk.dark{background:#1b1c20;color:var(--veil);border:1px solid #34363c}
+.tk .main{padding:24px 22px}
+.tk .stub{border-left:2px dashed rgba(0,0,0,.25);padding:24px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.tk.dark .stub{border-left-color:rgba(255,255,255,.18)}
+.tk::before,.tk::after{content:"";position:absolute;right:179px;width:22px;height:22px;border-radius:50%;background:var(--night)}
+.tk::before{top:-11px}.tk::after{bottom:-11px}
+.tk small{display:block;font-size:12px;opacity:.6;margin-bottom:2px}
+.tk h3{font-size:20px;margin-bottom:14px}
+.tk .route{display:flex;align-items:center;gap:10px;font:600 14px Unbounded,sans-serif;margin-bottom:16px}
+.tk .route i{flex:1;height:2px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 11px);opacity:.4}
+.tk ul{margin:0;padding-left:18px;font-size:15px}
+.tk li{margin-bottom:4px}
+.tk .price{font:800 28px/1 Unbounded,sans-serif;white-space:nowrap}
+.tk .btn{min-height:46px;padding:0 18px;font-size:15px;margin-top:14px}
+.tk .seat{font:600 12px Unbounded,sans-serif;opacity:.7}
+.pay{margin-top:16px;color:var(--fog);font-size:14.5px}
+
+/* вопросы */
+.faq{display:grid;gap:10px}
+details{background:var(--graph);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--fog);flex:none}
+details[open] summary::after{content:"–"}
+details>div,details>p{padding:0 0 18px;color:#d0d0d3;font-size:15.5px}
+summary:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+
+/* реквизиты */
+.legal{background:#0e0e10;border-top:1px solid var(--line)}
+.legal h2{font-size:clamp(22px,2.6vw,28px)}
+.req{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 16px;font-size:15.5px;margin-bottom:22px}
+.req dt{color:var(--fog)}.req dd{margin:0}
+.docs{display:grid;gap:10px}
+.docs .doc{font-size:14.5px;color:#cfcfd2}
+.docs .doc p{margin:0 0 9px}
+.docs .doc h3{font-size:15px;margin:16px 0 6px}
+footer{padding:26px max(5vw,18px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--fog);font-size:13.5px;border-top:1px solid var(--line)}
+footer a{color:var(--fog)}
+footer .s{display:flex;align-items:center;gap:8px;font:600 12px Unbounded,sans-serif;color:var(--veil)}
+footer .s img{width:18px}
+
+@media(max-width:960px){.hero .in{grid-template-columns:minmax(0,1fr)}.chips{justify-self:start;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.chip:nth-child(2){margin:0}.how,.gwrap,.author{grid-template-columns:minmax(0,1fr)}.bonus,.tickets{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:640px){.hero{min-height:0;display:block}.hero video.bg{position:relative;height:58svh;object-position:50% 70%}.hero::after{background:linear-gradient(0deg,var(--night) 38%,rgba(10,10,11,0) 58%),linear-gradient(180deg,rgba(10,10,11,.55),transparent 16%)}.hero .in{margin-top:-26svh;padding:0 14px 56px}.hcard{border-radius:24px}.chips{grid-template-columns:minmax(0,1fr)}.chip{animation:none}.steps,.plus,.cols,.inc,.evening{grid-template-columns:minmax(0,1fr)}.rules div{grid-template-columns:minmax(0,1fr);gap:4px}.tower{width:58%;justify-self:start}.fl{font-size:11px;left:66%;padding:6px 10px 6px 7px}.fl i{width:18px;height:18px}.fl i img{width:13px}.bhead span:last-child{display:none}.board{padding-left:34px}.fl small{display:none}.tk{grid-template-columns:minmax(0,1fr)}.tk .stub{border-left:0;border-top:2px dashed rgba(0,0,0,.25)}.tk.dark .stub{border-top-color:rgba(255,255,255,.18)}.tk::before,.tk::after{display:none}.req{grid-template-columns:minmax(0,1fr)}.req dt{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.chip,.msg .cur{animation:none}.flap.go i{animation:none}html{scroll-behavior:auto}.phone video{opacity:1;filter:none}}
+
+/* ===== v4 ===== */
+/* хромовая окантовка: настоящая текстура хрома в рамке */
+.glass,.chrome{position:relative}
+.glass::after,.chrome::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:url(m/chrome.jpg) 0 0/220px 100% repeat,linear-gradient(#fff,#fff);background-blend-mode:normal;-webkit-mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);-webkit-mask-clip:content-box,border-box;-webkit-mask-origin:content-box,border-box;-webkit-mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);mask-clip:content-box,border-box;mask-origin:content-box,border-box;mask-repeat:no-repeat;mask-composite:exclude;box-sizing:border-box;pointer-events:none;opacity:.85}
+.glass{border-color:transparent}
+/* кнопки с бликом */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 4.5s cubic-bezier(.4,0,.2,1) infinite;z-index:-1}
+.btn.ghost::before{background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent)}
+.btn:hover::before{animation-duration:1.2s}
+@keyframes shine{0%,62%{left:-60%}100%{left:130%}}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 30px -12px rgba(94,11,31,.9)}
+/* логотип */
+.logo{position:absolute;z-index:4;left:max(5vw,18px);top:20px;display:flex;align-items:center;gap:14px}
+.logo img{width:124px;height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+/* первый экран с поездом */
+.hero.train{background:radial-gradient(900px 600px at 70% 30%,rgba(238,237,234,.07),transparent 60%),var(--night)}
+.hero.train::after{display:none}
+.hero .art{position:absolute;top:0;right:0;bottom:0;width:min(50vw,680px);overflow:hidden}
+.hero .art img{width:100%;height:100%;object-fit:cover;object-position:40% 55%;animation:drift 18s ease-in-out infinite alternate}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 0%,rgba(10,10,11,.4) 30%,transparent 55%),linear-gradient(0deg,var(--night) 0%,transparent 22%),linear-gradient(180deg,rgba(10,10,11,.5),transparent 18%)}
+@keyframes drift{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.06) translateY(-1.5%)}}
+.chip b{color:#fff}.chip span{color:#e4e3e0}
+.chip{background:linear-gradient(150deg,rgba(20,20,22,.72),rgba(20,20,22,.55))}
+/* чат: сборка по шагам */
+.build{display:grid;gap:8px;margin-top:10px}
+.build span{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#9a9ca1;transition:color .3s}
+.build span i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;flex:none;transition:background .3s,border-color .3s}
+.build span i img{width:20px;opacity:0;transform:scale(.3);transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.build span.ok{color:#eeedea}.build span.ok i{border-color:transparent}.build span.ok i img{opacity:1;transform:none}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.mini b{aspect-ratio:3/4;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);overflow:hidden;position:relative}
+.mini b::after{content:"";position:absolute;inset:0;background:var(--bg) center/cover;opacity:0;transform:scale(1.15);transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.mini b.ok::after{opacity:1;transform:none}
+/* игра: маршрут */
+.route2{position:relative;margin:40px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.8fr);gap:20px;align-items:end}
+.stop{text-align:center}
+.stop img{margin:0 auto;mix-blend-mode:multiply}
+.stop b{display:block;font:600 15px Unbounded,sans-serif;margin-top:10px;color:#141416}
+.stop span{font-size:14px;color:#4a4b50}
+.rail2{grid-column:1/-1;height:8px;border-radius:4px;background:linear-gradient(180deg,#c9cacc,#8d8f93 50%,#d8d9db);position:relative;margin-top:-6px}
+.trainbox{position:relative;height:120px;overflow:visible}
+.trainbox img{position:absolute;bottom:0;left:0;width:min(560px,100%);max-width:none;mix-blend-mode:multiply;transform:translateX(var(--tx,-40%));transition:transform .1s linear}
+.passes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.pass{border-radius:18px;padding:18px 16px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.07);box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+.pass .g{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#e6e6e3;margin-bottom:12px;transition:background .4s}
+.pass .g img{width:40px;filter:grayscale(1) brightness(1.3);opacity:.45;transition:filter .5s,opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pass.on .g{background:#141416}.pass.on .g img{filter:none;opacity:1;transform:scale(1.05)}
+.pass b{display:block;font:600 15px/1.25 Unbounded,sans-serif;color:#141416;margin-bottom:4px}
+.pass span{font-size:14px;color:#4a4b50}
+.pass.last{background:#141416;color:#eeedea}.pass.last b{color:#fff}.pass.last span{color:#c9c9cc}.pass.last .g{background:rgba(255,255,255,.1)}
+.why{margin-top:14px;font-size:16px;color:#2c2d31;max-width:46em}
+/* фото */
+.me{border-radius:24px;overflow:hidden;padding:8px}
+.me img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:18px}
+@media(max-width:960px){.hero .art{position:relative;width:100%;height:62svh}.hero.train{display:block}.hero .in{margin-top:-24svh}.route2{grid-template-columns:minmax(0,1fr)}.passes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.logo img{width:78px}.passes{grid-template-columns:minmax(0,1fr)}.trainbox{height:70px}.hero .in{padding-top:0}}
+.btn.glow{background:linear-gradient(180deg,#9a1834 0,#6e0f26 55%,#5E0B1F 100%);border-color:#b8304e;font-size:17px;padding:0 32px;min-height:56px;animation:glow 2.6s ease-in-out infinite}
+.btn.glow:hover{background:linear-gradient(180deg,#ad1f3d 0,#7a1129 60%,#5E0B1F 100%)}
+@keyframes glow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -8px rgba(190,30,60,.75),0 26px 60px -14px rgba(160,20,50,.6)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px -6px rgba(220,45,80,.95),0 34px 80px -10px rgba(180,25,60,.85)}}
+@media(prefers-reduced-motion:reduce){.btn.glow{animation:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px -8px rgba(200,35,70,.85)}}
+@media(prefers-reduced-motion:reduce){.btn::before,.hero .art img{animation:none}}
+
+.rowd{margin:0;color:#d6d5d2;font-size:16.5px;max-width:60ch}
+.cta-line{margin:-6px 0 22px;font-size:16px;color:#eeedea}.cta-line b{color:#fff;background:linear-gradient(transparent 62%,rgba(160,25,55,.75) 62%)}
+.tbon{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#5E0B1F,#2a0610);color:#fff;box-shadow:0 12px 30px -14px rgba(160,20,50,.8)}
+.tbon img{width:38px;height:38px;object-fit:contain;flex:none}
+.tbon span{font-size:14.5px;line-height:1.35;color:#f1e9eb}.tbon b{display:block;font:600 13px Unbounded,sans-serif;letter-spacing:.02em;color:#fff;margin-bottom:2px}
+.hcard{position:relative}
+.seal{position:absolute;top:-58px;right:-58px;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-decoration:none;z-index:5;background:radial-gradient(circle at 35% 28%,#a51d3c,#5E0B1F 55%,#2a0610);box-shadow:0 0 0 3px #0b0b0c,0 0 0 5px transparent,0 18px 40px -10px rgba(170,25,55,.8),inset 0 2px 0 rgba(255,255,255,.3);transform:rotate(-8deg);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.seal::before{content:"";position:absolute;inset:-5px;border-radius:50%;padding:4px;background:url(m/chrome.jpg) 0 0/160px 100%;-webkit-mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);-webkit-mask-clip:content-box,border-box;-webkit-mask-origin:content-box,border-box;-webkit-mask-repeat:no-repeat;-webkit-mask-composite:xor;mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000);mask-clip:content-box,border-box;mask-origin:content-box,border-box;mask-repeat:no-repeat;mask-composite:exclude;box-sizing:border-box}
+.seal:hover{transform:rotate(0) scale(1.05)}
+.seal .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.seal .ring text{font:700 13.5px Unbounded,sans-serif;letter-spacing:.06em;fill:#f3e9eb}
+.seal .core{position:relative;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#2b2c30,#0b0b0c);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.5);line-height:1}
+.seal .core b{font:800 34px Unbounded,sans-serif;color:#fff}
+.seal .core small{font:600 11px Unbounded,sans-serif;color:#d8d8da;margin-top:-6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.seal .ring{animation:none}}
+@media(max-width:960px){.seal{top:-100px;right:-2px;width:112px;height:112px}.seal .ring text{font-size:15px}.seal .core{width:62px;height:62px}.seal .core b{font-size:27px}.seal .core small{font-size:9.5px}}
+@media(min-width:961px) and (max-width:1240px){.fl{left:auto;right:-4px}.fl4{left:auto;right:-4px}}
+.tk .main{display:flex;flex-direction:column}.tk .main .tbon{margin-top:auto;min-height:84px}@media(max-width:1180px) and (min-width:961px){.tk .main .tbon{min-height:138px}}.tk .main ul{margin-bottom:16px}
+.route3{margin-top:48px}
+.gwrap .passes{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.prize{margin-top:14px;border-radius:20px;padding:22px 20px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 18px 40px -22px rgba(0,0,0,.4)}
+.prize h3{font:700 clamp(19px,1.8vw,24px)/1.2 Unbounded,sans-serif;color:#141416;margin:0 0 14px}
+.pz{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:14px;background:#f2f2f0}
+.pz+.pz{margin-top:10px}
+.pz img{width:44px;height:44px;object-fit:contain}
+.pz small{display:block;font:600 12px Manrope,sans-serif;letter-spacing:.04em;color:#5E0B1F;margin-bottom:3px}
+.pz b{display:block;font:600 16px/1.3 Unbounded,sans-serif;color:#141416;margin-bottom:4px}
+.pz span{font-size:14px;color:#4a4b50}
+.pz.dk{background:#141416}.pz.dk small{color:#a9adb3}.pz.dk b{color:#fff}.pz.dk span{color:#c9c9cc}
+@media(max-width:640px){.gwrap .passes{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:960px){.gwrap .passes{grid-template-columns:repeat(2,minmax(0,1fr));margin:26px 0 30px}}
+@media(min-width:961px){.gwrap .passes{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}}
+.track3{position:relative;height:clamp(150px,18vw,230px);overflow:hidden}
+.track3 img{position:absolute;bottom:10px;mix-blend-mode:multiply;max-width:none}
+.track3 .dv{left:0;height:78%;width:auto}
+.track3 .tw{right:0;height:100%;width:auto;bottom:6px}
+.track3 .tr{left:0;height:34%;width:auto;bottom:8px;transform:translateX(var(--tx,0px));will-change:transform}
+.track3 .rl{position:absolute;left:0;right:0;bottom:2px;height:8px;border-radius:4px;background:url(m/chrome.jpg) 0 50%/300px 100% repeat-x;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.labels b{display:block;font:600 15px Unbounded,sans-serif;color:#141416}
+.labels span{font-size:14px;color:#4a4b50}
+@media(min-width:961px){.gwrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}.gwrap>div:first-child{padding-top:40px}}
+.band:has(+ .game){padding-bottom:40px}
+.game h2{font-size:clamp(30px,3.8vw,48px)}
+@media(max-width:640px){.labels{grid-template-columns:minmax(0,1fr)}.labels div{text-align:left!important}.track3{height:90px}.track3 .dv,.track3 .tw{display:none}.track3 .tr{height:44%}}
+
+.tk .price s{display:block;font:600 15px Manrope,sans-serif;opacity:.5;margin-bottom:4px;text-decoration-thickness:2px}
+.seats{display:inline-block;margin-top:8px;font:600 11.5px Unbounded,sans-serif;padding:5px 9px;border-radius:999px;background:#5E0B1F;color:#fff}
+.sale{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px;border-radius:20px;padding:18px 22px;margin:0 0 22px}
+.sale b{display:block;font:600 17px Unbounded,sans-serif}
+.sale span{color:#c9c9cc;font-size:15px}
+.cd{display:flex;gap:8px}
+.cd i{font-style:normal;display:grid;justify-items:center;min-width:62px;padding:8px 6px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);font-size:12px;color:var(--fog)}
+.cd i b{font:800 24px/1.1 Unbounded,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.cd i{min-width:0;flex:1}.cd{width:100%}}
+.later{display:block;margin-top:6px;font-size:12.5px;opacity:.65}
+</style>
+</head>
+<body>
+
+<header class="hero train">
+  <div class="art"><img src="m/pulya-hero.jpg" alt="Хромовый поезд-пуля с рубиновым носом выезжает из тоннеля к ночному городу"></div>
+  <div class="logo"><img src="m/logo.png" alt="HISS Studio"></div>
+  <div class="in">
+    <div class="hcard glass">
+      <p class="over">Онлайн-интенсив в формате игры · 4 дня</p>
+      <h1>Мам, я делаю сайты</h1>
+      <p class="sub">За 4 дня ты научишься делать продающий сайт: пишешь словами, какой сайт хочешь, а нейросеть его собирает. Это новый навык, на котором можно заработать первые деньги. Без опыта и без программирования.</p>
+      <a class="seal" href="#bonusy" aria-label="3 бонуса в подарок при оплате до 31 декабря">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#sc" textLength="486" lengthAdjust="spacing">В ПОДАРОК · ПРИ ОПЛАТЕ ДО 31 ДЕКАБРЯ ·</textPath></text></svg>
+        <span class="core"><b>3</b><small>бонуса</small></span>
+      </a>
+      <div class="acts"><a class="btn glow" href="#bilet">Взять пропуск</a><a class="btn ghost" href="#kak">Как это работает</a></div>
+    </div>
+    <div class="chips">
+      <div class="chip glass"><span class="ico pic" role="img" aria-label="Поезд-пуля"></span><div><b>Отправление</b><span>после 20 января, платформа «Диван»</span></div></div>
+      <div class="chip glass"><span class="ico">3</span><div><b>живых эфира</b><span>и свободный день, чтобы доделать сайт</span></div></div>
+      <div class="chip glass"><span class="ico"><img src="m/gem.png" alt=""></span><div><b>1 сайт</b><span>твой, в интернете, к концу интенсива</span></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="kak"><div class="wrap">
+  <h2>Пишешь словами. Нейросеть собирает сайт</h2>
+  <p class="lead">Ни строчки кода. Ты описываешь, что хочешь, как живому человеку, а нейросеть собирает страницу. Так Лилия сделала свою визитку, рядом запись с её телефона.</p>
+  <div class="how">
+    <div class="chat glass" id="chat">
+      <div class="top"><i></i><i></i><i></i><span>Чат с нейросетью · пример запроса</span></div>
+      <div class="body">
+        <div class="msg" id="typed" data-t="Сделай сайт-визитку дизайнера. Тёмный фон, хром. Сначала мой портрет из маленьких квадратиков, потом из рубинов вырастают хромовые лилии. Внизу работы и кнопка «Написать мне»."></div>
+        <div class="ans" id="ans">Собираю сайт:
+          <div class="build"><span><i><img src="m/gem.png" alt=""></i>Пишу тексты о тебе и услугах</span><span><i><img src="m/gem.png" alt=""></i>Портрет из маленьких квадратиков</span><span><i><img src="m/gem.png" alt=""></i>Хромовые лилии из рубинов</span><span><i><img src="m/gem.png" alt=""></i>Работы и кнопка «Написать мне»</span></div>
+          <div class="mini"><b style="--bg:url(m/vizitka-p1.jpg)"></b><b style="--bg:url(m/vizitka-p2.jpg)"></b><b style="--bg:url(m/vizitka-p3.jpg)"></b><b style="--bg:url(m/vizitka-p4.jpg)"></b></div></div>
+        <div class="ans" id="ans2">Готово. Открой ссылку на телефоне.</div>
+      </div>
+      <div class="input"><span>Опиши свой сайт…</span><b aria-hidden="true">↑</b></div>
+    </div>
+    <figure class="phone glass" id="ph" style="margin:0"><video muted loop playsinline autoplay preload="auto" poster="m/vizitka-live.jpg" aria-label="Запись экрана: визитка Лилии в телефоне, портрет из квадратов и лилии"><source src="m/vizitka-live.mp4" type="video/mp4"></video><figcaption>Визитка Лилии, запись экрана с телефона</figcaption></figure>
+  </div>
+  <div class="steps">
+    <div><b>Описываешь</b><span>Заполняешь анкету из 6 строк: кто ты, чем занимаешься, что нравится.</span></div>
+    <div><b>Нейросеть собирает</b><span>Вставляешь готовые тексты-запросы, она пишет тексты и собирает страницу.</span></div>
+    <div><b>Ссылка в телефоне</b><span>Выкладываешь сайт в интернет бесплатно и отправляешь ссылку кому хочешь.</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Почему это работает</h2>
+  <div class="plus">
+    <div><img src="m/gem.png" alt=""><b>Опыт не нужен</b><span>Не надо уметь программировать, знать Figma или быть дизайнером. Пишешь обычными словами.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Готовый набор</b><span>Анкета, тексты-запросы и 3 стиля Лилии. Ничего не придумываешь с нуля, только вписываешь своё.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Живые эфиры, не лекции</b><span>Лилия показывает на своём экране, ты повторяешь со своим сайтом, вопросы задаёшь сразу.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Формат игры</b><span>Диван, поезд, этажи студии, рубины и бонусы в финале. Видно, сколько осталось, и бросить на середине обидно.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Результат за 4 дня</b><span>Не теория: в конце интенсива у тебя настоящий сайт по ссылке, его можно показать.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Разбор твоей работы</b><span>На финальном эфире Лилия смотрит сайты участников и говорит, что усилить.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Сайт остаётся твоим</b><span>Выкладка бесплатная, тексты-запросы и стили остаются у тебя для новых сайтов.</span></div>
+    <div><img src="m/gem.png" alt=""><b>Пробуешь профессию</b><span>Понимаешь, твоё ли веб-дизайн, до покупки большого курса. В финале бонусный урок, а с «Расширенным» ещё и скидка на курс.</span></div>
+  </div>
+</div></section>
+
+<section class="band game" id="igra"><div class="wrap">
+  <div class="gwrap">
+    <div>
+      <h2>Игра «Начало»: твои первые дни в студии HISS</h2>
+      <p class="lead">Ты стажёр стеклянной студии HISS. Берёшь задание на диване, садишься в поезд-пулю и поднимаешься по этажам. Каждый этаж — эфир и новый кусочек твоего сайта.</p>
+      <p class="why">Игра нужна, чтобы дойти до конца: видно, где ты сейчас, сколько осталось и что получишь в финале.</p>
+      <div class="passes" id="passes">
+        <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 1</b><span>Тексты и схема сайта готовы</span></div>
+        <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 2</b><span>Сайт собран и листается</span></div>
+        <div class="pass"><div class="g"><img src="m/gem.png" alt=""></div><b>Рубин 3</b><span>Сайт оживлён и выложен</span></div>
+      </div>
+      <div class="prize">
+        <h3>Что получишь в финале</h3>
+        <div class="pz"><img src="star.png" alt=""><div><small>Всем участникам</small><b>Бонусный мини-урок «Рилс со своим сайтом»</b><span>Монтируешь короткий ролик с помощью нейросетей и показываешь свой сайт в соцсетях.</span></div></div>
+        <div class="pz dk"><img src="m/gem.png" alt=""><div><small>С пакетом «Расширенный»</small><b>Скидка 20% на большой курс</b><span>Действует 48 часов после финального эфира.</span></div></div>
+      </div>
+    </div>
+    <div class="tower" id="tower">
+      <img class="b" src="m/zdanie.jpg" alt="Стеклянное здание студии HISS с хромовым лифтом и рубином на крыше">
+      <div class="fl fl1"><i><img src="m/gem.png" alt=""></i><div>Этаж 1 · Переговорная<small>Эфир 1</small></div></div>
+      <div class="fl fl2"><i><img src="m/gem.png" alt=""></i><div>Этаж 2 · Архив<small>Эфир 2</small></div></div>
+      <div class="fl fl3"><i><img src="m/gem.png" alt=""></i><div>Этаж 3 · Зал движения<small>Эфир 3, финал</small></div></div>
+      <div class="fl fl4"><i><img src="star.png" alt=""></i><div>Крыша · бонусы<small>3 рубина</small></div></div>
+    </div>
+  </div>
+  <div class="route3" id="route">
+    <div class="track3">
+      <img class="dv" src="m/divan.jpg" alt="Белый диван в змеиной коже с хромовой рамой и рубином">
+      <img class="tw" src="m/zdanie.jpg" alt="">
+      <img class="tr" id="trainimg" src="m/train-side.jpg" alt="Хромовый поезд-пуля едет от дивана к студии">
+      <i class="rl" aria-hidden="true"></i>
+    </div>
+    <div class="labels"><div><b>Платформа «Диван»</b><span>Старт из дома: берёшь задание на ноутбуке</span></div><div style="text-align:center"><b>Поезд «Пуля»</b><span>Везёт по 4 дням интенсива</span></div><div style="text-align:right"><b>Студия HISS</b><span>Лифт по этажам до крыши</span></div></div>
+  </div>
+</div></section>
+
+<section class="band prog" id="programma"><video class="bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="m/chasy.mp4" type="video/mp4"></video><div class="wrap">
+  <h2>Программа: 4 дня, 3 живых эфира</h2>
+  <p class="lead">Каждый день один шаг к готовому сайту.</p>
+  <div class="board" id="board"><div class="trk" aria-hidden="true"><b></b></div>
+    <div class="bhead"><span>Поезд <b>«Пуля»</b> · платформа «Диван»</span><span>Отправления</span></div>
+    <div class="row">
+      <div class="flap" data-t="ДЕНЬ 1"></div>
+      <div><div class="rowt"><b>Переговорная · тексты и схема</b><em>живой эфир, 60–90 минут</em></div>
+        <p class="rowd">Разбираемся, о чём твой сайт, и пишем для него тексты.</p></div>
+    </div>
+    <div class="row">
+      <div class="flap" data-t="ДЕНЬ 2"></div>
+      <div><div class="rowt"><b>Архив · сайт собирается</b><em>живой эфир, 60–90 минут</em></div>
+        <p class="rowd">Собираем сайт: к концу эфира он уже листается и нажимается.</p></div>
+    </div>
+    <div class="row">
+      <div class="flap" data-t="ДЕНЬ 3"></div>
+      <div><div class="rowt"><b>Свободный день · доделываешь</b><em>без эфира, чат открыт</em></div>
+        <p class="rowd">Доделываешь сайт в своём темпе, вопросы можно задать в чате.</p></div>
+    </div>
+    <div class="row">
+      <div class="flap" data-t="ДЕНЬ 4"></div>
+      <div><div class="rowt"><b>Зал движения · стиль, анимация, запуск</b><em>финал и разбор работ</em></div>
+        <p class="rowd">Добавляем стиль и анимацию, выкладываем сайт в интернет и разбираем работы.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Что входит</h2>
+  <div class="inc glass">
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>3 живых эфира</b> с Лилией</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Записи эфиров</b>: неделя, в «Расширенном» месяц</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Игровая страница</b>: этажи, задания, твои рубины</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Анкета из 6 строк</b>, с которой начинается сайт</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>6 готовых текстов-запросов</b> для нейросети</span></li>
+    </ul>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Подборка сайтов</b>, откуда брать идеи</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Чат участников</b> на все 4 дня</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Бесплатная выкладка</b> сайта в интернет, шаг за шагом</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>Разбор работ</b> на финальном эфире</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#EEEDEA" stroke-width="1.6"><path d="M5 12.5l4.2 4L19 7"/></svg><span><b>3 бонуса</b> при оплате до 31 декабря</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap author">
+  <figure class="me glass" style="margin:0"><img src="m/lilia.jpg" alt="Лилия Александрова в кресле, на стене её визитка" loading="lazy"></figure>
+  <div>
+    <h2>Ведёт Лилия Александрова</h2>
+    <p class="lead">Веб-дизайнер, основательница студии HISS. Делает сайты с нейросетями и показывает этот путь новичкам: обычными словами, без программирования. Каждый сайт под своего человека, а не под один шаблон.</p>
+    <a class="btn ghost" href="https://lilia.hisscreative.com/" target="_blank" rel="noopener" style="margin-top:12px">Открыть визитку Лилии</a>
+  </div>
+</div></section>
+
+<section class="band" style="background:#0e0f11;border-block:1px solid var(--line)"><div class="wrap">
+  <span class="dl">Бонусы при оплате до 31 декабря</span>
+  <h2>Три подарка от Лилии</h2>
+  <div class="bonus" id="bonusy">
+    <div><img src="star.png" alt=""><b>3 стиля сайта Лилии</b><span>Готовые стили с образцами и запросами. Остаются у тебя навсегда, можно делать в них новые сайты.</span></div>
+    <div><img src="star.png" alt=""><b>Анимации без кода</b><span>Готовые запросы, чтобы сайт двигался: появление, плавный скролл, живой первый экран.</span></div>
+    <div><img src="star.png" alt=""><b>Чек-лист «Сайт готов»</b><span>Что проверить перед тем, как отправить ссылку: телефон, кнопки, тексты, скорость.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="bilet"><div class="wrap">
+  <h2>Твой билет на поезд «Пуля»</h2>
+  <div class="tickets">
+    <div class="tk">
+      <div class="main">
+        <small>Интенсив «Начало» · поезд «Пуля»</small>
+        <h3>Базовый</h3>
+        <div class="route">Диван<i></i>Зал движения</div>
+        <ul><li>3 живых эфира с Лилией</li><li>Чат участников</li><li>Записи эфиров на 1 неделю</li><li>Разбор работ на финале</li><li>3 бонуса при оплате до 31.12</li></ul>
+        <div class="tbon"><img src="star.png" alt=""><span><b>Бонус в финале</b>Мини-урок монтажа с нейросетями «Рилс со своим сайтом»</span></div>
+      </div>
+      <div class="stub"><span class="seat">Место<br>Стажёр</span><div><div class="price">1 490 ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
+    </div>
+    <div class="tk dark">
+      <div class="main">
+        <small>Интенсив «Начало» · поезд «Пуля»</small>
+        <h3>Расширенный</h3>
+        <div class="route">Диван<i></i>Зал движения</div>
+        <ul><li>Всё из «Базового» и бонус монтажа</li><li>Личный видеоразбор сайта, 10 минут</li><li>Записи эфиров на 1 месяц</li><li>Чат ещё 1 неделю после финала</li></ul>
+        <div class="tbon"><img src="m/gem.png" alt=""><span><b>Бонус только здесь</b>Скидка 20% на большой курс, 48 часов после финала</span></div>
+      </div>
+      <div class="stub"><span class="seat">Место<br>Первый ряд</span><div><div class="price">4 990 ₽</div><a class="btn" href="#" aria-disabled="true">Оплатить</a></div></div>
+    </div>
+  </div>
+  <p class="pay">Оплата картой или через СБП в сервисе Robokassa. Чек приходит на почту. До первого эфира можно вернуть 100% оплаты. Нажимая «Оплатить», ты принимаешь <a href="#oferta" style="color:inherit">оферту</a> и даёшь <a href="#soglasie" style="color:inherit">согласие на обработку данных</a>.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Вопросы</h2>
+  <div class="faq">
+    <details><summary>Я вообще ничего не умею. Справлюсь?</summary><p>Да, интенсив сделан для новичков. Ты пишешь обычными словами, а мы даём готовые тексты-запросы, где нужно вписать только своё.</p></details>
+    <details><summary>Что нужно, чтобы участвовать?</summary><p>Компьютер или ноутбук, интернет и 1,5 часа в каждый из трёх вечеров. Какими нейросетями пользоваться, покажем на первом эфире.</p></details>
+    <details><summary>Есть ли дополнительные расходы?</summary><p>Да, честно предупреждаем: для работы нужен доступ к нейросети. Какие сервисы берём и что из них можно бесплатно, покажем на первом эфире. Если захочешь платную подписку для удобства, она оплачивается отдельно и в цену интенсива не входит. Выкладка сайта в интернет бесплатная.</p></details>
+    <details><summary>Как я получу доступ после оплаты?</summary><p>После оплаты на почту приходят чек и письмо со ссылкой на чат участников. Там же ссылки на эфиры, игровую страницу и материалы.</p></details>
+    <details><summary>А если пропущу эфир?</summary><p>Будет запись. В «Базовом» записи доступны 1 неделю, в «Расширенном» 1 месяц.</p></details>
+    <details><summary>Чем интенсив отличается от большого курса?</summary><p>На интенсиве ты делаешь одну визитку для себя по готовому набору. На курсе учишься делать сайты для любых заказчиков, собираешь портфолио и разбираешься, где найти клиентов и сколько брать.</p></details>
+    <details><summary>Можно вернуть деньги?</summary><p>До первого эфира возвращаем 100%. После начала — за встречи, которые ещё не прошли. Подробно в <a href="#vozvrat" style="color:inherit">оферте</a>.</p></details>
+  </div>
+</div></section>
+
+<section class="band legal" id="rekvizity"><div class="wrap">
+  <h2>Исполнитель и документы</h2>
+  <dl class="req">
+    <dt>Исполнитель</dt><dd>Александрова Лилия Сергеевна</dd>
+    <dt>Статус</dt><dd>Плательщик налога на профессиональный доход (самозанятая)</dd>
+    <dt>ИНН</dt><dd>650403578868</dd>
+    <dt>Почта</dt><dd><a href="mailto:hello.hisscreative@gmail.com" style="color:inherit">hello.hisscreative@gmail.com</a></dd>
+    <dt>Telegram</dt><dd><a href="https://t.me/yad_style_bot" style="color:inherit">бот @yad_style_bot</a></dd>
+    <dt>Услуга</dt><dd>Информационно-консультационные услуги: онлайн-интенсив «Мам, я делаю сайты», цена 1 490 ₽ / 4 990 ₽</dd>
+    <dt>Формат</dt><dd>Онлайн, 4 дня: 3 живых эфира и свободный день. Доступ к чату, эфирам и материалам приходит на почту после оплаты.</dd>
+    <dt>Доп. расходы</dt><dd>Подписки на нейросети при желании оплачиваются отдельно, в цену не входят.</dd>
+    <dt>Портфолио</dt><dd><a href="https://lilia.hisscreative.com/" style="color:inherit">lilia.hisscreative.com</a></dd>
+  </dl>
+  <div class="docs">
+<details id="oferta">
+<summary>Публичная оферта на участие в онлайн-интенсиве</summary>
+<div class="doc">
+<p>Редакция от 12.12.2026</p>
+<h3>1. Кто и что предлагает</h3>
+<p>1.1. Александрова Лилия Сергеевна, плательщик налога на профессиональный доход (самозанятая), ИНН 650403578868 (далее — Исполнитель), предлагает любому дееспособному лицу (далее — Заказчик) заключить договор об оказании информационно-консультационных услуг на условиях этой оферты.</p>
+<p>1.2. Оферта размещена на странице https://lilia.hisscreative.com/intensiv/. Оплата участия означает полное и безоговорочное согласие с офертой (ст. 438 ГК РФ). Договор считается заключённым с момента поступления оплаты.</p>
+<h3>2. Услуга</h3>
+<p>2.1. Исполнитель проводит онлайн-интенсив «Мам, я делаю сайты»: 3 живые онлайн-встречи по дизайну сайтов с использованием нейросетей, а также доступ к чату участников и материалам интенсива.</p>
+<p>2.2. Даты встреч указаны на этой странице и сообщаются в Telegram-боте @yad_style_bot не позднее чем за 7 дней до старта. Встречи проходят онлайн-трансляцией. Ссылки на встречи и чат Заказчик получает в Telegram-боте @yad_style_bot после оплаты.</p>
+<p>2.3. Услуга не является образовательной программой. По итогам документ об образовании не выдаётся. Исполнитель может выдать сертификат об участии, который не является документом об образовании.</p>
+<p>2.4. Исполнитель делится своим опытом и не гарантирует конкретный финансовый или иной результат: он зависит от действий самого Заказчика.</p>
+<h3>3. Цена и оплата</h3>
+<p>3.1. Цена участия указана на этой странице на дату оплаты. Цена может меняться по датам. Изменение не касается уже оплативших.</p>
+<p>3.2. Оплата производится через сервис Robokassa банковской картой или через СБП. Данные карты Исполнитель не получает и не хранит.</p>
+<p>3.3. После оплаты Исполнитель формирует электронный чек в приложении «Мой налог» и направляет его Заказчику.</p>
+<h3>4. Права и обязанности</h3>
+<p>4.1. Исполнитель обязуется провести встречи в объявленные даты, а при переносе встречи сообщить об этом не позднее чем за 24 часа.</p>
+<p>4.2. Заказчик обязуется не передавать ссылки на встречи и чат третьим лицам и соблюдать правила общения в чате.</p>
+<p>4.3. Исполнитель вправе удалить из чата Заказчика за оскорбления, спам и распространение материалов. Деньги в этом случае не возвращаются.</p>
+<h3>5. Материалы</h3>
+<p>5.1. Записи встреч, файлы, шаблоны и тексты интенсива принадлежат Исполнителю. Заказчик может использовать их только для себя. Пересылать, продавать, публиковать и выкладывать их в открытый доступ запрещено.</p>
+<p>5.2. Сайты и работы, которые Заказчик сделал сам во время интенсива, принадлежат Заказчику.</p>
+<p>5.3. Каждый Заказчик получает личный номер. Он виден и скрыт на видео и в файлах, чтобы найти источник утечки. Заказчик не может передавать свой доступ другим людям, а вход одновременно возможен не больше чем с двух устройств.</p>
+<p>5.4. Если Заказчик передал, продал или выложил материалы или свой доступ, Исполнитель отключает доступ без возврата денег. Заказчик платит штраф в размере, в 10 (десять) раз превышающем стоимость оплаченного им тарифа, за каждый такой случай в течение 10 дней после претензии. Штраф не отменяет права Исполнителя требовать компенсацию по статье 1301 ГК РФ.</p>
+<h3 id="vozvrat">6. Возврат денег</h3>
+<p>6.1. До начала первой встречи Заказчик может отказаться от участия и получить 100% оплаты.</p>
+<p>6.2. После начала интенсива Заказчик может отказаться от участия. Исполнитель возвращает оплату за встречи, которые ещё не прошли, за вычетом фактически понесённых расходов (ст. 32 Закона «О защите прав потребителей», ст. 782 ГК РФ).</p>
+<p>6.3. Для возврата нужно написать на hello.hisscreative@gmail.com с указанием имени, даты оплаты и причины. Деньги возвращаются тем же способом, которым они были оплачены, в течение 10 дней. Чек на сумму возврата аннулируется в «Мой налог».</p>
+<h3>7. Ответственность и споры</h3>
+<p>7.1. Исполнитель не отвечает за сбои связи и работу Telegram, Zoom и сервисов оплаты. Встречу, сорванную по вине Исполнителя, он проводит в другой день.</p>
+<p>7.2. Споры стороны сначала решают перепиской. Срок ответа на претензию — 10 дней. Если договориться не удалось, спор решается в суде по законодательству РФ.</p>
+<h3>8. Реквизиты Исполнителя</h3>
+<p>Александрова Лилия Сергеевна, самозанятая, ИНН 650403578868. Почта: hello.hisscreative@gmail.com. Telegram: @yad_style_bot.</p>
+</div>
+</details>
+
+<details id="politika">
+<summary>Политика обработки персональных данных</summary>
+<div class="doc">
+<p>Редакция от 12.12.2026</p>
+<p><b>1. Кто обрабатывает данные.</b> Оператор — Александрова Лилия Сергеевна, самозанятая, ИНН 650403578868 (далее — Оператор). Политика действует по Федеральному закону № 152-ФЗ «О персональных данных».</p>
+<p><b>2. Какие данные.</b> Имя, ник в Telegram и Instagram, адрес почты, телефон (если указан), сведения об оплате: сумма, дата, способ. Для защиты материалов курса от незаконного распространения: личный номер ученика, город по IP-адресу, тип устройства и время входа на площадку. Номер и данные карты Оператор не получает: их обрабатывает платёжный сервис Robokassa.</p>
+<p><b>3. Зачем.</b> Чтобы заключить и выполнить договор по оферте: принять оплату, выдать чек, дать доступ к встречам и чату, ответить на вопросы и вернуть деньги. Рассылки с предложениями — только с отдельного согласия, от них можно отписаться в любой момент.</p>
+<p><b>4. Кому передаются.</b> Платёжному сервису Robokassa — для приёма оплаты. ФНС через приложение «Мой налог» — для чека. Другим лицам данные не передаются, кроме случаев, предусмотренных законом.</p>
+<p><b>5. Где и сколько хранятся.</b> Данные граждан РФ, полученные при оплате (имя, почта, телефон, сведения об оплате), записываются и хранятся в базах на территории России: в кабинете платёжного сервиса Robokassa и у Оператора. Telegram используется только как канал связи: через него Заказчик получает ссылки на встречи и чат. Данные хранятся до окончания интенсива и расчётов, затем 3 года для ответа на претензии, после чего удаляются.</p>
+<p><b>6. Права человека.</b> Узнать, какие данные о нём хранятся, исправить их, отозвать согласие и потребовать удаления. Для этого нужно написать на hello.hisscreative@gmail.com. Ответ — в течение 10 рабочих дней.</p>
+<p><b>7. Защита.</b> Доступ к данным есть только у Оператора. Аккаунты защищены паролями и двухфакторной проверкой.</p>
+<p><b>8. Изменения.</b> Новая редакция действует с момента публикации на https://lilia.hisscreative.com/intensiv/.</p>
+</div>
+</details>
+
+<details id="soglasie">
+<summary>Согласие на обработку персональных данных</summary>
+<div class="doc">
+<p>Редакция от 12.12.2026</p>
+<p>Я, отмечая галочку на странице оплаты, свободно, своей волей и в своём интересе даю согласие Александровой Лилии Сергеевне, самозанятой, ИНН 650403578868, почта hello.hisscreative@gmail.com (далее — Оператор), на обработку моих персональных данных на следующих условиях.</p>
+<p>1. <b>Цель:</b> заключение и исполнение договора по публичной оферте на участие в онлайн-интенсиве: приём оплаты, выдача чека, доступ к встречам и чату, ответы на обращения, возврат денег.</p>
+<p>2. <b>Данные:</b> имя, ник в Telegram и Instagram, адрес почты, телефон (если указан), сведения об оплате (сумма, дата, способ).</p>
+<p>3. <b>Действия:</b> сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, передача (предоставление), удаление, уничтожение. Обработка смешанная: вручную и с помощью компьютера, с передачей по интернету.</p>
+<p>4. <b>Кому передаются:</b> платёжному сервису Robokassa — для приёма оплаты; ФНС России через приложение «Мой налог» — для чека.</p>
+<p>5. <b>Срок:</b> до окончания интенсива и расчётов, затем 3 года для ответа на претензии.</p>
+<p>6. <b>Отзыв:</b> я могу отозвать согласие письмом на hello.hisscreative@gmail.com. Оператор прекращает обработку и удаляет данные в течение 10 рабочих дней, кроме данных, которые нужно хранить по закону.</p>
+<p>Порядок обработки описан в <a href="#politika" style="color:inherit">Политике обработки персональных данных</a>.</p>
+</div>
+</details>
+  </div>
+</div></section>
+
+<footer>
+  <span class="s"><img src="star.png" alt="">HISS STUDIO</span>
+  <span>Александрова Лилия Сергеевна · самозанятая · ИНН 650403578868 · hello.hisscreative@gmail.com · <a href="#oferta">Оферта</a> · <a href="#politika">Политика данных</a> · <a href="#soglasie">Согласие</a></span>
+</footer>
+
+<script>
+{
+const pad=t=>t.split('').map(c=>c===' '?'<i class="sp"></i>':`<i>${c}</i>`).join('');
+document.querySelectorAll('.flap').forEach(f=>{f.innerHTML=pad(f.dataset.t)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const f=e.target;[...f.children].forEach((c,i)=>c.style.animationDelay=(i*60)+'ms');f.classList.add('go');io.unobserve(f)}),{threshold:.6});
+document.querySelectorAll('.flap').forEach(f=>io.observe(f));
+const openHash=()=>{const h=location.hash.slice(1);if(!h)return;const el=document.getElementById(h);if(!el)return;const d=el.tagName==='DETAILS'?el:el.closest('details');if(d){d.open=true;el.scrollIntoView()}};
+addEventListener('hashchange',openHash);openHash();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(openHash,0)));
+
+/* чат печатает запрос, сайт собирается по шагам, потом в телефоне оживает визитка */
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const typed=document.getElementById('typed'),ans=document.getElementById('ans'),ans2=document.getElementById('ans2'),ph=document.getElementById('ph'),vid=ph.querySelector('video');
+const steps=[...ans.querySelectorAll('.build span')],tiles=[...ans.querySelectorAll('.mini b')];
+const full=typed.dataset.t;
+const finish=()=>{ans2.classList.add('on');ph.classList.add('on')};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vid.play().catch(()=>{})}else vid.pause()}),{threshold:.15}).observe(ph);
+const done=()=>{typed.textContent=full;ans.classList.add('on');
+  if(rm){steps.forEach(x=>x.classList.add('ok'));tiles.forEach(x=>x.classList.add('ok'));finish();return}
+  steps.forEach((x,k)=>setTimeout(()=>{x.classList.add('ok');tiles[k]&&tiles[k].classList.add('ok')},500+k*650));
+  setTimeout(finish,500+steps.length*650+300)};
+const io2=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io2.disconnect();
+  if(rm){done();return}
+  let i=0;const cur='<span class="cur"></span>';
+  const step=()=>{i+=2;typed.innerHTML=full.slice(0,i).replace(/</g,'&lt;')+cur;if(i<full.length)setTimeout(step,26);else setTimeout(done,300)};step();
+},{threshold:.45});
+io2.observe(document.getElementById('chat'));
+
+const fls=[...document.querySelectorAll('.fl')],tw=document.getElementById('tower');
+const passes=[...document.querySelectorAll('#passes .pass')],ps=document.getElementById('passes');
+const route=document.getElementById('route'),tr=document.getElementById('trainimg');
+const b=document.getElementById('board'),t=b.querySelector('.trk');
+const clamp=v=>Math.max(0,Math.min(1,v));
+const u=()=>{const h=innerHeight;
+  const r=tw.getBoundingClientRect();const p=(h*.85-r.top)/(r.height+h*.2);
+  fls.forEach((f,k)=>f.classList.toggle('on',p>(k+1)*.2));
+  const rp=ps.getBoundingClientRect();const pp=clamp((h*.95-rp.top)/(h*.6));
+  passes.forEach((x,k)=>x.classList.toggle('on',pp>(k+1)/4));
+  const rr=route.getBoundingClientRect();const q1=clamp((h*.9-rr.top)/(h*.7));
+  {const tw3=route.querySelector('.tw'),dv=route.querySelector('.dv');const W=route.clientWidth,x0=dv.offsetWidth?dv.offsetWidth*.55:-tr.offsetWidth*.6,x1=W-(tw3.offsetWidth?tw3.offsetWidth*.35+tr.offsetWidth:tr.offsetWidth*.4);tr.style.setProperty('--tx',(x0+(x1-x0)*q1).toFixed(0)+'px')}
+  const r2=b.getBoundingClientRect();const q=clamp((h*.62-r2.top)/r2.height);t.style.setProperty('--p',(q*100).toFixed(1)+'%')};
+addEventListener('scroll',u,{passive:true});u();
+}
+
+{const el=document.getElementById('cd');if(el){const end=new Date('2026-12-31T23:59:59+03:00').getTime();const bs=el.querySelectorAll('b');
+const tick=()=>{let d=Math.max(0,end-Date.now())/1000;const v=[Math.floor(d/86400),Math.floor(d%86400/3600),Math.floor(d%3600/60),Math.floor(d%60)];bs.forEach((b,i)=>b.textContent=String(v[i]).padStart(2,'0'))};tick();setInterval(tick,1000)}}
+</script>
+</body>
+</html>
