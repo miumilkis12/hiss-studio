@@ -143,8 +143,7 @@ p{margin:0 0 12px}
 .cols li{margin-bottom:5px}
 .cols li::marker{color:#8a1a33}
 .trk{position:absolute;left:clamp(14px,1.8vw,24px);top:62px;bottom:26px;width:2px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.25) 0 6px,transparent 6px 12px)}
-.trk b{position:absolute;left:50%;top:var(--p,0%);width:14px;height:30px;margin:-15px 0 0 -7px;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#6c6f75,#f2f2f0 45%,#8a8d92);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 6px 18px rgba(176,33,63,.55)}
-.trk b::after{content:"";position:absolute;left:3px;right:3px;bottom:-2px;height:7px;border-radius:0 0 4px 4px;background:#8a1a33}
+.trk b{position:absolute;left:50%;top:var(--p,0%);width:26px;height:52px;margin:-26px 0 0 -13px;background:url(m/kapsula-v.png) 50% 50%/contain no-repeat;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(176,33,63,.35))}
 .evening{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
 .evening div{border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
 .evening b{font:800 28px Unbounded,sans-serif;display:block}
@@ -345,6 +344,12 @@ footer .s img{width:18px}
 .cd i b{font:800 24px/1.1 Unbounded,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.cd i{min-width:0;flex:1}.cd{width:100%}}
 .later{display:block;margin-top:6px;font-size:12.5px;opacity:.65}
+.author{grid-template-rows:auto auto;row-gap:16px}.author .me{grid-column:1;grid-row:1}.author .atxt{grid-column:2;grid-row:1 / span 2;align-self:center}.author .abtn{grid-column:1;grid-row:2;justify-self:stretch;text-align:center}
+.inc li{padding:11px 0;font-size:15px}
+@media(max-width:960px){.author{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:18px;align-items:start}.author .atxt{grid-row:1;align-self:center}.author .abtn{grid-column:1 / -1}}
+@media(max-width:640px){.author{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;gap:14px}.author h2{font-size:17px;line-height:1.15;margin-bottom:8px}.author .lead{font-size:13.5px;line-height:1.45;margin:0}.me{padding:5px;border-radius:18px}.me img{border-radius:14px}
+.inc{padding:14px 16px}.inc li{padding:8px 0;font-size:13.5px;gap:9px;grid-template-columns:18px minmax(0,1fr)}.inc li svg{width:16px;height:16px}
+.bonus{gap:8px}.bonus div{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;padding:14px 14px}.bonus div img{width:28px;margin:0;grid-row:1 / span 2}.bonus b{font-size:14.5px;margin-bottom:3px}.bonus span{font-size:13px;line-height:1.4}}
 </style>
 </head>
 <body>
@@ -496,11 +501,11 @@ footer .s img{width:18px}
 
 <section class="band" style="padding-top:0"><div class="wrap author">
   <figure class="me glass" style="margin:0"><img src="m/lilia.jpg" alt="Лилия Александрова в кресле, на стене её визитка" loading="lazy"></figure>
-  <div>
+  <div class="atxt">
     <h2>Ведёт Лилия Александрова</h2>
     <p class="lead">Веб-дизайнер, основательница студии HISS. Делает сайты с нейросетями и показывает этот путь новичкам: обычными словами, без программирования. Каждый сайт под своего человека, а не под один шаблон.</p>
-    <a class="btn ghost" href="https://lilia.hisscreative.com/" target="_blank" rel="noopener" style="margin-top:12px">Открыть визитку Лилии</a>
   </div>
+  <a class="btn ghost abtn" href="https://lilia.hisscreative.com/" target="_blank" rel="noopener">Открыть визитку Лилии</a>
 </div></section>
 
 <section class="band" style="background:#0e0f11;border-block:1px solid var(--line)"><div class="wrap">
