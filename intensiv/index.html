@@ -318,7 +318,7 @@ footer .s img{width:18px}
 .pz b{display:block;font:600 16px/1.3 Unbounded,sans-serif;color:#141416;margin-bottom:4px}
 .pz span{font-size:14px;color:#4a4b50}
 .pz.dk{background:#141416}.pz.dk small{color:#a9adb3}.pz.dk b{color:#fff}.pz.dk span{color:#c9c9cc}
-@media(max-width:640px){.gwrap .passes{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:640px){.gwrap .passes{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.gwrap .pass{padding:12px 8px;text-align:center}.gwrap .pass .g{margin:0 auto 8px;width:38px;height:38px}.gwrap .pass .g img{width:34px}.gwrap .pass b{font-size:12.5px}.gwrap .pass span{font-size:11.5px;line-height:1.3;display:block}}
 @media(max-width:960px){.gwrap .passes{grid-template-columns:repeat(2,minmax(0,1fr));margin:26px 0 30px}}
 @media(min-width:961px){.gwrap .passes{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}}
 .track3{position:relative;height:clamp(150px,18vw,230px);overflow:hidden}
@@ -345,11 +345,6 @@ footer .s img{width:18px}
 .cd i b{font:800 24px/1.1 Unbounded,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.cd i{min-width:0;flex:1}.cd{width:100%}}
 .later{display:block;margin-top:6px;font-size:12.5px;opacity:.65}
-.miniph{position:absolute;z-index:3;top:118px;right:max(5vw,18px);width:150px;margin:0;padding:6px;border-radius:26px;background:#121315;isolation:isolate;transform:rotate(4deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);text-decoration:none;display:block}
-.miniph video{display:block;width:100%;aspect-ratio:390/664;object-fit:cover;border-radius:20px;background:#000}
-@media(min-width:961px) and (max-width:1180px){.miniph{width:104px;top:78px}}
-@media(max-width:960px){.miniph{top:86px;right:18px;width:112px;padding:5px;border-radius:21px}.miniph video{border-radius:16px}}
-@media(max-width:640px){.miniph{top:58px;right:16px;width:82px;border-radius:18px}.miniph video{border-radius:13px}}
 </style>
 </head>
 <body>
@@ -357,7 +352,6 @@ footer .s img{width:18px}
 <header class="hero train">
   <div class="art"><img src="m/pulya-hero.jpg" alt="Хромовый поезд-пуля с рубиновым носом выезжает из тоннеля к ночному городу"></div>
   <div class="logo"><img src="m/logo.png" alt="HISS Studio"></div>
-  <a class="miniph glass" href="#kak" aria-label="Визитка Лилии в телефоне, смотреть, как она сделана"><video muted loop playsinline autoplay preload="auto" poster="m/vizitka-live.jpg" aria-hidden="true"><source src="m/vizitka-live.mp4" type="video/mp4"></video></a>
   <div class="in">
     <div class="hcard glass">
       <p class="over">Онлайн-интенсив в формате игры · 4 дня</p>
