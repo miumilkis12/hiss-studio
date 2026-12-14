@@ -37,7 +37,7 @@ jobs:
           D=$(curl -s -o /dev/null -w "%{http_code}" http://intensiv.hisscreative.com/)
           N=$(dig +short CNAME intensiv.hisscreative.com @1.1.1.1 | head -1)
           A=$(dig +short CNAME _acme-challenge.intensiv.hisscreative.com @1.1.1.1 | head -1 | cut -c1-45)
-          S=$(curl -s -o /dev/null -w "%{http_code}" https://intensiv.hisscreative.com/)
+          S=$(curl -s -o /dev/null -w "%{http_code}" https://intensiv.hisscreative.com/ || true)
           R="$R https=$S domain=$D cname=${N:-none} acme=${A:-none}"
           echo "$R"
           curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" \
