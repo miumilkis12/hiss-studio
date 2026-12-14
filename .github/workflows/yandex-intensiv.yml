@@ -1,0 +1,31 @@
+# Заливка страницы интенсива в Яндекс Object Storage (бакет intensiv.hisscreative.com).
+# Берёт папку intensiv/ из main (живую, одобренную версию) и кладёт её в корень бакета.
+# Ключи: секреты репо YC_KEY_ID / YC_SECRET (сервисный аккаунт hiss-site, storage.editor).
+name: Интенсив на Яндекс
+on:
+  push:
+    branches: [main, claude/project-thread-1ova8f]
+    paths: ['.github/workflows/yandex-intensiv.yml', 'intensiv/**']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.YC_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET }}
+      AWS_DEFAULT_REGION: ru-central1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Проверка ключей
+        run: test -n "$AWS_ACCESS_KEY_ID" || { echo "Нет секретов YC_KEY_ID / YC_SECRET"; exit 1; }
+      - name: Залить в бакет
+        run: |
+          E=https://storage.yandexcloud.net; B=intensiv.hisscreative.com
+          aws s3 sync intensiv/ s3://$B --endpoint-url $E --delete --exclude "index.html"
+          aws s3 cp intensiv/index.html s3://$B/index.html --endpoint-url $E \
+            --cache-control "no-cache" --content-type "text/html; charset=utf-8"
+          aws s3 ls s3://$B --endpoint-url $E | head
+      - name: Проверка сайта
+        run: curl -sS -o /dev/null -w "%{http_code}\n" http://intensiv.hisscreative.com.website.yandexcloud.net/ | tee code.txt; grep -q 200 code.txt
