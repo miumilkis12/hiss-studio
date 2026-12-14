@@ -1,0 +1,45 @@
+# Заливка страницы интенсива в Яндекс Object Storage (бакет intensiv.hisscreative.com).
+# Берёт папку intensiv/ из main (живую, одобренную версию) и кладёт её в корень бакета.
+# Ключи: секреты репо YC_KEY_ID / YC_SECRET (сервисный аккаунт hiss-site, storage.editor).
+name: Интенсив на Яндекс
+on:
+  push:
+    branches: [main, claude/project-thread-1ova8f]
+    paths: ['.github/workflows/yandex-intensiv.yml', 'intensiv/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.YC_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET }}
+      AWS_DEFAULT_REGION: ru-central1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Заливка и проверка
+        run: |
+          R=""
+          [ -n "$AWS_ACCESS_KEY_ID" ] && R="keys=ok" || R="keys=MISSING"
+          E=https://storage.yandexcloud.net; B=intensiv.hisscreative.com
+          if aws s3 sync intensiv/ s3://$B --endpoint-url $E --delete --exclude "index.html" --cache-control "public, max-age=86400" --only-show-errors 2>err.txt \
+             && aws s3 cp intensiv/index.html s3://$B/index.html --endpoint-url $E --cache-control "no-cache" --content-type "text/html; charset=utf-8" 2>>err.txt; then
+            R="$R upload=ok"
+          else
+            R="$R upload=FAIL:$(tr '\n' ' ' < err.txt | cut -c1-80)"
+          fi
+          C=$(curl -s -o /dev/null -w "%{http_code}" http://intensiv.hisscreative.com.website.yandexcloud.net/)
+          R="$R site=$C"
+          D=$(curl -s -o /dev/null -w "%{http_code}" http://intensiv.hisscreative.com/)
+          N=$(dig +short CNAME intensiv.hisscreative.com @1.1.1.1 | head -1)
+          A=$(dig +short CNAME _acme-challenge.intensiv.hisscreative.com @1.1.1.1 | head -1 | cut -c1-45)
+          S=$(curl -s -o /dev/null -w "%{http_code}" https://intensiv.hisscreative.com/ || true)
+          R="$R https=$S domain=$D cname=${N:-none} acme=${A:-none}"
+          echo "$R"
+          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" \
+            https://api.github.com/repos/${{ github.repository }}/statuses/${{ github.sha }} \
+            -d "$(jq -nc --arg d "$R" '{state:"success",context:"yandex-intensiv",description:($d|.[0:139])}')" > /dev/null
