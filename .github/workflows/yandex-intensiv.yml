@@ -26,7 +26,7 @@ jobs:
           R=""
           [ -n "$AWS_ACCESS_KEY_ID" ] && R="keys=ok" || R="keys=MISSING"
           E=https://storage.yandexcloud.net; B=intensiv.hisscreative.com
-          if aws s3 sync intensiv/ s3://$B --endpoint-url $E --delete --exclude "index.html" 2>err.txt \
+          if aws s3 sync intensiv/ s3://$B --endpoint-url $E --delete --exclude "index.html" --cache-control "public, max-age=86400" 2>err.txt \
              && aws s3 cp intensiv/index.html s3://$B/index.html --endpoint-url $E --cache-control "no-cache" --content-type "text/html; charset=utf-8" 2>>err.txt; then
             R="$R upload=ok"
           else
